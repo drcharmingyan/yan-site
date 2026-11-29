@@ -498,6 +498,9 @@ footer .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hm-contact .rooms{justify-content:center}
 
 /* ===== 近期活動（大廳） ===== */
+.hm-video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#2b2326;box-shadow:0 10px 26px rgba(120,60,70,.14);margin:0 0 26px}
+.hm-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:640px){.hm-video{border-radius:14px;margin-bottom:20px}}
 .events{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px 22px}
 .events-h{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:2px}
 .events-sub{font-size:14.5px;color:var(--ink-soft);margin-bottom:14px}
@@ -991,6 +994,7 @@ body:has(#room-home:not([hidden])){background:var(--card)}
 
     <section class="hm-sec" id="events">
       <div class="wrap">
+        <div class="hm-video"><iframe src="https://www.youtube-nocookie.com/embed/w72oT0WvCdM?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Dr. 小妍の線上書苑｜學術筆友計畫與近期活動介紹" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div>
         <div class="hm-h"><h2>近期活動</h2></div>
         <div class="hm-list hm-grid" id="hm-list">
         </div>
@@ -2248,7 +2252,7 @@ var EVENTS = [
   { id:"ws-1128", date:"11/28", wd:"（六）", time:"19:00–22:00", name:"文獻整合實戰班", sub:"把讀過的文獻，整理成有觀點的文獻探討",
     price:"NT$1,111", seats:"限額 15 人", fit:"文獻很多卻整合不起來、想用 AI 又怕寫錯的你", status:"剩 1 個名額", end:"2026-11-28T22:00:00+08:00", form:"ws", home:false },
   { id:"prep-teach", date:"12/5", wd:"（六）", time:"14:00–16:00", name:"AI 輔助備課", sub:"從教學設計到教學簡報，運用 ChatGPT、Claude 與 NotebookLM",
-    price:"NT$555", seats:"線上・Google Meet", fit:"教師、講師、助教、臨床教學或醫學教育工作者，以及要帶讀書會的研究生", status:"剩 4 個名額", end:"2026-12-05T16:00:00+08:00", form:"https://docs.google.com/forms/d/e/1FAIpQLSdG5bUYyRbYsXHMlhet7bDQBU0jxa-eHgslS5s404HT6XAAbA/viewform", home:true },
+    price:"NT$555", seats:"線上・Google Meet", fit:"教師、講師、助教、臨床教學或醫學教育工作者，以及要帶讀書會的研究生", status:"剩 3 個名額", end:"2026-12-05T16:00:00+08:00", form:"https://docs.google.com/forms/d/e/1FAIpQLSdG5bUYyRbYsXHMlhet7bDQBU0jxa-eHgslS5s404HT6XAAbA/viewform", home:true },
   { id:"ws-1212", date:"12/12", wd:"（六）", time:"19:00–22:00", name:"研討會／期刊投稿實戰班", sub:"從挑選研討會、期刊到投稿，一步一步走過",
     price:"NT$1,111", seats:"限額 15 人", fit:"研究做完了，想整理成研討會或期刊文章的你", status:"", end:"2026-12-12T22:00:00+08:00", form:"ws", home:true },
   { id:"ws-dx", date:"12/13・1/10", wd:"（日）", time:"19:00–22:00，選一場", name:"研究診斷班", sub:"5–7 人小班制，依照每位學員的研究困境提供個人研究診斷手冊，一起釐清研究卡關的原因與下一步方向。",
