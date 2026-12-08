@@ -49,6 +49,23 @@ body{background:linear-gradient(180deg,#FBF3EA 0%,var(--paper) 100%);color:var(-
 .tl-video{background:#EEF4FB;border:1.5px solid #CFE0F3;border-radius:14px;padding:12px 16px;margin:12px 0}.tl-video p{margin:0!important}
 .tl-flow{max-width:560px}
 .tl-start .tl-more-btn{display:block;width:80%;margin:0 auto;text-align:center}
+/* 筆友頁最上面那張影音版早鳥藍卡（同官網筆友頁） */
+.pv-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#F4F8FC;border:2px solid #4F78A8;border-radius:16px;padding:16px 20px;margin:14px 0 14px;box-shadow:0 8px 20px rgba(79,120,168,.15);font-family:var(--body);line-height:1.6}
+.pv-strip p{margin:0!important}
+.pv-strip .pvs-k{font-size:19px;font-weight:800;color:#3D6491}
+.pv-strip .pvs-t{margin-top:4px!important;font-size:15.5px;font-weight:700;color:var(--ink)}
+.pv-strip .pvs-t b{color:#3D6491;font-size:1.2em}
+.pv-strip .pvs-d{margin-top:4px!important;font-size:13.5px;font-weight:700;color:#3D6491}
+.pv-strip .pvs-r{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cd-n{display:flex;gap:10px}.cd-n span{display:flex;align-items:baseline;gap:3px;font-size:14px;color:var(--ink-soft)}
+.cd-n b{display:inline-block;min-width:44px;text-align:center;background:#4F78A8;color:#fff;font-size:24px;font-weight:800;border-radius:10px;padding:4px 6px;font-variant-numeric:tabular-nums}
+.pv-strip .pvs-btn{background:#4F78A8;color:#fff;border-radius:999px;padding:10px 24px;font-weight:700;text-decoration:none;white-space:nowrap}
+.pv-strip .pvs-m{flex:1;display:flex;align-items:center;justify-content:center}
+.pv-strip .pvs-m img{width:150px;height:auto;margin:-8px 0}
+.pv-bounce{display:inline-block;font-size:1.55em;line-height:1;vertical-align:-0.12em}
+@media (min-width:641px){.pv-strip .pvs-k .pv-bounce{display:none}}
+@media (max-width:640px){.pv-strip{flex-direction:column;align-items:stretch}.pv-strip .pvs-r{align-items:stretch}.pv-strip .pv-cd{justify-content:center}.pv-strip .pvs-btn{text-align:center}.pv-strip .pvs-m{order:-1}.pv-strip .pvs-m img{width:130px;margin:-6px 0 -10px}.pv-strip .pvs-k .pv-bounce{display:none}.cd-n b{min-width:38px;font-size:21px}}
+@media (min-width:641px){.pv-strip{flex-wrap:nowrap;gap:12px;padding:14px 18px}.pv-strip .pvs-l{flex:0 1 auto}.pv-strip .pvs-m img{width:120px}.pv-strip .pvs-r{flex:0 0 auto}.cd-n{gap:6px}.cd-n b{min-width:40px;font-size:22px}}
 .tl-start{text-align:center;margin:22px 0 6px!important}
 .tl-more-btn{display:inline-block;background:#8E4B6E;color:#fff!important;text-decoration:none;font-weight:700;font-size:17px;border-radius:999px;padding:13px 34px;box-shadow:0 8px 20px rgba(142,75,110,.28)}
 .tl-home{text-align:center;margin-top:26px;font-size:14.5px}.tl-home a{color:#8E4B6E}
@@ -185,12 +202,34 @@ body{background:linear-gradient(180deg,#FBF3EA 0%,var(--paper) 100%);color:var(-
 <div class="tl-seasons"><div><p class="tl-season">第一季｜15 封信</p><p>從研究起點、研究問題，到慢慢找回面對論文的勇氣。</p></div><div><p class="tl-season">第二季｜17 封信</p><p>陪你練習文獻閱讀、研究設計與論文寫作，理解自己究竟卡在哪裡。</p></div></div>
 <p class="tl-key"><b class="tl-pink">成為新筆友後，你會從第一季第一封信開始收信。</b>每封信都會寄到你的信箱，<b class="tl-pink">附上一份學習單</b>。</p>
 <div class="tl-video"><p>如果你比較喜歡看影片，也可以選擇影音版。</p><p><b class="tl-blue">影音版包含兩季文字信，以及第一季的 15 支教學講解影片。</b></p></div>
-<p><mark class="tl-early">目前早鳥優惠至 12/14。</mark></p>
+<div class="pv-strip" id="pv-strip">
+<div class="pvs-l">
+<p class="pvs-k"><span class="pv-bounce" aria-hidden="true">🎬</span> 第一季影音版・早鳥預購優惠</p>
+<p class="pvs-t">15 支講解影片・<b>共 75 分鐘以上</b></p>
+<p class="pvs-d">預購到 12/14（一）23:59</p>
+</div>
+<div class="pvs-m"><img src="/img/pv-clap.gif" alt="小妍老師拿著場記板，介紹第一季影音版" width="443" height="443"></div>
+<div class="pvs-r">
+<div class="cd-n pv-cd"><span><b id="cd-d">0</b>天</span><span><b id="cd-h">00</b>時</span><span><b id="cd-m">00</b>分</span></div>
+<a class="pvs-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header" target="_blank" rel="noopener">預購影音版 →</a>
+</div>
+</div>
 <p>如果你也想有人陪著你，把那些原本不知道怎麼開始的研究問題，慢慢拆成可以練習的小步驟……</p>
 <p><b class="tl-green">很期待從第一封信開始，陪你一起走。🌷</b></p>
 <p class="tl-start"><a class="tl-more-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header" target="_blank" rel="noopener">開始收信 →</a></p>
 </section>
 <p class="tl-home"><a href="/">← 回到 Dr. 小妍の線上書苑</a></p>
 </div>
+<script>
+(function(){
+  var end=Date.parse('2026-12-15T00:00:00+08:00'), box=document.getElementById('pv-strip');
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){ var t=Math.floor((end-Date.now())/1000); if(t<=0){ if(box) box.hidden=true; return; }
+    document.getElementById('cd-d').textContent=Math.floor(t/86400);
+    document.getElementById('cd-h').textContent=pad(Math.floor(t%86400/3600));
+    document.getElementById('cd-m').textContent=pad(Math.floor(t%3600/60)); }
+  tick(); setInterval(tick,1000);
+})();
+</script>
 </body>
 </html>
