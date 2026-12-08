@@ -425,6 +425,14 @@ footer .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #hm-list .hm-row.hm-lastspan .hm-date{background:#DCE6F2}
 #hm-list .hm-row.hm-lastspan .hm-date b,#hm-list .hm-row.hm-lastspan .hm-date small{color:#3D5E85}
 #hm-list.hm-grid .hm-row.hm-lastspan .hm-go{color:#4F78A8}
+/* 非學術研究的課（自媒體、做網站、剪影片）：霧藍，跟學術研究的課區分 */
+#hm-list .hm-row.hm-blue{border-color:#B7C9DE;background:#F5F8FC}
+#hm-list .hm-row.hm-blue:hover{border-color:#6F8FB5}
+#hm-list .hm-row.hm-blue .hm-date{background:#DCE6F2}
+#hm-list .hm-row.hm-blue .hm-date b,#hm-list .hm-row.hm-blue .hm-date small{color:#3D5E85}
+#hm-list.hm-grid .hm-row.hm-blue .hm-go{color:#4F78A8}
+/* 只橫跨整排、不改顏色 */
+.hm-grid .hm-row.hm-spanonly{grid-column:1/-1}
 /* 研究診斷班：橘色，比較顯眼 */
 #hm-list .hm-row.hm-widec{border-color:#F0B98A;background:#FFF7F0}
 #hm-list .hm-row.hm-widec:hover{border-color:#D9874A}
@@ -995,7 +1003,7 @@ body:has(#room-home:not([hidden])){background:var(--card)}
 
     <section class="hm-sec" id="events">
       <div class="wrap">
-        <div class="hm-video"><iframe src="https://www.youtube-nocookie.com/embed/xdTiDmEKAiw?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Dr. 小妍の線上書苑｜學術筆友計畫與近期活動介紹" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div>
+        <div class="hm-video"><iframe src="https://www.youtube-nocookie.com/embed/7wRgWjcjD7I?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" title="Dr. 小妍の線上書苑｜學術筆友計畫與近期活動介紹" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe></div>
         <p class="hm-video-hint">🔊 打開聲音，聽小妍老師聊聊線上書苑的故事。</p>
         <div class="hm-h"><h2>近期活動</h2></div>
         <div class="hm-list hm-grid" id="hm-list">
@@ -2253,22 +2261,26 @@ var REMIT = "https://docs.google.com/forms/d/e/1FAIpQLSderj6vESCafGO5p6hPQYG9YdX
 var EVENTS = [
   { id:"ws-1128", date:"11/28", wd:"（六）", time:"19:00–22:00", name:"文獻整合實戰班", sub:"把讀過的文獻，整理成有觀點的文獻探討",
     price:"NT$1,111", seats:"限額 15 人", fit:"文獻很多卻整合不起來、想用 AI 又怕寫錯的你", status:"剩 1 個名額", end:"2026-11-28T22:00:00+08:00", form:"ws", home:false },
-  { id:"prep-teach", date:"12/5", wd:"（六）", time:"14:00–16:00", name:"AI 輔助備課", sub:"從教學設計到教學簡報，運用 ChatGPT、Claude 與 NotebookLM",
-    price:"NT$555", seats:"線上・Google Meet", fit:"教師、講師、助教、臨床教學或醫學教育工作者，以及要帶讀書會的研究生", status:"剩最後 1 個名額", end:"2026-12-05T16:00:00+08:00", form:"https://docs.google.com/forms/d/e/1FAIpQLSdG5bUYyRbYsXHMlhet7bDQBU0jxa-eHgslS5s404HT6XAAbA/viewform", home:true },
   { id:"ws-1212", date:"12/12", wd:"（六）", time:"19:00–22:00", name:"研討會／期刊投稿實戰班", sub:"從挑選研討會、期刊到投稿，一步一步走過",
     price:"NT$1,111", seats:"限額 15 人", fit:"研究做完了，想整理成研討會或期刊文章的你", status:"", end:"2026-12-12T22:00:00+08:00", form:"ws", home:true },
-  { id:"ws-dx", date:"12/13・1/10", wd:"（日）", time:"19:00–22:00，選一場", name:"研究診斷班", sub:"5–7 人小班制，依照每位學員的研究困境提供個人研究診斷手冊，一起釐清研究卡關的原因與下一步方向。",
+  { id:"ws-dx", date:"12/13・1/10", wd:"（日）", time:"19:00–22:00，選一場", name:"研究診斷班", sub:"5–7 人小班制，依照每位學員的研究困境提供個人研究診斷手冊。只有一個模糊的想法，也可以帶著它來。",
     price:"NT$1,717", seats:"5–7 人小班", fit:"知道自己卡住，卻說不清楚卡在哪裡的你", status:"12/13 剩 3 個名額", end:"2027-01-10T22:00:00+08:00", form:"ws", home:true, wide:true },
-  { id:"ws-1219", date:"12/19", wd:"（六）", time:"19:00–22:00", name:"質性研究實戰班", sub:"訪談資料怎麼整理、分析，寫成研究發現",
+  { id:"ws-1219", date:"12/19", wd:"（六）", time:"19:00–22:00", name:"質性研究實戰班", sub:"從選擇方法、蒐集資料到分析，帶你完整走一遍",
     price:"NT$1,111", seats:"限額 15 人", fit:"正在規劃或進行質性研究的你", status:"", end:"2026-12-19T22:00:00+08:00", form:"ws", home:true },
-  { id:"prep-slides", date:"12/26", wd:"（六）", time:"20:00–22:00", name:"AI 輔助簡報與口試準備", sub:"一百多頁的論文，濃縮成委員聽得懂的 20 分鐘",
+  { id:"prep-slides", date:"12/26", wd:"（六）", time:"20:00–22:00", name:"AI 輔助簡報：讓知識被聽懂", sub:"善用 AI，讓自己累積的知識，成為一場別人聽得懂的報告。",
     price:"NT$555", seats:"線上・Google Meet", fit:"即將學位口試、計畫書口試的碩博士生，以及要在研討會做口頭發表的人", status:"", end:"2026-12-26T22:00:00+08:00", form:"https://docs.google.com/forms/d/e/1FAIpQLSdYtMGNNLTQpnxt1QPjGO2IHiFaXDQmLL8OQbSTzPs_5Xy_4w/viewform", home:true },
-  { id:"ws-0109", date:"1/9", wd:"（六）", time:"19:00–22:00", name:"文獻整合實戰班", sub:"把讀過的文獻，整理成有觀點的文獻探討",
+  { id:"ws-0109", date:"1/9", wd:"（六）", time:"19:00–22:00", name:"AI × 文獻整合實戰班", sub:"把讀過的文獻，整理成有觀點的文獻探討",
     price:"NT$1,111", seats:"限額 15 人", fit:"文獻很多卻整合不起來、想用 AI 又怕寫錯的你", status:"", end:"2027-01-09T22:00:00+08:00", form:"ws", home:true },
-  { id:"prep-imrad", date:"1/15", wd:"（五）", time:"20:00–22:00", name:"AI 輔助研究", sub:"從文獻探討、研究思考到 IMRaD 學術寫作，讓 AI 變成研究超能力。",
+  { id:"prep-imrad", date:"1/15", wd:"（五）", time:"20:00–22:00", name:"AI 輔助研究", sub:"從讀懂別人的研究，到理清自己的研究，讓 AI 成為你的研究助手。",
     price:"NT$555", seats:"限額 15 人", fit:"想掌握論文整體架構的碩博士生", status:"", end:"2027-01-15T22:00:00+08:00", form:"https://docs.google.com/forms/d/e/1FAIpQLSdYtMGNNLTQpnxt1QPjGO2IHiFaXDQmLL8OQbSTzPs_5Xy_4w/viewform", home:true },
-  { id:"ws-0130", date:"1/30", wd:"（六）", time:"19:00–22:00", name:"知識型自媒體經營實戰班", sub:"從個人品牌、AI 內容創作到知識變現，將你的專業轉化為一門生意",
-    price:"", seats:"", fit:"想經營個人品牌或知識型副業的研究生、教育工作者與創作者", status:"", end:"2027-01-30T22:00:00+08:00", form:"https://portaly.cc/ciyatsu/product/sTq70Q1eeZOA5O86fEsW", home:true }
+  { id:"prep-teach", date:"1/23", wd:"（六）", time:"14:00–16:00", name:"AI 輔助備課", sub:"從教學設計到教學簡報，運用 ChatGPT、Claude 與 NotebookLM",
+    price:"NT$555", seats:"線上・Google Meet", fit:"教師、講師、助教、臨床教學或醫學教育工作者，以及要帶讀書會的研究生", status:"", end:"2027-01-23T16:00:00+08:00", form:"https://docs.google.com/forms/d/e/1FAIpQLSdG5bUYyRbYsXHMlhet7bDQBU0jxa-eHgslS5s404HT6XAAbA/viewform", home:true },
+  { id:"ws-0130", date:"1/30", wd:"（六）", time:"19:00–22:00", name:"知識型自媒體經營實戰工作坊", sub:"從找到自己的定位、AI 輔助內容創作，到發展知識產品",
+    price:"", seats:"", fit:"想經營個人品牌或知識型副業的研究生、教育工作者與創作者", status:"", end:"2027-01-30T22:00:00+08:00", form:"https://portaly.cc/ciyatsu/product/sTq70Q1eeZOA5O86fEsW", blue:true, home:true },
+  { id:"say-web", date:"2/13", wd:"（六）", time:"14:00–16:30", name:"用說的，做網站", sub:"看懂 AI 是怎麼把一句話變成一個網站的。",
+    price:"NT$777", seats:"限額 20 人", fit:"", status:"", end:"2027-02-13T16:30:00+08:00", form:"https://docs.google.com/forms/d/e/1FAIpQLSc2b-WD0WRriMAd-GCWDK1tvUz0QBXwTnvP5obVpyA4n65vjg/viewform", blue:true, home:true },
+  { id:"say-video", date:"3/20", wd:"（六）", time:"14:00–16:30", name:"用說的，剪影片", sub:"不用學剪輯、不用寫程式｜跟 AI 說清楚你要的畫面，讓知識重點自己動起來",
+    price:"NT$777", seats:"限額 20 人", fit:"", status:"", end:"2027-03-20T16:30:00+08:00", form:"https://docs.google.com/forms/d/e/1FAIpQLSc2b-WD0WRriMAd-GCWDK1tvUz0QBXwTnvP5obVpyA4n65vjg/viewform", blue:true, home:true }
 ];
 </script>
 <script>
@@ -2281,9 +2293,9 @@ var EVENTS = [
   EVENTS.forEach(function(e){
     if(!e.home || now>Date.parse(e.end)) return;
     var go = e.status==='額滿' ? 'https://lin.ee/SFtObDd' : formUrl(e);
-    html+='<a class="hm-row'+(e.wide?' hm-widec':'')+'" href="'+go+'" target="_blank" rel="noopener"><span class="hm-date"><b>'+e.date.replace(/(\d{1,2})\/(\d{1,2})/g,function(m,x,y){return (x.length<2?'0'+x:x)+'/'+(y.length<2?'0'+y:y);})+'</b><small>'+e.wd+'<br>'+e.time+'</small></span><span class="hm-name"><b>'+e.name+tag(e)+'</b><small>'+e.sub+'</small></span><span class="hm-go">'+(e.status==='額滿'?'想等加場 →':'前往報名 →')+'</span></a>';
+    var tagA=e.form?'a':'div'; html+='<'+tagA+' class="hm-row'+(e.wide?' hm-widec':'')+(e.blue?' hm-blue':'')+'"'+(e.form?' href="'+go+'" target="_blank" rel="noopener"':'')+'><span class="hm-date"><b>'+e.date.replace(/(\d{1,2})\/(\d{1,2})/g,function(m,x,y){return (x.length<2?'0'+x:x)+'/'+(y.length<2?'0'+y:y);})+'</b><small>'+e.wd+'<br>'+e.time+'</small></span><span class="hm-name"><b>'+e.name+tag(e)+'</b><small>'+e.sub+'</small></span>'+(e.form?'<span class="hm-go">'+(e.status==='額滿'?'想等加場 →':'前往報名 →')+'</span>':'')+'</'+tagA+'>';
   });
-  if(l){ l.innerHTML=html; var wc=l.querySelector('.hm-widec'); if(wc){ wc.classList.add('hm-wide'); l.classList.add('has-wide'); var rest=[].filter.call(l.querySelectorAll('.hm-row'),function(r){return r!==wc;}); if(rest.length%2===1){ rest[rest.length-1].classList.add('hm-lastspan'); } } if(!html){ l.hidden=true; var hh=l.previousElementSibling; if(hh) hh.hidden=true; } }
+  if(l){ l.innerHTML=html; var wc=l.querySelector('.hm-widec'); if(wc){ wc.classList.add('hm-wide'); l.classList.add('has-wide'); var all=[].slice.call(l.querySelectorAll('.hm-row')), wi=all.indexOf(wc), before=all.slice(0,wi), after=all.slice(wi+1); if(before.length%2===1){ before[before.length-1].classList.add('hm-spanonly'); } if(after.length%2===1){ after[after.length-1].classList.add('hm-lastspan'); } } if(!html){ l.hidden=true; var hh=l.previousElementSibling; if(hh) hh.hidden=true; } }
   /* 各場次資訊列與標籤 */
   EVENTS.forEach(function(e){
     document.querySelectorAll('.ws-key[data-ev="'+e.id+'"]').forEach(function(k){
