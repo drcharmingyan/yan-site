@@ -3,14 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>學術筆友計畫｜Dr. 小妍の線上書苑</title>
+<title>試讀一封信｜學術筆友計畫｜Dr. 小妍の線上書苑</title>
 <meta name="robots" content="noindex">
-<!-- 紙本宣傳頁「免費試讀一封信」的固定入口。之後 Kit 試讀登記頁做好，只要改下面兩處網址。 -->
-<meta http-equiv="refresh" content="0; url=/#pp-sample">
-<script>location.replace('/#pp-sample');</script>
+<meta property="og:title" content="試讀一封信｜學術筆友計畫">
+<meta property="og:image" content="https://yan.pinkjaja.com/img/og-avatar.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- 紙本宣傳頁、講義「試讀」QR 的固定入口（yan.pinkjaja.com/try）。內容：第二季第 06 封官網試讀版（怯寶重寫提案，小珏 1208 23:21 選定，文字一字不改）；版面沿用官網第一季第 01 封試讀信的配色。 -->
+<style>
+:root{--paper:#FCF3F0;--ink:#4A3B33;--ink-soft:#75665D;--rose:#B9505D;--line:#EED9D3;
+--display:"LXGW WenKai TC","Noto Serif TC",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,#FBF3EA 0%,var(--paper) 100%);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:24px 18px 50px}
+.tl-banner{display:block;margin:0 0 16px}.tl-banner img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 10px 24px rgba(74,59,51,.12)}
+.tl-tag{font-size:14px;font-weight:700;color:var(--rose);letter-spacing:.04em;margin-bottom:14px}
+.tl-paper{background:#FFFDF8;border:1px solid #EFE3CF;border-radius:18px;padding:40px 46px 36px;box-shadow:0 12px 30px rgba(74,59,51,.10);font-size:16.5px;line-height:1.95}
+.tl-paper p{margin:0 0 6px}
+.tl-title{font-family:var(--display);font-size:clamp(24px,4vw,32px);line-height:1.45;margin-bottom:20px}
+.tl-from{color:var(--ink-soft);font-size:15px;margin-bottom:22px!important}
+.tl-subt{font-weight:700;color:#3F6FB5;font-size:15.5px;margin:-10px 0 18px!important}
+.tl-h{font-size:18px;margin:34px 0 12px;line-height:1.5}
+.tl-h span{background:linear-gradient(transparent 55%,#CFF0EC 55%);padding:0 2px}
+.tl-h3{font-size:17px;color:#8E4B6E;margin:24px 0 8px}
+.tl-paper-tag{display:inline-block;background:#FBEFF3;color:#8E4B6E;font-weight:700;border-radius:8px;padding:0 10px;margin-top:10px!important}
+.tl-q{border-left:4px solid #E3B7B0;background:#FBF1EE;border-radius:0 10px 10px 0;padding:10px 16px;margin:12px 0 16px;font-weight:700;color:#3F6FB5}
+.tl-ex{border:1.5px dashed #E3B7B0;background:#FFF8F5;border-radius:12px;padding:12px 16px;margin:12px 0 16px}
+.tl-pink{color:#C2185B}.tl-green{color:#2E7D32}.tl-blue{color:#3F6FB5}
+.tl-paper mark{background:#FFF1A8;padding:0 3px;border-radius:3px}
+.tl-note{font-size:14.5px;color:var(--ink-soft)}
+.tl-img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:18px auto 20px;max-width:620px}
+.tl-sign{margin-top:22px!important}
+.tl-invite{margin-top:26px;background:#fff;border:2px solid #EBD5E0;border-radius:18px;padding:30px 34px;box-shadow:0 12px 30px rgba(142,75,110,.10);font-size:16.5px;line-height:1.95}
+.tl-invite p{margin:0 0 6px}
+.tl-inv-h{font-family:var(--display);font-size:22px;font-weight:700;color:#8E4B6E;margin-bottom:10px!important}
+.tl-season{font-weight:700;color:#8E4B6E;background:#FBEFF3;display:inline-block;border-radius:999px;padding:0 12px;margin-top:10px!important}
+.tl-seasons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 16px}.tl-seasons>div{background:#FFF8FA;border:1.5px solid #EBD5E0;border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.8}.tl-seasons .tl-season{margin:0 0 6px!important}
+.tl-invite mark{background:#FFF1A8;padding:2px 8px;border-radius:6px;font-weight:700}
+@media (max-width:420px){.tl-seasons{grid-template-columns:1fr}}
+.tl-wrong{background:#FBEFF3;border-radius:10px;padding:8px 14px;margin:8px 0 12px!important}
+.tl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}.tl-chips span{background:#EEF4FB;color:#3F6FB5;font-weight:700;font-size:15px;border-radius:10px;padding:4px 12px}
+.tl-video{background:#EEF4FB;border:1.5px solid #CFE0F3;border-radius:14px;padding:12px 16px;margin:12px 0}.tl-video p{margin:0!important}
+.tl-flow{max-width:560px}
+.tl-start .tl-more-btn{display:block;width:80%;margin:0 auto;text-align:center}
+.tl-start{text-align:center;margin:22px 0 6px!important}
+.tl-more-btn{display:inline-block;background:#8E4B6E;color:#fff!important;text-decoration:none;font-weight:700;font-size:17px;border-radius:999px;padding:13px 34px;box-shadow:0 8px 20px rgba(142,75,110,.28)}
+.tl-home{text-align:center;margin-top:26px;font-size:14.5px}.tl-home a{color:#8E4B6E}
+@media (max-width:600px){.tl-paper,.tl-invite{padding:26px 20px;border-radius:14px}}
+</style>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:40px">
-<p>正在前往學術筆友計畫……</p>
-<p><a href="/#pp-sample">如果沒有自動跳轉，請按這裡</a></p>
+<body>
+<div class="wrap">
+<a class="tl-banner" href="/" title="進入 Dr. 小妍の書房"><img src="/img/tl_header.webp" alt="Dr. 小妍の書房：書房的燈一直亮著，有空進來坐坐吧" width="1200" height="427"></a>
+<p class="tl-tag">💌 學術筆友計畫・免費試讀｜第二季・第 06 封｜從文獻比較到文獻整合</p>
+<article class="tl-paper">
+<h1 class="tl-title">文獻看了十幾篇，為什麼寫出來還是像在逐篇報告？</h1>
+<p>嗨～親愛的筆友：</p>
+<p>如果你平常有在 Threads 上看到我的貼文，應該知道，我很常分享自己在研究時會用到的 AI Prompt。🤣</p>
+<p>其中有一個問題，似乎特別容易引起研究生的共鳴：</p>
+<p><b class="tl-pink">Paper 明明看了很多，寫出來卻還是很像「文獻排隊報告」。</b></p>
+<p>A 研究發現……</p>
+<p>B 研究發現……</p>
+<p>C 研究又發現……</p>
+<p>每一篇都認真讀過，也整理了研究目的、方法與結果。</p>
+<p>可是，當我們打開 Word，準備寫文獻探討時，卻不知道怎麼把它們放在一起。</p>
+<p>如果教授又留下一句「請加強文獻整合」，就更不知道該從哪裡改起了。😅</p>
+<p>到底是少了什麼呢？</p>
+<p>其實，可能不是少讀了哪一篇 Paper。</p>
+<p>而是我們還沒有真正開始思考：</p>
+<p><b class="tl-pink">這些研究彼此之間，究竟有什麼關係？</b></p>
+<p>今天這封信，我想陪你練習一件事：<b class="tl-green">讓三篇 Paper 開始彼此對話。🌱</b></p>
+<h2 class="tl-h"><span>🌿 一、摘要、比較、整合，有什麼不同？</span></h2>
+<p>假設我們想研究：</p>
+<blockquote class="tl-q">「生成式 AI 是否有助於學生學習？」</blockquote>
+<p>現在手上有三篇文獻。</p>
+<p class="tl-paper-tag">文獻 A｜AI 輔助寫作</p>
+<p>研究大學生使用生成式 AI 輔助寫作，發現<b>寫作表現有所提升</b>。</p>
+<p class="tl-paper-tag">文獻 B｜AI 輔助解題</p>
+<p>研究大學生使用生成式 AI 輔助解題，<b>沒有發現測驗成績有統計上顯著的差異</b>。</p>
+<p class="tl-paper-tag">文獻 C｜AI 輔助閱讀</p>
+<p>研究研究生使用生成式 AI 輔助閱讀，發現<b>學生自陳的學習投入程度有所提升</b>。</p>
+<p class="tl-note">小提醒：以上三篇都是為了教學設計的虛構案例，不是真實發表的研究。</p>
+<img class="tl-img tl-flow" src="/img/try_s206_flow.webp" alt="摘要、比較、整合，有什麼不同？三篇文獻（AI 輔助寫作、解題、閱讀）從排隊報告，到比較，再到整合成一個觀察" width="1240" height="2816">
+<p>好，現在我們來看看，怎麼把它們寫進文獻探討。</p>
+<h3 class="tl-h3">① 摘要：每一篇研究說了什麼？</h3>
+<p>我們可能會寫成：</p>
+<blockquote class="tl-ex">「研究 A 發現，生成式 AI 有助於提升學生的寫作表現。研究 B 未發現 AI 輔助解題能帶來顯著的測驗成績差異。研究 C 則發現，AI 輔助閱讀與較高的學習投入程度有關。」</blockquote>
+<p>這樣寫有錯嗎？</p>
+<p>沒有。</p>
+<p>可是，讀完之後，我們只知道三篇研究各自發現了什麼。</p>
+<p><b class="tl-pink">它們還是排著隊，一篇接著一篇報告。</b></p>
+<h3 class="tl-h3">② 比較：這些研究哪裡相同、哪裡不同？</h3>
+<p>現在，我們換個方式思考。</p>
+<p>這三篇研究都在討論 AI 與學生學習，但它們測量的是同一件事嗎？</p>
+<p>仔細看看：</p>
+<p>A 關心的是寫作表現。</p>
+<p>B 關心的是解題測驗成績。</p>
+<p>C 關心的是學生自陳的學習投入。</p>
+<p>你有沒有發現？</p>
+<p><b class="tl-pink">寫作表現、測驗成績、學習投入，其實不是同一個概念。</b></p>
+<p>而且，A 和 C 觀察到正向結果，B 卻沒有發現顯著差異。</p>
+<p>這時候，我們就可以開始問：</p>
+<p>為什麼研究結果不同？</p>
+<p>會不會和學習任務、AI 使用方式，或研究測量的指標有關？</p>
+<p>不過，要記得，這些目前都只是值得進一步確認的可能性，<b>不能直接當成研究結論。</b></p>
+<h3 class="tl-h3">③ 整合：把研究放在一起，我們看見了什麼？</h3>
+<p>現在，我們再往前走一步。</p>
+<p>如果要用這三篇研究，回答「生成式 AI 是否有助於學生學習」，我們真的能直接說「有幫助」或「沒有幫助」嗎？</p>
+<p>好像沒那麼簡單，對不對？</p>
+<p>因為不同研究關注的學習面向並不一樣。</p>
+<p>所以，我們可以試著寫成：</p>
+<blockquote class="tl-ex">過去研究從不同學習情境探討生成式 AI 與學生學習的關係。部分研究觀察到寫作表現或學習投入的正向結果（研究 A、C），但也有研究未發現解題測驗成績有顯著差異（研究 B）。<b class="tl-pink">這些研究顯示，不同學習面向呈現的結果並不一致。</b>因此，除了探討生成式 AI 是否有助於學習，也值得進一步了解不同 AI 使用方式與學習結果之間的關係。</blockquote>
+<p>你看！</p>
+<p>我們沒有增加任何新的 Paper。</p>
+<p>但這次，我們不只是報告三篇研究，而是開始形成一個整體性的觀察。</p>
+<p><b class="tl-pink">這就是文獻整合很重要的一步：從「每篇研究說了什麼」，走向「這些研究放在一起，告訴我們什麼」。</b></p>
+<p>當然，整合不一定每次都要提出新的研究問題。</p>
+<p>有時候，能夠指出研究之間的共同點、差異，以及目前證據還不能回答的問題，就已經很有價值了。</p>
+
+<h2 class="tl-h"><span>🌿 二、讓 AI 幫忙比較，但不要把判斷也交出去</span></h2>
+<p>讀到這裡，你可能會想：</p>
+<blockquote class="tl-q">「老師，我懂了！可是我手上有幾十篇 Paper，難道要全部自己慢慢比較嗎？」🤣</blockquote>
+<p>這時候，AI 就可以派上用場了。</p>
+<p>像 NotebookLM，或是你平常使用的生成式 AI 工具，都可以協助我們整理文獻。</p>
+<p>例如，我們可以請 AI：</p>
+<p>依照研究問題，把文獻分成不同群組。</p>
+<p>比較研究對象、方法、測量指標與主要發現。</p>
+<p>找出研究之間的共同點與差異。</p>
+<p>不過，我想特別提醒你：</p>
+<p><b class="tl-pink">AI 幫我們整理出文獻關係，不代表文獻整合就已經完成。</b></p>
+<p>假設 AI 告訴你：</p>
+<p class="tl-wrong">「研究結果不同，是因為學生的數位素養不同。」</p>
+<p>聽起來很合理，對不對？</p>
+<p>但如果原本的三篇研究根本沒有測量數位素養，我們就不能把這個解釋當成已經證實的結論。</p>
+<p>所以，當 AI 提出整合結果時，我們還是要回到原文確認：</p>
+<blockquote class="tl-q">這是研究真的發現的，還是 AI 幫我們推測出來的？</blockquote>
+<p>AI 可以陪我們找出值得注意的關係。</p>
+<p><b class="tl-green">但最後，哪些說法有證據支持，仍然需要研究者自己判斷。🌱</b></p>
+<h2 class="tl-h"><span>🌿 三、今天的小練習：讓兩三篇 Paper 開始對話</span></h2>
+<p>今天，我想邀請你試著做一件小事。</p>
+<p>找出兩到三篇你已經讀過，而且探討相近問題的 Paper。</p>
+<p>先不要急著寫正式段落。</p>
+<p>試著完成這句話：</p>
+<blockquote class="tl-q">「把這幾篇研究放在一起看，我發現＿＿＿＿＿＿。」</blockquote>
+<p>接著再問自己：</p>
+<p><b>哪些研究支持我的這個觀點？</b></p>
+<p><b>有哪些事情，是目前的證據還不能確定的？</b></p>
+<p>如果你能找到一個共同點，或是發現一個看起來相同、其實不太一樣的地方，<b class="tl-green">那就已經是很好的開始了。</b></p>
+<h2 class="tl-h"><span>📚 今天的學習單</span></h2>
+<p>《讓三篇 Paper 開始對話：文獻比較與整合學習單》</p>
+<p>在正式的筆友信裡，我也準備了三組 AI Prompt，陪你一步一步練習：</p>
+<div class="tl-chips"><span>Prompt ①｜文獻分群</span><span>Prompt ②｜文獻比較</span><span>Prompt ③｜文獻整合</span></div>
+<p>另外還有文獻比較表與證據檢查問題，幫助你把今天的觀念帶回自己的研究。</p>
+<img class="tl-img" style="max-width:380px" src="/img/try_s206_sheet.webp" alt="學習單封面：讓三篇 Paper 開始對話｜文獻比較與整合學習單" width="1055" height="1491" loading="lazy">
+<h2 class="tl-h"><span>🌷 小妍老師的學術私房話</span></h2>
+<p>親愛的筆友：</p>
+<p>我一直覺得，文獻探討最讓人挫折的地方，就是明明已經很認真讀了好多篇 Paper，卻還是不知道怎麼把它們寫在一起。</p>
+<p><b class="tl-green">但我想告訴你，之前花在閱讀上的時間，並沒有白費。</b></p>
+<p>因為我們本來就需要先看懂每一篇研究，才有辦法慢慢理解它們之間的關係。</p>
+<p>所以，逐篇摘要不是做錯了什麼。</p>
+<p>它只是還可以再往前走一步。</p>
+<p>也不用急著一次就寫出很漂亮的整合段落。</p>
+<p><b class="tl-green">先從兩三篇 Paper 開始，慢慢練習就好。🌱</b></p>
+<h2 class="tl-h"><span>💌 也歡迎你回信跟我分享！</span></h2>
+<p>你現在寫文獻探討時，最常遇到什麼困難呢？</p>
+<p>是讀了很多篇卻不知道怎麼整理，還是已經看出研究之間的差異，卻不知道怎麼寫成一段文字？</p>
+<p>成為筆友之後，很歡迎你直接回信跟我聊聊，我會親自回覆。</p>
+<p>就算只說一句<mark>「我在」</mark>，我也很高興這封信有到你的手中。</p>
+<p>下一封信，我們會繼續聊聊：</p>
+<p><b class="tl-blue">一篇 Paper，怎麼寫進自己的文獻探討？</b></p>
+<p>那我們下一封信見！</p>
+<p class="tl-sign"><b class="tl-green">小妍老師 💛</b></p>
+</article>
+<section class="tl-invite">
+<p class="tl-inv-h">💌 如果你也想收到下一封信</p>
+<p>剛剛讀完的，是《學術筆友計畫》第二季的第 06 封。</p>
+<p><b class="tl-pink">這個計畫，是我寫給正在研究與論文路上努力的你，一封又一封的陪伴信。</b></p>
+<div class="tl-seasons"><div><p class="tl-season">第一季｜15 封信</p><p>從研究起點、研究問題，到慢慢找回面對論文的勇氣。</p></div><div><p class="tl-season">第二季｜17 封信</p><p>陪你練習文獻閱讀、研究設計與論文寫作，理解自己究竟卡在哪裡。</p></div></div>
+<p class="tl-key"><b class="tl-pink">成為新筆友後，你會從第一季第一封信開始收信。</b>每封信都會寄到你的信箱，<b class="tl-pink">附上一份學習單</b>。</p>
+<div class="tl-video"><p>如果你比較喜歡看影片，也可以選擇影音版。</p><p><b class="tl-blue">影音版包含兩季文字信，以及第一季的 15 支教學講解影片。</b></p></div>
+<p><mark class="tl-early">目前早鳥優惠至 12/14。</mark></p>
+<p>如果你也想有人陪著你，把那些原本不知道怎麼開始的研究問題，慢慢拆成可以練習的小步驟……</p>
+<p><b class="tl-green">很期待從第一封信開始，陪你一起走。🌷</b></p>
+<p class="tl-start"><a class="tl-more-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header" target="_blank" rel="noopener">開始收信 →</a></p>
+</section>
+<p class="tl-home"><a href="/">← 回到 Dr. 小妍の線上書苑</a></p>
+</div>
 </body>
 </html>
