@@ -977,6 +977,54 @@ body:has(#room-home:not([hidden])){background:var(--card)}
 #hm-list .hm-date b{color:#557352}
 #hm-list .hm-go{background:#6F8E6B}
 #hm-list.hm-grid .hm-go{background:none;color:#557352}
+
+/* 筆友頁四格動態（分身10 交件 1209，class 加 p4- 前綴避免撞名） */
+.p4-pv{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;container-type:inline-size}
+/* 1 來信 */
+.p4-c1{background:#F6DDD3 url(img/penpal4/bg.webp) center/cover no-repeat}
+.p4-c1 .p4-xy{position:absolute;left:-2%;bottom:-2%;height:94%;z-index:2}
+.p4-c1 .p4-env{position:absolute;right:6%;top:34%;width:44%;z-index:3}
+.p4-c1 .p4-letter{position:absolute;right:4%;top:6%;width:56%;height:88%;z-index:4;background:url(img/penpal4/paper.webp) center/100% 100% no-repeat;filter:drop-shadow(0 6px 14px rgba(120,70,60,.15));padding:9% 7% 7%;font-family:var(--display);opacity:0}
+.p4-letter .p4-hi{font-size:clamp(14px,3.9cqw,18px);color:var(--rose);margin-bottom:.5em;opacity:0}
+.p4-letter p{margin:0 0 .35em;font-size:clamp(15px,4.4cqw,19px);line-height:1.55;opacity:0;text-wrap:pretty}
+.p4-letter p.p4-mark span{background:linear-gradient(transparent 58%,#F6D9D0 58%)}
+.p4-letter .p4-sig{position:absolute;right:8%;bottom:6%;font-size:clamp(12px,3.4cqw,15px);color:var(--ink-soft);opacity:0}
+.p4-play .p4-env{animation:p4k-env 11s ease-in-out infinite}.p4-play .p4-letter{animation:p4k-let 11s ease-in-out infinite}
+.p4-play .p4-letter .p4-hi{animation:p4k-l1 11s ease-out infinite}.p4-play .p4-letter p:nth-of-type(1){animation:p4k-l2 11s ease-out infinite}
+.p4-play .p4-letter p:nth-of-type(2){animation:p4k-l3 11s ease-out infinite}.p4-play .p4-letter p:nth-of-type(3){animation:p4k-l4 11s ease-out infinite}
+.p4-play .p4-letter .p4-sig{animation:p4k-l5 11s ease-out infinite}
+@keyframes p4k-env{0%{transform:translateY(8%) rotate(-4deg);opacity:1}6%{transform:translateY(0) rotate(-2deg)}12%{transform:translateY(4%) rotate(-3deg);opacity:1}18%{transform:translateY(30%) scale(.85);opacity:0}92%{opacity:0;transform:translateY(8%) rotate(-4deg)}100%{opacity:1;transform:translateY(8%) rotate(-4deg)}}
+@keyframes p4k-let{0%,13%{opacity:0;transform:translateY(22%) scale(.92)}20%{opacity:1;transform:none}90%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(-4%)}}
+@keyframes p4k-l1{0%,20%{opacity:0;transform:translateY(6px)}24%,90%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes p4k-l2{0%,26%{opacity:0;transform:translateY(6px)}31%,90%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes p4k-l3{0%,36%{opacity:0;transform:translateY(6px)}41%,90%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes p4k-l4{0%,46%{opacity:0;transform:translateY(6px)}51%,90%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes p4k-l5{0%,56%{opacity:0}61%,90%{opacity:1}96%,100%{opacity:0}}
+/* 2 學習單：四頁輪流，翻到的那頁慢慢放大看細節 */
+.p4-c2{background:radial-gradient(120% 90% at 70% 20%,#F3F6EF 0%,#E9EEE3 60%,#DDE6D6 100%)}
+.p4-c2 .p4-pg{position:absolute;top:5%;left:12%;width:76%;aspect-ratio:1105/1430;border-radius:6px;box-shadow:0 10px 24px rgba(60,80,55,.18);background-size:100% auto;background-repeat:no-repeat;opacity:0}
+.p4-c2.p4-play .p4-pg{animation:p4k-pg 16s ease-in-out infinite}
+.p4-c2 .p4-pg:nth-child(2){animation-delay:4s}.p4-c2 .p4-pg:nth-child(3){animation-delay:8s}.p4-c2 .p4-pg:nth-child(4){animation-delay:12s}
+@keyframes p4k-pg{0%{opacity:0;transform:translate(16%,0) rotate(3deg)}4%{opacity:1;transform:translate(0,0)}8%{transform:translate(0,0)}22%{opacity:1;transform:translate(0,-52%)}25%{opacity:0;transform:translate(-12%,-52%) rotate(-3deg)}100%{opacity:0}}
+.p4-c2 .p4-zoom{position:absolute;inset:0;opacity:0;background-repeat:no-repeat}
+/* 3 Prompt */
+.p4-c3{background:radial-gradient(120% 90% at 30% 20%,#F6F1F8 0%,#EEE7F1 60%,#E3D9E9 100%)}
+.p4-c3 .p4-win{position:absolute;inset:7% 6%;background:#FFFDFE;border:1.5px solid #DCCDE3;border-radius:12px;box-shadow:0 8px 20px rgba(90,60,110,.12);overflow:hidden}
+.p4-c3 .p4-bar{height:12%;background:#EFE6F3;display:flex;align-items:center;gap:5px;padding:0 4%}
+.p4-c3 .p4-bar i{width:8px;height:8px;border-radius:50%;background:#D7C3DF;display:block}
+.p4-c3 .p4-bar em{font-style:normal;font-size:clamp(11px,3.1cqw,14px);color:#7A6386;margin-left:6px}
+.p4-c3 .p4-body{position:absolute;top:12%;left:0;right:0;bottom:0;padding:4% 6%;overflow:hidden}
+.p4-c3 .p4-track{font-family:var(--display);font-size:clamp(15px,4.4cqw,19px);line-height:1.6;color:var(--ink)}
+.p4-c3 .p4-pl{opacity:0}
+.p4-c3 .p4-pl.p4-mk span{background:linear-gradient(transparent 58%,#F3DDE9 58%)}
+.p4-c3.p4-play .p4-track{animation:p4k-scroll 14s ease-in-out infinite}
+@keyframes p4k-scroll{0%,42%{transform:translateY(0)}62%,92%{transform:translateY(-38%)}100%{transform:translateY(-38%)}}
+.p4-c3.p4-play .p4-pl:nth-child(1){animation:p4k-pl0 14s ease-out infinite}@keyframes p4k-pl0{0%,4%{opacity:0;transform:translateY(6px)}8%,92%{opacity:1;transform:none}98%,100%{opacity:0}}.p4-c3.p4-play .p4-pl:nth-child(2){animation:p4k-pl1 14s ease-out infinite}@keyframes p4k-pl1{0%,12%{opacity:0;transform:translateY(6px)}16%,92%{opacity:1;transform:none}98%,100%{opacity:0}}.p4-c3.p4-play .p4-pl:nth-child(3){animation:p4k-pl2 14s ease-out infinite}@keyframes p4k-pl2{0%,20%{opacity:0;transform:translateY(6px)}24%,92%{opacity:1;transform:none}98%,100%{opacity:0}}.p4-c3.p4-play .p4-pl:nth-child(4){animation:p4k-pl3 14s ease-out infinite}@keyframes p4k-pl3{0%,28%{opacity:0;transform:translateY(6px)}32%,92%{opacity:1;transform:none}98%,100%{opacity:0}}.p4-c3.p4-play .p4-pl:nth-child(5){animation:p4k-pl4 14s ease-out infinite}@keyframes p4k-pl4{0%,36%{opacity:0;transform:translateY(6px)}40%,92%{opacity:1;transform:none}98%,100%{opacity:0}}.p4-c3.p4-play .p4-pl:nth-child(6){animation:p4k-pl5 14s ease-out infinite}@keyframes p4k-pl5{0%,44%{opacity:0;transform:translateY(6px)}48%,92%{opacity:1;transform:none}98%,100%{opacity:0}}.p4-c3.p4-play .p4-pl:nth-child(7){animation:p4k-pl6 14s ease-out infinite}@keyframes p4k-pl6{0%,52%{opacity:0;transform:translateY(6px)}56%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+/* 4 影音 */
+.p4-c4{background:radial-gradient(120% 90% at 30% 20%,#FBF0EF 0%,#F3E3E2 60%,#EBD3D2 100%);display:flex;align-items:center;justify-content:center}
+.p4-c4 video{width:90%;border-radius:10px;box-shadow:0 10px 24px rgba(120,60,60,.18);display:block}
+@media (prefers-reduced-motion:reduce){.p4-play *{animation:none!important}.p4-c1 .p4-env{opacity:0}.p4-letter,.p4-letter *,.p4-c3 .p4-pl{opacity:1!important}.p4-c2 .p4-pg:first-child{opacity:1}}
+
 </style>
 </head>
 <body>
@@ -1370,17 +1418,17 @@ body:has(#room-home:not([hidden])){background:var(--card)}
 
   <!-- PP SAMPLE -->
   <section id="pp-sample">
-    <div class="wrap">
-      <span class="eyebrow">實際教材展示</span>
-      <h2>每封信裡，會收到這些東西</h2>
-      <div class="four">
-        <a class="four-c" href="/try"><span class="four-i">💌</span><b>學術筆友來信</b><small>從研究問題、文獻探討到論文寫作，透過一封封信，陪你理解研究方法、釐清思緒，找到繼續寫下去的方向。</small><span class="four-go">免費試讀一封信 →</span></a>
-        <a class="four-c js-open-sheet" href="#tr-sheet"><span class="four-i">📝</span><b>學習單展示</b><small>第一封信附的「研究甘特圖小筆記」，把論文拆成今天做得到的一小步</small><span class="four-go">看甘特圖學習單 →</span></a>
-        <a class="four-c js-modal" data-modal="prompt-modal" href="#pp-sample"><span class="four-i">💬</span><b>AI Prompt 範例</b><small>讓 AI 陪你思考，不是替你決定</small><span class="four-go">看 AI Prompt 範例 →</span></a>
-        <a class="four-c js-modal" data-modal="video-modal" href="#pp-sample"><span class="four-i">🎬</span><b>影音內容介紹</b><small>第一季影音版・預購中</small><span class="four-go">看影音內容介紹 →</span></a>
-      </div>
+  <div class="wrap">
+    <span class="eyebrow">實際教材展示</span>
+    <h2>每封信裡，會收到這些東西</h2>
+    <div class="four">
+      <a class="four-c" href="/try"><div class="p4-pv p4-c1"><img class="p4-env" alt="" src="img/penpal4/envelope.webp"><div class="p4-letter"><div class="p4-hi">嗨，親愛的筆友 🌷</div><p><span>原來今天不是要完成論文，</span></p><p class="p4-mark"><span>只是整理兩篇文獻；</span></p><p><span>今天的我，準備先完成哪一小步呢？</span></p><div class="p4-sig">Dr. 小妍</div></div><img class="p4-xy" alt="小妍老師" src="img/penpal4/xiaoyan.webp"></div><b>學術筆友來信</b><small>從研究問題、文獻探討到論文寫作，透過一封封信，陪你理解研究方法、釐清思緒，找到繼續寫下去的方向。</small><span class="four-go">免費試讀一封信 →</span></a>
+      <a class="four-c js-open-sheet" href="#tr-sheet"><div class="p4-pv p4-c2"><div class="p4-pg" style="background-image:url(img/penpal4/gantt_p1.webp)"></div><div class="p4-pg" style="background-image:url(img/penpal4/gantt_p6.webp)"></div><div class="p4-pg" style="background-image:url(img/penpal4/gantt_p11.webp)"></div><div class="p4-pg" style="background-image:url(img/penpal4/gantt_p13.webp)"></div></div><b>學習單展示</b><small>第一封信附的「研究甘特圖小筆記」，把論文拆成今天做得到的一小步</small><span class="four-go">看甘特圖學習單 →</span></a>
+      <a class="four-c js-modal" data-modal="prompt-modal" href="#pp-sample"><div class="p4-pv p4-c3"><div class="p4-win"><div class="p4-bar"><i></i><i></i><i></i><em>第二季・第 01 封附的 AI 加碼練習</em></div><div class="p4-body"><div class="p4-track"><div class="p4-pl"><span>請當我的研究對話夥伴，</span></div><div class="p4-pl"><span>以蘇格拉底式提問陪我探索真正關心的問題。</span></div><div class="p4-pl"><span>請總共問我五個循序漸進的問題，</span></div><div class="p4-pl p4-mk"><span>一次只問一題，</span></div><div class="p4-pl"><span>等我回答後再追問。</span></div><div class="p4-pl"><span>不要假設我已有答案，</span></div><div class="p4-pl p4-mk"><span>也不要替我編造研究缺口。</span></div></div></div></div></div><b>AI Prompt 範例</b><small>讓 AI 陪你思考，不是替你決定</small><span class="four-go">看 AI Prompt 範例 →</span></a>
+      <a class="four-c js-modal" data-modal="video-modal" href="#pp-sample"><div class="p4-pv p4-c4"><video muted loop playsinline preload="none" poster="img/penpal4/dieduile_poster.webp" src="img/penpal4/dieduile.mp4"></video></div><b>影音內容介紹</b><small>第一季影音加購版・預購中</small><span class="four-go">看影音內容介紹 →</span></a>
     </div>
-  </section>
+  </div>
+</section>
 
   <!-- PP TESTIMONIALS -->
   <section class="pp-band" style="padding-top:56px">
@@ -2414,7 +2462,7 @@ document.querySelectorAll(".ss-tab").forEach(function(b){b.addEventListener("cli
   <div class="lt-modal-in" role="dialog" aria-modal="true" aria-label="影音內容介紹">
     <button type="button" class="lt-x js-modal-close">✕ 關閉</button>
     <div class="sheet-body">
-      <p class="tl-tag">🎬 第一季影音版・預購中</p>
+      <p class="tl-tag">🎬 第一季影音加購版・預購中</p>
       <ul class="pm-ul"><li>第一季 15 封信，每封都有一支 5–7 分鐘影片，共 75 分鐘以上</li><li>不是把信念一遍，是重新講解每封信的核心概念</li><li>文字信照常寄出，影片另外看</li></ul>
       <div class="pp-video pv-modal"><p class="pv-t">早鳥優惠到 12/14（一）23:59</p><p class="pv-p">兩季文字＋第一季影音 <b>NT$2,011</b></p><p class="pv-n">影片 2027/1/11 開始寄，3/17 前完成 15 支，可觀看到 2028/6/30。如果影片沒有如期開始或完成，影音部分退還 500 元。</p></div>
     </div>
@@ -2432,5 +2480,17 @@ document.querySelectorAll(".ss-tab").forEach(function(b){b.addEventListener("cli
 })();
 </script>
 
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pvs=[].slice.call(document.querySelectorAll('#pp-sample .p4-pv'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    var pv=en.target,i=pvs.indexOf(pv),vd=pv.querySelector('video');
+    if(en.isIntersecting){setTimeout(function(){pv.classList.add('p4-play');if(vd&&!reduce)vd.play().catch(function(){});},i*900);}
+    else{pv.classList.remove('p4-play');if(vd)vd.pause();}
+  });},{threshold:.4});
+  pvs.forEach(function(pv){io.observe(pv);});
+})();
+</script>
 </body>
 </html>
