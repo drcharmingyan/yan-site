@@ -1025,6 +1025,36 @@ body:has(#room-home:not([hidden])){background:var(--card)}
 .p4-c4 video{width:90%;border-radius:10px;box-shadow:0 10px 24px rgba(120,60,60,.18);display:block}
 @media (prefers-reduced-motion:reduce){.p4-play *{animation:none!important}.p4-c1 .p4-env{opacity:0}.p4-letter,.p4-letter *,.p4-c3 .p4-pl{opacity:1!important}.p4-c2 .p4-pg:first-child{opacity:1}}
 
+.pw-wrap{color:#4A3B33}
+.pw-hero{clear:both;position:relative;margin:-4px -4px 8px;height:200px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#FFF6EF 0%,#FBE7DD 70%,#F6D9CF 100%)}
+.pw-hero img{position:absolute;left:50%;bottom:-2px;height:192px;width:auto;transform:translateX(-50%)}
+.pw-tag{display:inline-block;background:#F6DFDA;color:#B9505D;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+.pw-h{font-size:24px;margin:10px 0 16px;line-height:1.35;color:#4A3B33}
+.pw-ask{background:#F8EDE7;border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.pw-ask small{color:#B9505D;font-weight:700;font-size:13px}
+.pw-ask p{margin:6px 0 0;font-size:17px;line-height:1.6}
+.pw-ask p.pw-q1{font-weight:700}
+.pw-guide{font-size:16px;line-height:1.7;color:#75665D;margin:0 0 10px}
+.pw-pc{background:#FFFDFA;border:1.5px solid #EED9D3;border-radius:16px;padding:14px 16px 16px;margin-bottom:20px}
+.pw-pc-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.pw-pc-hd b{font-size:14px;color:#B9505D}
+.pw-cp{background:#B9505D;color:#fff;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:36px}
+.pw-pc p{margin:0;font-size:16.5px;line-height:1.8}
+.pw-h3{font-size:18px;margin:0 0 10px;color:#B9505D}
+.pw-st{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.pw-st i{flex:none;width:30px;height:30px;border-radius:50%;background:#F6DFDA;color:#B9505D;font-style:normal;font-weight:700;font-size:14px;display:grid;place-items:center}
+.pw-st b{display:block;font-size:16.5px}.pw-st span{font-size:15px;color:#75665D;line-height:1.6}
+.pw-tip{background:#EFF2E9;border-radius:16px;padding:12px 16px;margin:18px 0}
+.pw-tip b{color:#5E7A5A;font-size:14px}.pw-tip p{margin:4px 0 0;font-size:16px;line-height:1.7}
+.pw-quote{border-left:4px solid #F6DFDA;padding:2px 0 2px 14px;margin:0 0 20px}
+.pw-quote small{color:#75665D;font-size:13px}
+.pw-quote p{margin:6px 0;font-size:16px;line-height:1.75}
+.pw-quote em{font-style:normal;font-size:13px;color:#75665D}
+.pw-end{text-align:center;padding-top:6px;border-top:1px dashed #EED9D3}
+.pw-end b{display:block;font-size:18px;margin:16px 0 4px}
+.pw-end p{margin:0 0 14px;font-size:15px;color:#75665D;line-height:1.6}
+.pw-go{display:inline-block;background:#B9505D;color:#fff!important;border-radius:999px;padding:12px 28px;font-weight:700;font-size:16px;text-decoration:none}
+.pw-close{display:block;margin:12px auto 0;background:none;border:0;font:inherit;font-size:14px;color:#75665D;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2451,11 +2481,22 @@ document.querySelectorAll(".ss-tab").forEach(function(b){b.addEventListener("cli
   <div class="lt-modal-in" role="dialog" aria-modal="true" aria-label="AI Prompt 範例">
     <button type="button" class="lt-x js-modal-close">✕ 關閉</button>
     <div class="sheet-body">
-      <p class="tl-tag">💬 第二季・第 01 封附的 AI 加碼練習</p>
-      <p class="pm-t">「請當我的研究對話夥伴，以蘇格拉底式提問陪我探索真正關心的問題。請總共問我五個循序漸進的問題，一次只問一題，等我回答後再追問。不要假設我已有答案，也不要替我編造研究缺口。結束後，請保留我的原意，整理出我目前關心的問題、在意的原因，以及還需要查證的地方。」</p>
-      <p class="pm-n">AI 在這裡是提問的夥伴，不是替你決定研究方向的人。</p>
+<div class="pw-wrap">
+  <div class="pw-hero"><img alt="小妍老師和蘇格拉底在石階上聊天" src="img/penpal4/pw_socrates.webp"></div>
+  <span class="pw-tag">第二季・第 01 封｜AI 加碼練習</span>
+  <h3 class="pw-h">讓 AI 陪你問五個問題</h3>
+  <div class="pw-ask"><small>在開始之前，先問問自己⋯⋯</small><p class="pw-q1">最近有沒有哪個問題，讓你一直放不下？</p><p>你為什麼會在意這件事？</p></div>
+  <p class="pw-guide">把下面這段文字複製給 AI，讓它陪你慢慢探索，而不是替你決定研究題目：</p>
+  <div class="pw-pc"><div class="pw-pc-hd"><b>AI Prompt</b><button type="button" class="pw-cp" data-pw-copy>複製 Prompt</button></div><p class="pw-prompt">請當我的研究對話夥伴，以蘇格拉底式提問陪我探索真正關心的問題。請總共問我五個循序漸進的問題，一次只問一題，等我回答後再追問。不要假設我已有答案，也不要替我編造研究缺口。結束後，請保留我的原意，整理出我目前關心的問題、在意的原因，以及還需要查證的地方。</p></div>
+  <p class="pw-h3">試著這樣使用</p>
+  <div class="pw-st"><i>01</i><div><b>複製上方的 Prompt</b><span>開啟你平常使用的 AI 對話工具。</span></div></div>
+  <div class="pw-st"><i>02</i><div><b>讓 AI 一次問你一個問題</b><span>按照自己的想法慢慢回答。</span></div></div>
+  <div class="pw-st"><i>03</i><div><b>回頭看看整理後的對話</b><span>找出自己真正關心、還需要查證的地方。</span></div></div>
+  <div class="pw-tip"><b>小妍老師的提醒</b><p>AI 的整理只是對話紀錄，不代表研究問題或研究缺口已經被證實。</p></div>
+  <div class="pw-quote"><small>另一封筆友來信的真實練習回饋</small><p>「接著，它一次只問我一個問題，讓我慢慢地在老師給的許多建議之下，理清那一段應該要呈現出哪些重點。」</p><em>— 使用第一季第 06 封 Prompt 後的筆友回饋</em></div>
+  <div class="pw-end"><b>研究上的問題，可以慢慢想。</b><p>如果你也喜歡這樣的研究練習，歡迎成為我的學術筆友。</p><a class="pw-go" href="https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header" target="_blank" rel="noopener">開始收信 →</a><button type="button" class="pw-close js-modal-close">關閉，回到筆友計畫</button></div>
+</div>
     </div>
-    <p style="text-align:center;margin:18px 0 6px"><button type="button" class="lt-x2 js-modal-close">✕ 關閉，回到筆友計畫</button></p>
   </div>
 </div>
 <div class="lt-modal js-modal-box" id="video-modal" hidden>
@@ -2495,6 +2536,18 @@ document.querySelectorAll(".ss-tab").forEach(function(b){b.addEventListener("cli
 <script>
 (function(){var v=document.getElementById('pp-dvid-v');if(!v||!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.4){var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(!v.paused){v.pause();}});},{threshold:[0,.4]}).observe(v);})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('[data-pw-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=btn.closest('.pw-pc').querySelector('.pw-prompt').textContent;
+      var done=function(){btn.textContent='已複製 ✓';setTimeout(function(){btn.textContent='複製 Prompt';},2000);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}
+      function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}
+    });
+  });
+})();
 </script>
 </body>
 </html>
