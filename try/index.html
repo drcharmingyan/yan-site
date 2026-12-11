@@ -233,14 +233,14 @@ body{background:linear-gradient(180deg,#FBF3EA 0%,var(--paper) 100%);color:var(-
   tick(); setInterval(tick,1000);
 })();
 </script>
-<!-- 手機底部固定欄：倒數到 12/14 23:59，12/15 起自動消失 -->
+<!-- 底部固定欄（手機與電腦）：倒數到 12/14 23:59，12/15 起自動消失 -->
 <style>
 .mbar{display:none}
-@media (max-width:700px){
-  body.has-mbar{padding-bottom:72px}
+@media all{
+  body.has-mbar{padding-bottom:76px}
   .mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;
     background:#FFFDF8;border-top:1.5px solid #EBD5E0;box-shadow:0 -6px 18px rgba(74,59,51,.12);
-    padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+    padding:10px max(14px,calc((100% - 780px)/2 + 18px)) calc(10px + env(safe-area-inset-bottom))}
   .mbar[hidden]{display:none}
   .mbar-t{font-size:14px;font-weight:700;color:var(--ink);line-height:1.35}
   .mbar-t b{display:block;color:#8E4B6E;font-size:16px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
