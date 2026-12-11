@@ -2287,7 +2287,7 @@ var REMIT = "https://docs.google.com/forms/d/e/1FAIpQLSderj6vESCafGO5p6hPQYG9YdX
     document.querySelectorAll('.pp-self').forEach(function(x){ x.hidden=!isSelf; });
     document.querySelectorAll('.pp-ref').forEach(function(x){ x.hidden=isSelf; });
     var sbb=document.getElementById('pp-sbb'), sbt=document.getElementById('pp-sbt');
-    if(sbb && isSelf){ sbb.href='https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header'; sbb.target='_blank'; sbb.textContent='開始收信'; if(sbt) sbt.textContent='第一季影音版・早鳥優惠到 12/14'; }
+    if(sbb && isSelf){ sbb.href='https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header'; sbb.target='_blank'; sbb.textContent='開始收信'; if(sbt) sbt.textContent=(Date.now()<Date.parse('2026-12-15T00:00:00+08:00'))?'這一梯最後倒數':'學術筆友計畫｜單季 NT$717 起'; }
     else if(sbb){ sbb.textContent='收藏 32 封信'; if(sbt) sbt.textContent='學術筆友計畫｜32 封信 NT$1,450'; }
     var lsb=document.getElementById('lt-sbb'), lst=document.getElementById('lt-sbt');
     if(lsb){ if(isSelf){ lsb.href='https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header'; lsb.textContent='開始收信'; if(lst) lst.textContent='學術筆友計畫｜單季 NT$717 起'; } else { lsb.href=(mine.bundle||self.bundle); lsb.textContent='收藏 32 封信'; if(lst) lst.textContent='學術筆友計畫｜32 封信 NT$1,450'; } }
