@@ -2287,7 +2287,7 @@ var REMIT = "https://docs.google.com/forms/d/e/1FAIpQLSderj6vESCafGO5p6hPQYG9YdX
     document.querySelectorAll('.pp-self').forEach(function(x){ x.hidden=!isSelf; });
     document.querySelectorAll('.pp-ref').forEach(function(x){ x.hidden=isSelf; });
     var sbb=document.getElementById('pp-sbb'), sbt=document.getElementById('pp-sbt');
-    if(sbb && isSelf){ sbb.href='https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header'; sbb.target='_blank'; sbb.textContent='開始收信'; if(sbt) sbt.textContent=(Date.now()<Date.parse('2026-12-15T00:00:00+08:00'))?'這一梯最後倒數':'學術筆友計畫｜單季 NT$717 起'; }
+    if(sbb && isSelf){ sbb.href='https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header'; sbb.target='_blank'; sbb.textContent='開始收信'; if(sbt) sbt.textContent=(Date.now()<Date.parse('2026-12-12T00:00:00+08:00'))?'💌 第一封信，明天就寄出':(Date.now()<Date.parse('2026-12-15T00:00:00+08:00'))?'這一梯最後倒數':'學術筆友計畫｜單季 NT$717 起'; }
     else if(sbb){ sbb.textContent='收藏 32 封信'; if(sbt) sbt.textContent='學術筆友計畫｜32 封信 NT$1,450'; }
     var lsb=document.getElementById('lt-sbb'), lst=document.getElementById('lt-sbt');
     if(lsb){ if(isSelf){ lsb.href='https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header'; lsb.textContent='開始收信'; if(lst) lst.textContent='學術筆友計畫｜單季 NT$717 起'; } else { lsb.href=(mine.bundle||self.bundle); lsb.textContent='收藏 32 封信'; if(lst) lst.textContent='學術筆友計畫｜32 封信 NT$1,450'; } }
@@ -2410,7 +2410,7 @@ var EVENTS = [
     document.querySelectorAll('.js-cd-m').forEach(function(x){x.textContent=pad(m);});
     document.querySelectorAll('.js-cd-s').forEach(function(x){x.textContent=pad(s);});
     var sh=st.short+' '+(d>0?d+' 天 ':'')+pad(h)+':'+pad(m)+':'+pad(s)+(st.tail||'');
-    document.querySelectorAll('.js-cd-short').forEach(function(x){x.textContent=sh;});
+    document.querySelectorAll('.js-cd-short').forEach(function(x){x.textContent=sh; x.hidden=(now<Date.parse('2026-12-12T00:00:00+08:00') && !!x.closest('[data-for=penpal]') && ((document.getElementById('pp-sbt')||{}).textContent||'').indexOf('💌')===0);});
   }
   tick(); setInterval(tick,1000);
 })();
