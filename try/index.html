@@ -233,5 +233,31 @@ body{background:linear-gradient(180deg,#FBF3EA 0%,var(--paper) 100%);color:var(-
   tick(); setInterval(tick,1000);
 })();
 </script>
+<!-- 手機底部固定欄：倒數到 12/14 23:59，12/15 起自動消失 -->
+<style>
+.mbar{display:none}
+@media (max-width:700px){
+  body.has-mbar{padding-bottom:72px}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:#FFFDF8;border-top:1.5px solid #EBD5E0;box-shadow:0 -6px 18px rgba(74,59,51,.12);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .mbar[hidden]{display:none}
+  .mbar-t{font-size:14px;font-weight:700;color:var(--ink);line-height:1.35}
+  .mbar-t b{display:block;color:#8E4B6E;font-size:16px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .mbar a{flex:none;background:#8E4B6E;color:#fff;text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;padding:10px 18px;box-shadow:0 6px 14px rgba(142,75,110,.28)}
+}
+</style>
+<div class="mbar" id="mbar" hidden><div class="mbar-t">這一梯最後倒數<b id="mbar-cd">0天 00:00:00</b></div><a href="https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header" target="_blank" rel="noopener">開始收信 →</a></div>
+<script>
+(function(){
+  var end=Date.parse('2026-12-15T00:00:00+08:00'), bar=document.getElementById('mbar'), cd=document.getElementById('mbar-cd');
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){ var t=Math.floor((end-Date.now())/1000);
+    if(t<=0){ bar.hidden=true; document.body.classList.remove('has-mbar'); return false; }
+    bar.hidden=false; document.body.classList.add('has-mbar');
+    cd.textContent=Math.floor(t/86400)+'天 '+pad(Math.floor(t%86400/3600))+':'+pad(Math.floor(t%3600/60))+':'+pad(t%60); return true; }
+  if(tick()){ var iv=setInterval(function(){ if(!tick()) clearInterval(iv); },1000); }
+})();
+</script>
 </body>
 </html>
