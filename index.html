@@ -852,7 +852,8 @@ footer{padding-top:20px}
 .pp-vplans .pv-sub{margin:2px 0 0;font-size:14px;font-weight:700;color:var(--ink-soft)}
 .pp-vplans .plan.pt-small{display:flex;flex-direction:column}
 @media (max-width:760px){#room-penpal .pp-vplans .plan.pt-small h3{font-size:15px}}
-/* 2,011 主推卡：藍色 */
+.js-p1[hidden],.js-p2[hidden]{display:none!important}
+/* 兩季＋影音主推卡（12/14 前 2,011，12/15 起 2,111）：藍色 */
 .pp-vplans .plan.feature.pv-blue{border-color:#4F78A8;background:#F4F8FC;box-shadow:0 10px 26px rgba(79,120,168,.18)}
 .pp-vplans .pv-blue .pv-tag{color:#3D6491;background:#E1EBF6}
 .pp-vplans .pv-blue .price{color:#3D6491}
@@ -1088,7 +1089,7 @@ body:has(#room-home:not([hidden])){background:var(--card)}
         <div class="hm-h"><h2>近期活動</h2></div>
         <div class="hm-list hm-grid" id="hm-list">
         </div>
-        <a class="hm-pp hm-pp4" href="https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header" target="_blank" rel="noopener"><span class="pp4-top"><img class="pp4-letter" src="img/ev_penpal_hero.png" alt="" width="766" height="520" loading="lazy"><img class="pp4-clap" src="img/pv-clap.gif" alt="小妍老師拿著場記板，介紹第一季影音版" width="443" height="443"><span class="pp4-t"><span class="pp4-tag"><span class="pv-bounce" aria-hidden="true">🎬</span> 第一季影音版</span><span class="pp4-vl">15 支講解影片・共 75 分鐘以上</span><b class="pp4-h">學術筆友計畫</b><span class="pp4-q">一封封信，陪伴你的研究與寫作旅程。</span></span><img class="pp4-media" src="img/pv-media.gif" alt="一封信飛進影片裡：第一季影音版" width="362" height="362"></span><span class="pp4-div" aria-hidden="true">♥</span><span class="pp4-bot"><span class="pp4-cal" aria-hidden="true">⏳</span><span class="pp4-cdw"><span class="pp4-dl">早鳥優惠｜12/14<span class="pp4-hm"> 23:59</span> 截止</span><span class="cd-n pv-cd js-cd-box"><span><i class="js-cd-d pad2">00</i>天</span><span><i class="js-cd-h">00</i>時</span><span><i class="js-cd-m">00</i>分</span></span></span><span class="pp4-sep" aria-hidden="true"></span><span class="pp4-btn">預購影音版 →</span></span></a>
+        <a class="hm-pp hm-pp4" href="https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header" target="_blank" rel="noopener"><span class="pp4-top"><img class="pp4-letter" src="img/ev_penpal_hero.png" alt="" width="766" height="520" loading="lazy"><img class="pp4-clap" src="img/pv-clap.gif" alt="小妍老師拿著場記板，介紹第一季影音版" width="443" height="443"><span class="pp4-t"><span class="pp4-tag"><span class="pv-bounce" aria-hidden="true">🎬</span> 第一季影音版</span><span class="pp4-vl">15 支講解影片・共 75 分鐘以上</span><b class="pp4-h">學術筆友計畫</b><span class="pp4-q">一封封信，陪伴你的研究與寫作旅程。</span></span><img class="pp4-media" src="img/pv-media.gif" alt="一封信飛進影片裡：第一季影音版" width="362" height="362"></span><span class="pp4-div" aria-hidden="true">♥</span><span class="pp4-bot"><span class="pp4-cal" aria-hidden="true">⏳</span><span class="pp4-cdw"><span class="pp4-dl"><span class="js-p1">早鳥優惠｜12/14</span><span class="js-p2" hidden>預購優惠｜12/31</span><span class="pp4-hm"> 23:59</span> 截止</span><span class="cd-n pv-cd js-cd-box"><span><i class="js-cd-d pad2">00</i>天</span><span><i class="js-cd-h">00</i>時</span><span><i class="js-cd-m">00</i>分</span></span></span><span class="pp4-sep" aria-hidden="true"></span><span class="pp4-btn">預購影音版 →</span></span></a>
       </div>
     </section>
 
@@ -1353,9 +1354,9 @@ body:has(#room-home:not([hidden])){background:var(--card)}
         <p class="pp-offer-t">💌 <b>學術筆友計畫</b>：兩季共 32 封信，一封一封寄到你的信箱。每封信附學習單，讀完可以直接回信問小妍。</p>
         <div class="pv-strip">
           <div class="pvs-l">
-            <p class="pvs-k"><span class="pv-bounce" aria-hidden="true">🎬</span> 第一季影音版・早鳥預購優惠</p>
+            <p class="pvs-k"><span class="pv-bounce" aria-hidden="true">🎬</span> 第一季影音版・<span class="js-p1">早鳥預購優惠</span><span class="js-p2" hidden>預購優惠</span></p>
             <p class="pvs-t">15 支講解影片・<b>共 75 分鐘以上</b></p>
-            <p class="pvs-d">預購到 12/14（一）23:59</p>
+            <p class="pvs-d"><span class="js-p1">預購到 12/14（一）23:59</span><span class="js-p2" hidden>預購到 12/31（四）23:59</span></p>
           </div>
           <div class="pvs-m"><img src="img/pv-clap.gif" alt="小妍老師拿著場記板，介紹第一季影音版" width="443" height="443"></div>
           <div class="pvs-r">
@@ -1495,9 +1496,9 @@ body:has(#room-home:not([hidden])){background:var(--card)}
       <div class="plans pp-plans3 pp-vplans">
       <div class="plan feature pv-blue">
         <div class="pf-l">
-        <span class="plan-date pv-tag">🎬 影音版・早鳥優惠到 12/14（一）23:59</span>
+        <span class="plan-date pv-tag">🎬 影音版・<span class="js-p1">早鳥優惠到 12/14（一）23:59</span><span class="js-p2" hidden>預購優惠到 12/31（四）23:59</span></span>
         <h3><span class="nw">第一季 15 支講解影片</span>｜<span class="nw pv-hl">共 75 分鐘以上</span></h3><p class="pv-sub">＋兩季 32 封文字信</p>
-        <p class="price"><small>NT$</small>2,011<span class="pv-big" aria-hidden="true">🎬</span></p>
+        <p class="price"><small>NT$</small><span class="js-p1">2,011</span><span class="js-p2" hidden>2,111</span><span class="pv-big" aria-hidden="true">🎬</span></p>
         </div>
         <div class="pf-r">
         <ul><li>每支 <b class="pv-hl2">5–7 分鐘</b>，不是把信念一遍，是重新講解每封信的核心概念</li><li>再加上兩季 32 封文字信，從重新打開論文，到把研究寫成論文</li></ul>
@@ -1544,7 +1545,7 @@ body:has(#room-home:not([hidden])){background:var(--card)}
     <div class="wrap">
       <span class="eyebrow">常見問答</span>
       <h2>報名前，你可能想知道</h2>
-      <details><summary>這是線上課程嗎？有固定的上課時間嗎？</summary><p>不是直播課程，也沒有固定的上課時間。每一封信都會寄到你的 Email，你可以照自己的步調，在方便的時候閱讀和練習。第一季有影音版：15 支講解影片，共 75 分鐘以上，現在是早鳥預購優惠；第二季以圖文搭配學習單陪伴你。</p></details>
+      <details><summary>這是線上課程嗎？有固定的上課時間嗎？</summary><p>不是直播課程，也沒有固定的上課時間。每一封信都會寄到你的 Email，你可以照自己的步調，在方便的時候閱讀和練習。第一季有影音版：15 支講解影片，共 75 分鐘以上，現在是<span class="js-p1">早鳥預購優惠</span><span class="js-p2" hidden>預購優惠</span>；第二季以圖文搭配學習單陪伴你。</p></details>
       <details><summary>可以回信給 Dr. 小妍嗎？</summary><p>可以，而且很歡迎！想分享近況，或說說最近卡住的地方，都可以直接回信，Dr. 小妍會一封一封親自讀、親自回覆。不回信也完全沒關係，按照自己的步調讀就好。</p></details>
       <details><summary>我還在找題目／已經寫到後面章節，也適合嗎？</summary><p>適合。信件不假設每個人都在同一個階段：還在找題目的人，可以先從研究問題開始；已經進入寫作的人，可以直接取用文獻整合、論證寫作和修稿的那幾封。</p></details>
       <details><summary>我應該先讀哪一季？報名有截止日期嗎？</summary><p>兩季內容各自獨立。如果你現在最需要的是「重新打開論文」的力氣，或正在煩惱怎麼跟指導教授溝通、準備口試，可以從第一季開始；如果你卡在研究問題、文獻回顧、研究方法或論證寫作，可以從第二季開始。每個梯次都有報名截止日期，請以當期公告為準；錯過的話，可以等下一梯次開放再加入。</p></details>
@@ -2287,7 +2288,7 @@ var REMIT = "https://docs.google.com/forms/d/e/1FAIpQLSderj6vESCafGO5p6hPQYG9YdX
     document.querySelectorAll('.pp-self').forEach(function(x){ x.hidden=!isSelf; });
     document.querySelectorAll('.pp-ref').forEach(function(x){ x.hidden=isSelf; });
     var sbb=document.getElementById('pp-sbb'), sbt=document.getElementById('pp-sbt');
-    if(sbb && isSelf){ sbb.href='https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header'; sbb.target='_blank'; sbb.textContent='開始收信'; if(sbt) sbt.textContent=(Date.now()<Date.parse('2026-12-12T00:00:00+08:00'))?'💌 第一封信，明天就寄出':(Date.now()<Date.parse('2026-12-15T00:00:00+08:00'))?'這一梯最後倒數':'學術筆友計畫｜單季 NT$717 起'; }
+    if(sbb && isSelf){ sbb.href='https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header'; sbb.target='_blank'; sbb.textContent='開始收信'; if(sbt) sbt.textContent=(Date.now()<Date.parse('2026-12-12T00:00:00+08:00'))?'💌 第一封信，明天就寄出':(Date.now()<Date.parse('2026-12-15T00:00:00+08:00'))?'這一梯最後倒數':(Date.now()<Date.parse('2027-01-01T00:00:00+08:00'))?'第一季影音版・預購優惠到 12/31':'學術筆友計畫｜單季 NT$717 起'; }
     else if(sbb){ sbb.textContent='收藏 32 封信'; if(sbt) sbt.textContent='學術筆友計畫｜32 封信 NT$1,450'; }
     var lsb=document.getElementById('lt-sbb'), lst=document.getElementById('lt-sbt');
     if(lsb){ if(isSelf){ lsb.href='https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header'; lsb.textContent='開始收信'; if(lst) lst.textContent='學術筆友計畫｜單季 NT$717 起'; } else { lsb.href=(mine.bundle||self.bundle); lsb.textContent='收藏 32 封信'; if(lst) lst.textContent='學術筆友計畫｜32 封信 NT$1,450'; } }
@@ -2395,7 +2396,8 @@ var EVENTS = [
     {end:Date.parse('2026-11-21T00:00:00+08:00'), label:'💌 第一封信 11/21（六）就要寄出了', short:'第一封信寄出倒數'},
     {end:Date.parse('2026-11-24T00:00:00+08:00'), label:'💌 報名倒數｜11/23（一）23:59 截止', short:'報名截止倒數'},
     {end:Date.parse('2026-12-01T00:00:00+08:00'), label:'🎬 影音版超早鳥優惠｜11/30（一）23:59 截止', short:'倒數', tail:'｜文字版 NT$717 起'},
-    {end:Date.parse('2026-12-15T00:00:00+08:00'), label:'🎬 影音版早鳥優惠｜12/14（一）23:59 截止', short:'倒數', tail:'｜文字版 NT$717 起'}
+    {end:Date.parse('2026-12-15T00:00:00+08:00'), label:'🎬 影音版早鳥優惠｜12/14（一）23:59 截止', short:'倒數', tail:'｜文字版 NT$717 起'},
+    {end:Date.parse('2027-01-01T00:00:00+08:00'), label:'🎬 影音版預購優惠｜12/31（四）23:59 截止', short:'倒數', tail:'｜文字版 NT$717 起'}
   ];
   function pad(n){return (n<10?'0':'')+n;}
   function tick(){
@@ -2505,7 +2507,7 @@ document.querySelectorAll(".ss-tab").forEach(function(b){b.addEventListener("cli
     <div class="sheet-body">
       <p class="tl-tag">🎬 第一季影音加購版・預購中</p>
       <ul class="pm-ul"><li>第一季 15 封信，每封都有一支 5–7 分鐘影片，共 75 分鐘以上</li><li>不是把信念一遍，是重新講解每封信的核心概念</li><li>文字信照常寄出，影片另外看</li></ul>
-      <div class="pp-video pv-modal"><p class="pv-t">早鳥優惠到 12/14（一）23:59</p><p class="pv-p">兩季文字＋第一季影音 <b>NT$2,011</b></p><p class="pv-n">影片 2027/1/11 開始寄，3/17 前完成 15 支，可觀看到 2028/6/30。如果影片沒有如期開始或完成，影音部分退還 500 元。</p></div>
+      <div class="pp-video pv-modal"><p class="pv-t"><span class="js-p1">早鳥優惠到 12/14（一）23:59</span><span class="js-p2" hidden>預購優惠到 12/31（四）23:59</span></p><p class="pv-p">兩季文字＋第一季影音 <b>NT$<span class="js-p1">2,011</span><span class="js-p2" hidden>2,111</span></b></p><p class="pv-n">影片 2027/1/11 開始寄，3/17 前完成 15 支，可觀看到 2028/6/30。如果影片沒有如期開始或完成，影音部分退還 500 元。</p></div>
     </div>
     <p style="text-align:center;margin:18px 0 6px"><button type="button" class="lt-x2 js-modal-close">✕ 關閉，回到筆友計畫</button></p>
   </div>
@@ -2548,6 +2550,12 @@ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting
     });
   });
 })();
+</script>
+<script>
+/* 12/15 00:00 起自動換成「預購優惠到 12/31」與新價格 */
+(function(){ if(Date.now()<Date.parse('2026-12-15T00:00:00+08:00')) return;
+  document.querySelectorAll('.js-p1').forEach(function(x){x.hidden=true;});
+  document.querySelectorAll('.js-p2').forEach(function(x){x.hidden=false;}); })();
 </script>
 </body>
 </html>
