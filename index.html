@@ -217,6 +217,19 @@ details p{padding:0 20px 18px;color:var(--ink-soft)}
 .ac-btn{align-self:flex-start;margin-top:10px;background:var(--sage);color:#fff;font-size:14.5px;font-weight:700;padding:8px 18px;border-radius:999px}
 .apa-card:hover .ac-btn{background:#5C7859}
 @media (min-width:640px){.ac-t{position:absolute;top:0;bottom:0;left:52%;right:6%;justify-content:center;padding:0}.ac-t b{font-size:26px}}
+/* 小筆記卡（1218 同一份逐字稿） */
+.nt-card{display:flex;align-items:center;gap:22px;margin-top:26px;background:linear-gradient(100deg,#FFF7EE 0%,#FBE3E6 100%);border:2px solid #E7A9B1;box-shadow:0 10px 26px rgba(185,80,93,.14);border-radius:20px;padding:20px 24px;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.nt-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(185,80,93,.2)}
+.nt-card .nt-cover{flex:0 0 22%;width:22%;max-width:190px;border-radius:12px;box-shadow:0 4px 14px rgba(90,60,50,.18)}
+.nt-card .nt-gif{flex:0 0 22%;width:22%;max-width:200px}
+.nt-t{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.nt-tag{font-size:13px;font-weight:700;color:#B9505D;background:#fff;border-radius:999px;padding:3px 12px}
+.nt-tag em{font-style:normal;margin-left:6px;color:#fff;background:#E8915A;border-radius:999px;padding:1px 9px;font-size:12px;letter-spacing:.06em}
+.nt-t b{font-family:var(--display);font-size:clamp(22px,3.2vw,30px);line-height:1.4;color:#4A2F27}
+.nt-sub{font-size:16px;color:#5E4A42}
+.nt-btn{margin-top:4px;background:var(--rose);color:#fff;font-weight:700;font-size:15.5px;border-radius:999px;padding:9px 22px}
+.nt-card:hover .nt-btn{background:#A2424F}
+@media (max-width:640px){.nt-card{flex-wrap:wrap;padding:16px;gap:12px}.nt-card .nt-cover{flex:0 0 38%;width:38%}.nt-card .nt-gif{flex:0 0 46%;width:46%}.nt-t{flex:0 0 100%;order:3}}
 footer{padding:44px 0 90px;font-size:15px;color:var(--ink-soft)}
 footer .more{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px 20px;margin-bottom:24px}
 footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
@@ -1095,7 +1108,7 @@ body:has(#room-home:not([hidden])){background:var(--card)}
           <h3 class="hm-sub hm-sub-b" id="hm-bh">用 AI 做出成品：網站、影片、自媒體</h3>
           <div class="hm-list hm-grid" id="hm-b"></div>
         </div>
-        <a class="hm-pp hm-pp4" href="https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header" target="_blank" rel="noopener"><span class="pp4-top"><img class="pp4-letter" src="img/ev_penpal_hero.png" alt="" width="766" height="520" loading="lazy"><img class="pp4-clap" src="img/pv-clap.gif" alt="小妍老師拿著場記板，介紹第一季影音版" width="443" height="443"><span class="pp4-t"><span class="pp4-tag"><span class="pv-bounce" aria-hidden="true">🎬</span> 第一季影音版</span><span class="pp4-vl">15 支講解影片・共 75 分鐘以上</span><b class="pp4-h">學術筆友計畫</b><span class="pp4-q">一封封信，陪伴你的研究與寫作旅程。</span></span><img class="pp4-media" src="img/pv-media.gif" alt="一封信飛進影片裡：第一季影音版" width="362" height="362"></span><span class="pp4-div" aria-hidden="true">♥</span><span class="pp4-bot"><span class="pp4-cal" aria-hidden="true">⏳</span><span class="pp4-cdw"><span class="pp4-dl"><span class="js-p1">早鳥優惠｜12/14</span><span class="js-p2" hidden>預購優惠｜12/31</span><span class="pp4-hm"> 23:59</span> 截止</span><span class="cd-n pv-cd js-cd-box"><span><i class="js-cd-d pad2">00</i>天</span><span><i class="js-cd-h">00</i>時</span><span><i class="js-cd-m">00</i>分</span></span></span><span class="pp4-sep" aria-hidden="true"></span><span class="pp4-btn">預購影音版 →</span></span></a>
+        <a class="nt-card" id="note-qual" href="https://drive.google.com/file/d/12FpvoYaleMtzop2Dnq0fc5bUaXhXypUf/view?usp=sharing" target="_blank" rel="noopener"><img class="nt-cover" src="img/note45_cover.webp" alt="學術寫作小筆記封面：同一份逐字稿，為什麼兩個人分析出不一樣的東西？" width="900" height="1350" loading="lazy"><span class="nt-t"><span class="nt-tag">📝 學術小信・最新小筆記<em>FREE</em></span><b>同一份逐字稿，為什麼會分析出不一樣的結果？</b><span class="nt-sub">質性內容分析 × 反思式主題分析・圖解小筆記</span><span class="nt-btn">下載 PDF →</span></span><img class="nt-gif" src="img/note_letter.gif" alt="小妍老師捧著一封信" width="768" height="512" loading="lazy"></a>
       </div>
     </section>
 
@@ -1645,6 +1658,7 @@ body:has(#room-home:not([hidden])){background:var(--card)}
       <span class="eyebrow">免費資源</span>
       <h2>書房裡的免費小筆記</h2>
       <p class="muted" style="margin-bottom:16px">寫論文時用得到的整理，直接下載就好。</p>
+      <a class="nt-card" id="note-qual-free" href="https://drive.google.com/file/d/12FpvoYaleMtzop2Dnq0fc5bUaXhXypUf/view?usp=sharing" target="_blank" rel="noopener"><img class="nt-cover" src="img/note45_cover.webp" alt="學術寫作小筆記封面：同一份逐字稿，為什麼兩個人分析出不一樣的東西？" width="900" height="1350" loading="lazy"><span class="nt-t"><span class="nt-tag">📝 學術小信・最新小筆記<em>FREE</em></span><b>同一份逐字稿，為什麼會分析出不一樣的結果？</b><span class="nt-sub">質性內容分析 × 反思式主題分析・圖解小筆記</span><span class="nt-btn">下載 PDF →</span></span><img class="nt-gif" src="img/note_letter.gif" alt="小妍老師捧著一封信" width="768" height="512" loading="lazy"></a>
       <a class="apa-card" id="apa" style="scroll-margin-top:24px" href="https://drive.google.com/file/d/1izTRP_fYfPmIMtfFIcFJFBIUfYxAY-h2/view?usp=drive_link" target="_blank" rel="noopener">
         <img src="img/apa_banner.webp" alt="Dr. 小妍在窗邊書桌前整理 APA 筆記" width="1600" height="533">
         <div class="ac-t">
