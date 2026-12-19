@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>論文急救箱｜逐字稿變主題｜試玩版</title>
+<meta name="claude:search" content="論文急救箱症狀急救卡「逐字稿有好幾十頁，我不知道怎麼變成主題」的可操作試玩版。從開頭的卡關定位、Part 01 到 Part 06 的質性分析練習（讀逐字稿、意義單元、編碼、分堆、形成主題、主題健檢），到結尾的下一步行動，學生可以勾選、翻卡、拖曳便利貼、計時。奶油色卡片、粉色標籤的可愛介面，上方有單元目錄。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fbf1e4;--card:#fffaf3;--ink:#4a2e24;--soft:#8a6a5c;--pink:#e9849c;--pinkbg:#fde3e9;--line:#ead8c6;--blue:#2f78a6;--bluebg:#e6f1f9;--ok:#3f8f6a;--okbg:#e3f4ea;--warn:#a86a12;--warnbg:#fff1d9;--yel:#ffe9a8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "jf open 粉圓","jf-openhuninn-2.0","Huninn","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+textarea,input[type=text]{width:100%;font-size:17px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+textarea:focus,input:focus,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--card);border:0;border-radius:14px;padding:10px 18px;min-height:46px;font-size:17px;cursor:pointer;margin:6px 8px 0 0;text-align:left}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn.pink{background:var(--pink)}
+.go{display:inline-flex;align-items:center;gap:6px;background:var(--bluebg);color:var(--blue);border:2px solid #b7d5ea;border-radius:14px;padding:8px 16px;min-height:46px;font-size:17px;cursor:pointer;margin:6px 8px 0 0;text-align:left}
+.go::after{content:"↓";font-weight:700}.go.up::after{content:"↑"}
+.soon{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--blue);border:2px dashed #9cc3de;border-radius:14px;padding:8px 16px;min-height:46px;font-size:17px;cursor:pointer;margin:6px 8px 0 0}
+.soon::after{content:"↗"}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:#fff;padding:26px 0 30px}
+.trial{display:inline-block;background:var(--yel);color:var(--ink);border-radius:999px;padding:4px 16px;font-size:16px;font-weight:700}
+.top h1{font-size:clamp(30px,4.6vw,46px);line-height:1.15;margin:12px 0 6px}
+.top .sub{color:var(--pinkbg);font-size:21px;margin:0}
+.top .fic{color:#e7d3c6;font-size:15px;margin:12px 0 0}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--pinkbg);border-bottom:2px solid var(--line)}
+nav.toc .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:thin}
+nav.toc a{flex:none;display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 14px;color:var(--ink);text-decoration:none;font-size:17px;white-space:nowrap}
+nav.toc a.on{background:var(--pink);border-color:var(--pink);color:#fff}
+</style>
+<header class="top"><div class="wrap">
+  <span class="trial">試玩版</span>
+  <h1>逐字稿有好幾十頁，我不知道怎麼變成主題</h1>
+  <p class="sub">質性資料編碼：從逐字稿走到主題</p>
+  <button class="rall" id="resetAll">↺ 全部重來</button>
+  <p class="fic">示範內容為虛構教學範例。按鈕都可以點點看；標著 ↗ 的按鈕，正式版會打開模板或其他工具。</p>
+</div></header>
+<nav class="toc" aria-label="單元目錄"><div class="wrap" id="toc">
+  <a href="#u0">🧭 開頭</a><a href="#u1">👀 Part 01 讀懂逐字稿</a><a href="#u2">✂️ Part 02 找出片段</a><a href="#u3">🏷️ Part 03 寫編碼</a><a href="#u4">🧺 Part 04 分堆</a><a href="#u5">💡 Part 05 形成主題</a><a href="#u6">🩺 Part 06 檢查主題</a><a href="#u7">🌷 結尾</a>
+</div></nav>
+
+<style>
+.unit{padding:46px 0 10px;border-bottom:3px dotted var(--line)}
+.uhead{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+.uicon{flex:none;width:64px;height:64px;border-radius:20px;background:var(--pink);display:grid;place-items:center;font-size:34px}
+.ulab{color:var(--pink);font-size:18px;font-weight:700}
+.uhead h2{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.25}
+.ulead{color:var(--soft);font-size:19px;margin:6px 0 20px}
+.act{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px;margin:22px 0;position:relative}
+.act h3{margin:0 0 4px;font-size:25px;line-height:1.35;color:var(--ink)}
+.act .hint{color:var(--soft);margin:0 0 16px;font-size:17px}
+.code{display:none}
+
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.pair>.act{margin:0}
+@media(max-width:900px){.pair{grid-template-columns:minmax(0,1fr)}.pair>.act{margin:0 0 4px}}
+.which{display:inline-block;background:var(--ink);color:#fff;border-radius:10px;padding:2px 12px;font-size:16px;margin-bottom:8px}
+.fb{border-radius:16px;padding:14px 18px;margin-top:14px;font-size:18px}
+.fb.ok{background:var(--okbg)}.fb.ok b{color:var(--ok)}
+.fb.warn{background:var(--warnbg)}.fb.warn b{color:var(--warn)}
+.fb.pk{background:var(--pinkbg)}
+.hide{display:none!important}
+.stk{display:inline-block;background:var(--yel);color:var(--ink);border-radius:6px;padding:4px 10px;margin:4px;font-size:16px;box-shadow:2px 2px 0 #e7cf86}
+details.fold{border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px 16px;margin-top:14px}
+details.fold summary{cursor:pointer;font-weight:700;min-height:30px}
+.box{flex:none;width:28px;height:28px;border:2.5px solid var(--soft);border-radius:8px;display:inline-grid;place-items:center;color:#fff;font-size:17px;background:#fff}
+.on>.box,.box.on{background:var(--ok);border-color:var(--ok)}
+.rst{float:right;margin:14px 0 6px 10px;background:#fff;color:var(--soft);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-size:15px;cursor:pointer;min-height:38px}.rst:hover{color:var(--ink);border-color:var(--soft)}
+.rall{float:right;margin-top:8px;background:none;color:#fff;border:2px solid #fff;border-radius:999px;padding:6px 16px;font-size:16px;cursor:pointer;min-height:42px}.rall.sure{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:16px;padding:12px 20px;font-size:17px;z-index:50;max-width:min(92vw,560px);box-shadow:0 6px 20px #0003}
+.back{position:fixed;right:18px;bottom:84px;z-index:40;background:var(--blue);color:#fff;border:0;border-radius:16px;padding:10px 16px;font-size:16px;cursor:pointer;max-width:min(92vw,420px);text-align:left;box-shadow:0 6px 18px #0003}
+.arrived{background:var(--bluebg);color:var(--blue);border-radius:14px;padding:10px 16px;margin:0 0 6px;font-size:17px}
+table.t{width:100%;border-collapse:collapse;font-size:17px;background:#fff;border-radius:12px;overflow:hidden}
+table.t th{background:var(--pinkbg);text-align:left;padding:10px;font-weight:700}
+table.t td{border-top:1px solid var(--line);padding:10px;vertical-align:top}
+.scroll{overflow-x:auto}
+</style>
+
+<!-- ============ 開頭 ============ -->
+<section class="unit" id="u0"><div class="wrap">
+<div class="uhead"><div class="uicon">🧭</div><div><div class="ulab">開頭</div><h2>你現在卡在哪裡？先試試 30 分鐘急救任務</h2></div></div>
+<p class="ulead">幾十頁逐字稿很正常。分析不是把每一頁都寫成報告，而是慢慢理解這些資料在說什麼，形成能回應研究問題的主題，再用受訪者的原話和你的分析來說明。</p>
+
+<style>
+.tag{display:inline-block;background:var(--pink);color:#fff;font-size:17px;padding:4px 14px;border-radius:999px;margin-bottom:10px}
+#u0 .pair{align-items:start}
+/* D1 決策樹 */
+.tree2{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);align-items:center;margin-top:6px}
+.root{background:var(--ink);color:#fff;border-radius:16px;padding:14px;font-size:18px;line-height:1.45}
+.root small{display:block;color:var(--pink);font-size:15px;margin-top:6px}
+.brs{border-left:3px solid var(--ink);margin-left:16px;padding:4px 0}
+.br{display:grid;grid-template-columns:minmax(0,1.2fr) 26px minmax(0,1fr);align-items:center;gap:6px;padding:7px 0 7px 16px;position:relative;width:100%;background:none;border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.br::before{content:"";position:absolute;left:0;top:50%;width:14px;border-top:3px solid var(--ink)}
+.br .opt{border:2.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 11px;font-size:17px;line-height:1.4}
+.br .opt i{font-style:normal;color:var(--pink);font-weight:700;margin-right:4px}
+.br .ar{color:var(--soft);text-align:center;font-size:20px}
+.br .dest{font-size:15px;color:var(--soft);line-height:1.4}
+.br .dest em{font-style:normal;display:block;color:var(--ink);font-size:17px;font-weight:700}
+.br .dest .jp{display:inline-block;color:var(--blue);font-size:14px;margin-top:2px}
+.br:hover .opt{border-color:var(--blue)}
+.br.on .opt{border-color:var(--pink);background:var(--pinkbg)}
+.br.on .ar{color:var(--pink);font-weight:700}
+.br.on::before{border-color:var(--pink)}
+@media(max-width:600px){.tree2{grid-template-columns:minmax(0,1fr)}.brs{margin-left:10px}.br{grid-template-columns:minmax(0,1fr)}.br .ar{display:none}.br::before{top:26px}.br .dest{padding-left:12px;border-left:3px solid var(--line);margin-left:10px}}
+.d1re{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:17px;margin-left:10px}
+/* A1 小奈排法 */
+.a1g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.a1g{grid-template-columns:minmax(0,1fr)}}
+.a1g button{display:grid;grid-template-columns:30px 34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:14px 12px;cursor:pointer;min-height:88px}
+.a1g button .ic{font-size:28px;line-height:1}
+.a1g button b{display:block;font-size:18px;line-height:1.35}
+.a1g button small{display:block;color:var(--soft);font-size:15px;line-height:1.4}
+.a1g button.on{border-color:var(--pink);background:var(--pinkbg)}
+.a1g button.on .box{background:var(--pink);border-color:var(--pink)}
+.sugg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#f7efe6;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px}
+.sugg small{display:block;color:var(--soft);font-size:15px}
+.sugg b{font-size:18px}
+.sugg .btn{margin:0}
+.sugg .btn:disabled{background:#cdbcb0;cursor:default}
+/* D2 */
+.mtn{width:100%;height:auto;display:block}
+.mtn text{font-family:inherit;fill:var(--ink)}
+.mtn .st{cursor:pointer}
+.mtn .st:hover circle,.mtn .st:focus circle{stroke:var(--blue)}
+.pin{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.d2q{font-size:21px;margin:4px 0 8px}
+.d2q span{color:var(--pink)}
+.looplab{color:var(--soft);font-size:16px;margin:14px 0 6px}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fr{border:2.5px solid var(--line);border-radius:14px;background:#fff;padding:12px;font-size:16px;line-height:1.45;opacity:.4;transition:opacity .3s,border-color .3s}
+.fr.on{opacity:1;border-color:var(--pink)}
+.fr .tm{color:var(--soft);font-size:14px;margin-bottom:6px}
+.paper{height:60px;border-radius:6px;background:repeating-linear-gradient(#fff 0 8px,var(--line) 8px 10px);border:1px solid var(--line)}
+.claim{background:var(--ink);color:#fff;border-radius:10px;padding:8px}
+/* B2 */
+.cyc{width:100%;max-width:600px;display:block;margin:auto;height:auto}
+.cyc text{font-family:inherit}
+.cyc .ph{cursor:pointer}
+/* B3 */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.chip{border:2.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:16px;background:#fff;cursor:pointer;min-height:44px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#b3 tr.on td{background:var(--warnbg)}
+#b3 tr.me td:first-child::after{content:"本卡示範";margin-left:6px;font-size:13px;background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.story{background:#fff;border:2.5px solid var(--pink);border-radius:18px;padding:16px 18px;margin-top:14px}
+.story h4{margin:0 0 6px;font-size:19px;color:var(--pink)}
+.story p{margin:0 0 10px;font-size:17px}
+.story .so{background:var(--pinkbg);border-radius:12px;padding:10px 14px;margin:0}
+/* B4 */
+.ladder{display:grid;gap:8px}
+.ladder>button{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,auto);gap:10px;align-items:center;text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:14px;padding:9px 12px;cursor:pointer;font-size:17px;line-height:1.4}
+.ladder .n{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;font-size:15px}
+.ladder .to{font-size:15px;color:var(--soft);white-space:nowrap}
+.ladder>button.on{border-color:var(--pink);background:var(--pinkbg)}
+.ladder>button.on .n{background:var(--pink);border-color:var(--pink);color:#fff}
+.ladder>button.on .to{color:var(--ink)}
+@media(max-width:640px){.ladder>button{grid-template-columns:32px minmax(0,1fr)}.ladder .to{grid-column:2;white-space:normal}}
+.prev{border:2.5px solid var(--pink);border-radius:16px;padding:14px;background:#fff;margin-top:12px}
+.prev .hd{font-size:19px;font-weight:700;margin-bottom:4px}
+.prev .w{background:var(--pinkbg);border-radius:10px;padding:8px 12px;margin:6px 0 10px;font-size:17px}
+.mini{border:2px dashed var(--line);border-radius:12px;padding:10px;font-size:15px;background:#fffdf8}
+.mboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mboard .col{border:2px dashed var(--line);border-radius:10px;padding:6px;min-height:80px;background:#fff}
+.mboard .h{color:var(--soft);font-size:13px;margin-bottom:4px}
+.mini .stk{font-size:14px}
+@media(max-width:600px){.mboard{grid-template-columns:minmax(0,1fr)}}
+/* B16 */
+.task{border:2.5px solid var(--line);border-radius:18px;padding:16px;background:#fff}
+.tt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.tt .big{font-size:21px;font-weight:700}
+.tt .tm{font-size:16px;color:var(--soft)}
+.bar{height:16px;border-radius:999px;background:var(--line);margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:999px;transition:width .4s}
+.cnt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:17px}
+.clock{background:var(--ink);color:#fff;border-radius:8px;padding:0 10px;font-variant-numeric:tabular-nums}
+.ti{display:grid;grid-template-columns:34px 70px minmax(0,1fr);gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.4}
+.ti:last-of-type{border:0}
+.ti .box{cursor:pointer}
+.ti .min{color:var(--pink);font-weight:700}
+.ti small{display:block;color:var(--soft);font-size:14px}
+.ti.done .w{text-decoration:line-through;color:var(--soft)}
+.ti.now{background:var(--pinkbg);border-radius:12px}
+.ti.now .w>span::after{content:"進行中";margin-left:8px;font-size:13px;background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.ti .tb{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 10px;cursor:pointer;font-size:15px;min-height:40px}
+@media(max-width:600px){.ti{grid-template-columns:34px minmax(0,1fr)}.ti .min{grid-column:2}.ti .w{grid-column:1/-1}.ti .tb{grid-column:1/-1;justify-self:start}}
+</style>
+
+<style>
+.d1q{display:flex;gap:12px;align-items:center;border:2.5px dashed #e7b9c4;border-radius:20px;padding:12px 18px;background:#fff;font-size:21px;margin-bottom:14px}
+.d1q .qi{font-size:34px}
+.d1q b{color:var(--pink);display:block;font-size:19px}
+.d1g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.d1c{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:#fff;border:2.5px dashed #efc3cd;border-radius:22px;padding:18px 16px 12px;cursor:pointer;font:inherit;color:inherit}
+.d1c:hover{border-color:var(--pink)}
+.d1c.on,.d1c.sug{border-style:solid;border-color:var(--pink);background:#fff7f9;box-shadow:0 0 0 4px #fde3e9}
+.d1c .lt{position:absolute;top:-14px;left:-10px;width:46px;height:46px;border-radius:50%;background:var(--pink);color:#fff;font-size:26px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 0 #c96a80}
+.d1c .pic{font-size:64px;text-align:center;line-height:1}
+.ici{display:block;width:100%;height:auto;mix-blend-mode:multiply;border-radius:12px}
+.ici.sm{width:46px;display:inline-block;vertical-align:middle}
+.d1c .tx{font-size:22px;font-weight:700;line-height:1.4}
+.d1c .pill{display:table;margin-top:8px;background:var(--pink);color:#fff;border-radius:999px;padding:5px 14px;font-size:17px;font-weight:700}
+.d1c .jp{grid-column:1/-1;text-align:right;color:var(--soft);font-size:15px}
+.d1c .sb{position:absolute;top:-12px;right:12px;background:var(--ink);color:#fff;font-size:14px;border-radius:999px;padding:2px 10px;display:none}
+.d1c.sug .sb{display:block}
+.d1note{text-align:center;color:var(--soft);font-size:16px;margin:10px 0 0}
+.d1more{margin-top:14px;border:2.5px solid var(--line);border-radius:18px;background:#fff;padding:4px 14px}
+.d1more>summary{cursor:pointer;font-size:20px;font-weight:700;padding:10px 0;list-style:none;display:flex;align-items:center;gap:10px}
+.d1more>summary::-webkit-details-marker{display:none}
+.d1more>summary .plus{margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:24px}
+.d1more[open]>summary .plus{transform:rotate(45deg)}
+.d1more>summary em{font-style:normal;color:var(--pink)}
+.d1st{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;background:#f7efe6;border-radius:18px;padding:10px 14px}
+.d1st>b{font-size:18px;margin-right:4px}
+.d1st button{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 12px;font:inherit;font-size:17px;cursor:pointer;min-height:44px}
+.d1st button .ic{font-size:22px}
+.d1st button.on{border-color:var(--pink);background:var(--pinkbg)}
+.d1st button.on .box{background:var(--pink);border-color:var(--pink)}
+#a1msg{width:100%;font-size:16px;color:var(--soft)}
+@media(max-width:700px){.d1g{grid-template-columns:minmax(0,1fr)}.d1c{grid-template-columns:72px minmax(0,1fr)}.d1c .pic{font-size:50px}.d1c .tx{font-size:20px}}
+.d2back{display:inline-block;border:2.5px dashed var(--blue);background:var(--bluebg);color:#1f5f86;border-radius:16px;padding:8px 16px;font-size:18px;margin:6px 0 10px}
+.d2loop{margin:6px 0 12px}.d2loop>summary{cursor:pointer;color:var(--blue);font-size:17px}
+.d2more{display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:100%;background:#fffaf3;border:2.5px solid var(--line);border-radius:18px;padding:12px 16px;font:inherit;font-size:19px;cursor:pointer;margin-top:8px}
+.d2more .pl{background:var(--pink);color:#fff;border-radius:999px;padding:4px 14px;font-size:17px}
+.d2more .plus,.b3fold .plus{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:22px}
+.b3fold{border:2.5px solid var(--line);border-radius:22px;background:#fff;padding:6px 16px}
+.b3fold>summary{cursor:pointer;font-size:20px;font-weight:700;padding:10px 0;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.b3fold>summary::-webkit-details-marker{display:none}
+.b3fold>summary small{font-weight:normal;color:var(--soft);font-size:16px}
+.b3fold[open]>summary .plus{transform:rotate(45deg)}
+#b3,#b16{box-shadow:none}
+</style>
+<div class="act" id="d1">
+  <span class="tag">30 秒分流</span>
+  <h3>⏱️ 30 秒，先找到你卡在哪一格</h3>
+  <div class="d1q"><span class="qi">❓</span><div>打開逐字稿的時候，你最像哪一種？<b>點一下就好</b></div></div>
+  <div class="d1g" id="d1brs">
+    <button class="d1c" data-t="d3" data-l="A 檔案打開就想關掉"><span class="lt">A</span><span class="sb">從這裡開始</span><span class="pic" data-ic="d1a"><img class="ici" src="img/icon/d1a.jpg" alt="資料夾裡的逐字稿" width="320" height="320"></span><span><span class="tx">檔案打開<br>就想關掉</span><span class="pill">→ 先回到研究問題</span></span><span class="jp">點了跳到那一段 ↓</span></button>
+    <button class="d1c" data-t="d5" data-l="B 讀完了不知道標什麼"><span class="lt">B</span><span class="sb">從這裡開始</span><span class="pic" data-ic="d1b"><img class="ici" src="img/icon/d1b.jpg" alt="畫了螢光線的逐字稿和問號" width="320" height="320"></span><span><span class="tx">讀完了<br>不知道標什麼</span><span class="pill">→ 90 分鐘處理一份</span></span><span class="jp">點了跳到那一段 ↓</span></button>
+    <button class="d1c" data-t="u4" data-l="C 標了一大堆，淹在碼海裡"><span class="lt">C</span><span class="sb">從這裡開始</span><span class="pic" data-ic="d1c"><img class="ici" src="img/icon/d1c.jpg" alt="漂在波浪裡的標籤和放大鏡" width="320" height="320"></span><span><span class="tx">標了一大堆<br>淹在碼海裡</span><span class="pill">→ 從碼海到主題</span></span><span class="jp">點了跳到那一段 ↓</span></button>
+    <button class="d1c" data-t="d20" data-l="D 主題大概有了，寫不成結果"><span class="lt">D</span><span class="sb">從這裡開始</span><span class="pic" data-ic="d1d"><img class="ici" src="img/icon/d1d.jpg" alt="貼著 OK 繃的下滑圖表" width="320" height="320"></span><span><span class="tx">主題大概有了<br>寫不成結果</span><span class="pill">→ 下一張急救卡</span></span><span class="jp">點了跳到那一段 ↓</span></button>
+  </div>
+  <p class="d1note">點一下，會直接跳到那一段。</p>
+  <details class="d1more" id="b4"><summary><span data-ic="d1e"><img class="ici sm" src="img/icon/d1e.jpg" alt="打開的書和放大鏡" width="320" height="320"></span><span>還不確定？看更細的 <em>6 步定位</em></span><span class="plus">＋</span></summary>
+    <p class="hint" style="margin:4px 0 8px">點最像你的那一階，直接打開那一步的工具。</p>
+    <div class="ladder" id="b4lad"></div>
+  <div id="b4out"></div>
+  </details>
+  <div class="d1st" id="a1opts"><b>☑ 我的資料狀態：</b>
+    <button data-i="0"><span class="box"></span><span class="ic">📁</span>還沒整理</button>
+    <button data-i="1"><span class="box"></span><span class="ic">📖</span>讀過沒標記</button>
+    <button data-i="2"><span class="box"></span><span class="ic">🏷️</span>標了分不了組</button>
+    <button data-i="3"><span class="box"></span><span class="ic">💡</span>主題有了寫不出來</button>
+    <span id="a1msg">符合的都可以勾，對應的那一格會亮起來。</span>
+  </div>
+</div>
+
+<div class="act" id="d2" style="margin-top:22px">
+  <span class="tag">爬山路線</span>
+  <h3>一張「逐字稿變主題」的爬山路線</h3>
+  <p class="d2q">幾十頁不是問題，沒有路線圖才是問題。<span>今天不爬完全部，只走下一格。</span></p>
+  <p class="hint"><b style="color:var(--blue)">點任一站，可以直接到那一站的練習。</b></p>
+  <svg class="mtn" id="mtn" viewBox="0 0 1240 530" role="img" aria-label="六站爬山路線：逐字稿、有意義的片段、代碼、分堆、主題、結果段落，另有一條往回走、回到原始資料的虛線箭頭">
+    <defs><marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2f78a6"/></marker></defs>
+    <path d="M0 530 L0 360 Q 180 360 300 300 T 530 250 T 760 195 T 990 140 T 1240 70 L1240 530 Z" fill="#fde3e9"/>
+    <path d="M80 350 C 200 350 230 305 300 300 S 470 258 530 250 S 700 205 760 195 S 930 150 990 140 S 1130 95 1170 90" fill="none" stroke="#4a2e24" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+    <path d="M1000 250 C 1000 520, 420 530, 120 488" fill="none" stroke="#2f78a6" stroke-width="3.5" stroke-dasharray="10 8" marker-end="url(#ahb)"/>
+    <g id="stations"></g>
+  </svg>
+  <div class="d2back">🔄 <b>往回走：</b>分析不是只能向前，隨時可以回到原始資料，重新讀、重新編碼或調整主題。<u>回頭是正常的</u>。</div>
+  <details class="d2loop"><summary>看 5 秒動圖：一頁紙怎麼「縮」成一句話</summary>
+  <div class="loop" id="loop">
+    <div class="fr on"><div class="tm">0–1 秒</div><div class="paper"></div>一頁逐字稿</div>
+    <div class="fr"><div class="tm">1–2.5 秒</div><div style="background:var(--pinkbg);border-radius:6px;padding:4px 6px">「我才發現，好像不用一開始就寫得那麼好。」（小安）</div>畫出一句</div>
+    <div class="fr"><div class="tm">2.5–4 秒</div><span class="stk">允許不完美的開始</span><span class="stk">重新理解開始寫作的條件</span><br>貼上小標籤、靠在一起</div>
+    <div class="fr"><div class="tm">4–5 秒</div><div class="claim">從等待理想條件，到重新界定可行的開始</div>收成一句主題</div>
+  </div>
+  </details>
+  <button class="d2more" data-go="b2" data-from="開頭・爬山路線"><span>📜 想看完整的六階段歷程圖？</span><span class="pl">Part 06 再看</span><span class="plus">＋</span></button>
+</div>
+
+<div style="margin-top:22px">
+<div class="act" id="b16" style="margin:0">
+  <span class="tag">30 分鐘質性分析急救任務</span>
+  <h3>今天先不要分析完全部逐字稿</h3>
+  <p class="hint">先挑一小段資料，用 30 分鐘練習，留下下次可以接著做的紀錄；不用在時間內做完每一步。</p>
+  <div class="task">
+    <div class="tt"><span class="big">30 分鐘質性分析急救</span><span class="tm">預計 30 分鐘</span></div>
+    <div class="bar"><i id="b16bar"></i></div>
+    <div class="cnt"><span id="b16cnt">已完成 0／6 項</span><span>這一步還剩 <span class="clock" id="b16clock">--:--</span></span></div>
+    <div id="b16list"></div>
+    <button class="btn" id="b16start">▶ 開始這一步的計時</button><button class="btn ghost" id="b16pause">⏸ 暫停</button>
+  </div>
+  <div id="b16done" class="fb ok hide"><b>完成 6／6，今天的分析已經開始了！</b><br>今天不用做出主題。下次打開逐字稿，就從備忘錄裡的「下一步」接著做。<br><button class="btn" data-copy="b16memo">📋 複製今天的備忘錄</button></div>
+</div>
+</div>
+
+<details class="b3fold" style="margin-top:22px"><summary>🔎 我的質性研究，適合這樣分析嗎？<small>（點開看 7 種分析方法的床邊故事）</small><span class="plus">＋</span></summary>
+<div class="act" id="b3" style="margin:10px 0 0">
+  <span class="tag">分析方法確認卡</span>
+  <div class="fb pk" style="margin:0 0 12px">這張卡用「反思式主題分析」示範。不是每一種質性研究，都要做出主題。</div>
+  <div style="font-size:18px">你的第三章寫的是哪一種？點一下，看看它的床邊故事。</div>
+  <div class="chips" id="b3chips"></div>
+  <div class="scroll"><table class="t" id="b3tab">
+    <thead><tr><th>分析方法</th><th>主要想看見的是</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div id="b3out"></div>
+</div>
+</details>
+</div></section>
+
+<!-- ============ Part 01 ============ -->
+<section class="unit" id="u1"><div class="wrap">
+<div class="uhead"><div class="uicon">👀</div><div><div class="ulab">Part 01</div><h2>先讀懂逐字稿：不要急著找主題</h2></div></div>
+<p class="ulead">第一遍不用標記任何東西。先決定要找什麼，再看老師怎麼讀，然後自己讀兩份、跑完一份。</p>
+
+<style>
+.ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+@media(max-width:800px){.ppl{grid-template-columns:minmax(0,1fr)}}
+.ppl .pc{background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:14px}
+.ppl .pc b.nm{font-size:21px}
+.ppl .pc .bg{display:inline-block;background:var(--pinkbg);border-radius:999px;padding:0 10px;font-size:15px;margin-left:6px}
+.ppl .pc p{margin:6px 0 0}
+.ppl details{margin-top:8px}
+.ppl details summary{cursor:pointer;color:var(--blue);font-size:16px}
+.ppl details div{background:var(--card);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:16px;line-height:1.8}
+</style>
+<div class="act" id="ppl">
+  <span class="code">認識三位受訪者</span>
+  <h3>👥 先認識小晴的研究，和三位受訪者</h3>
+  <div class="fb pk" style="margin:0 0 6px"><b>研究者：小晴</b>　研究問題：「研究生如何理解並因應論文寫作過程中遇到的困難？」　分析方法：反思式主題分析</div>
+  <div class="ppl">
+    <div class="pc"><b class="nm">小安（P01）</b><span class="bg">碩士班</span><p>他和教授討論後，還是不知道怎麼修改論文。</p><details><summary>看訪談節錄</summary><div>「每次跟教授 Meeting 完，我還是不知道怎麼修改。可是我不敢再去問，怕教授覺得我怎麼連這個都不懂。後來學姊跟我說，她以前也是先寫出一個很爛的版本，再慢慢修改。我才發現，好像不用一開始就寫得那麼好。」</div></details></div>
+    <div class="pc"><b class="nm">小雨（P02）</b><span class="bg">碩士班</span><p>她一直找文獻，卻遲遲沒有開始寫。</p><details><summary>看訪談節錄</summary><div>「我一直覺得自己讀的文獻還不夠多，所以每天都在找新的文章。可是找了兩個月，還是沒有開始寫。後來我試著先把目前知道的東西寫下來，再去找缺少的文獻，才發現原來我已經可以開始了。」</div></details></div>
+    <div class="pc"><b class="nm">小禾（P03）</b><span class="bg">在職研究生</span><p>白天上班，晚上照顧小孩。</p><details><summary>看訪談節錄</summary><div>「我白天要上班，晚上還要照顧小孩。我一直想等到有完整的三個小時再寫論文，可是根本等不到。後來教授跟我說，每天能寫一小段也可以。我才開始利用零碎的時間，一點一點完成。」</div></details></div>
+  </div>
+  <p class="hint" style="margin:10px 0 0">這三位受訪者都是虛構的教學案例。接下來的練習，都用這三段訪談資料。</p>
+</div>
+
+<style>
+.fill{font-size:21px;line-height:2.5}
+.fill input{display:inline-block;width:min(100%,430px);border:0;border-bottom:3px solid var(--pink);border-radius:8px 8px 0 0;background:var(--pinkbg);padding:4px 10px;font-size:19px}
+.sticky{background:var(--yel);border-radius:4px;padding:16px 20px;box-shadow:3px 4px 0 #e7cf86;transform:rotate(-1deg);max-width:600px;font-size:20px;margin-top:14px}
+.sticky small{display:block;color:var(--soft);font-size:15px}
+</style>
+<div class="act" id="d3">
+  <span class="code">D3 研究問題填空模板</span>
+  <h3>🧭 打開逐字稿之前，先寫好這一句</h3>
+  <p class="hint">填：先對齊研究問題，再找資料。直接在便利貼的線上打字。</p>
+  <div class="pinnote"><div class="pin">📌</div>
+    <div class="pl">我的研究問題是</div>
+    <input class="hand" type="text" id="d3q" placeholder="在這條線上打字……" aria-label="我的研究問題">
+    <div class="pl">所以我要找的是受訪者在說</div>
+    <input class="hand" type="text" id="d3f" placeholder="在這條線上打字……" aria-label="我要找的地方">
+    <div class="pl" style="margin-top:-4px">的地方。</div>
+    <div class="pencil">✏️</div>
+  </div>
+  <div class="row2"><button class="bigb" data-copy="d3">📋 複製這句話</button><button class="bigb" id="d3pin">📌 貼在螢幕邊</button></div>
+  <div class="warnbar">⚠️ 提醒：標記前先想想：這段有助於理解我的研究問題嗎？暫時看不出關聯的先保留，之後再回頭看。</div>
+  <button class="linkb" id="d3fillex">💡 不知道怎麼寫？用小妍老師的示範句（小晴的研究）</button>
+</div>
+<style>
+.steps5{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.steps5 span{border-radius:999px;padding:6px 14px;font-size:17px;border:2px solid var(--line);background:#fff}
+.steps5 span.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.steps5 span.dn{background:var(--pinkbg);color:var(--pink);border-color:#f6c3cf}
+.quote{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 20px;font-size:20px;line-height:2}
+.t{border-radius:6px;padding:1px 4px}
+.hl .t{font-weight:700}.hl .t1{background:#ffe1e6}.hl .t2{background:#dff1e4}.hl .t3{background:#fff2b8}.hl .t4{background:#e6e0ff}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0;font-size:18px}
+.flow b{border-radius:10px;padding:4px 12px}
+.memo{margin-top:14px;background:var(--yel);border-radius:4px;padding:14px 18px;box-shadow:3px 4px 0 #e7cf86;transform:rotate(.6deg)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:10px}
+@media(max-width:640px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp>div{border-radius:14px;padding:12px 16px;font-size:17px}
+.bad{background:#f4eeee;border:2px solid #d9c3c3}.good{background:var(--okbg);border:2px solid #a9d6b5}
+.chipx{display:inline-block;background:#d9c3c3;border-radius:6px;padding:0 6px;font-size:15px;margin:2px}
+</style>
+<div class="act" id="b5">
+  <span class="code">B5 逐字稿閱讀示範</span>
+  <h3>👀 看小妍老師第一次讀小安（P01）：先懂脈絡，不貼標籤</h3>
+  <div class="steps5" id="b5steps"><span>① 先整段讀完</span><span>② 讀出轉折</span><span>③ 寫下初步備忘</span></div>
+  <div style="font-size:16px;color:var(--soft)">👤 小安（P01）｜碩士班｜虛構教學案例</div>
+  <div class="quote" id="b5q">「<span class="t t1">每次</span>跟教授 Meeting 完，我還是不知道怎麼修改。<span class="t t2">可是</span>我不敢再去問，怕教授覺得我怎麼連這個都不懂。<span class="t t3">後來</span>學姊跟我說，她以前也是先寫出一個很爛的版本，再慢慢修改。<span class="t t4">我才發現</span>，好像不用一開始就寫得那麼好。」</div>
+  <div id="b5s1" class="fb pk">第一步：從頭到尾讀一次，<b>先不急著畫線、貼標籤</b>。問問自己：他經歷了什麼？是在什麼情境下發生的？</div>
+  <div id="b5s2" class="hide">
+    <div class="flow"><span>他的心情一路怎麼走：</span><b style="background:#ffe1e6">不知道怎麼修改</b>→<b style="background:#dff1e4">不敢再去問</b>→<b style="background:#fff2b8">聽學姊的經驗</b>→<b style="background:#e6e0ff">好像不用一開始就寫得那麼好</b></div>
+    <div class="fb pk"><b>小妍老師：第一次讀，我先理解這段經驗</b><br>如果只單獨看其中一句，可能只會注意到「修改方向不明」，或者「害怕向教授詢問」。可是把整段放在一起讀，就能看見這些經驗之間的關係，以及小安對寫作這件事的理解，可能發生了什麼變化。</div>
+  </div>
+  <div id="b5s3" class="hide">
+    <div class="memo"><b>📝 研究者初步備忘錄</b><br>小安對寫作的理解好像改變了：原本覺得要一開始就寫得很好，聽了學姊的經驗後，發現可以先寫出很爛的版本再慢慢改。接下來想看看小雨、小禾的經驗裡，有沒有類似或不同的變化。</div>
+    <details class="fold"><summary>🔍 對照看看：第一次讀就急著貼標籤，會怎樣？</summary>
+      <div class="cmp"><div class="bad"><b>✗ 急著編碼的讀法</b><br>每句話後面都先貼標籤：<span class="chipx">修改方向不明</span><span class="chipx">負面評價顧慮</span><br>一句一句貼完，卻看不見小安後來對寫作的理解改變了。</div><div class="good"><b>✓ 第一次閱讀的讀法</b><br>先讀完整段，看語氣和轉折，用自己的話說出「他在經歷什麼」，再記下一個想繼續觀察的疑問。</div></div>
+    </details>
+  </div>
+  <button class="btn ghost" id="b5prev">◀ 上一步</button><button class="btn pink" id="b5next">下一步 ▶</button>
+</div>
+
+<style>
+.tabs{display:inline-flex;border:2.5px solid var(--pink);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.tabs button{border:0;background:#fff;padding:8px 20px;font-size:18px;cursor:pointer;min-height:44px}
+.tabs button.on{background:var(--pink);color:#fff}
+.four{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:640px){.four{grid-template-columns:minmax(0,1fr)}}
+.cell{border:2.5px solid var(--line);border-radius:16px;background:#fff;padding:14px 16px}
+.cell h4{margin:0;font-size:21px}
+.cell .q{font-size:15px;color:var(--soft);margin-bottom:8px}
+.cell p{margin:0;background:#fffbea;border-radius:8px;padding:8px 10px}
+.c1{border-color:#f4b9c6}.c2{border-color:#f2c48a}.c3{border-color:#a9d6b5}.c4{border-color:#b9b0f0}
+</style>
+<style>
+.mission{border:3px solid var(--pink);border-radius:18px;background:#fff;padding:18px 20px}
+.pinline{display:inline-block;background:var(--yel);border-radius:6px;padding:4px 12px;font-size:17px;margin:4px 0 12px}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:640px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules div{border-radius:14px;padding:10px 16px}
+.rules ul{margin:4px 0 0;padding-left:22px}
+.doc{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px;background:#fffdf8}
+.doc input{flex:1 1 200px;width:auto}
+.ck2{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:none;border:0;font-size:18px;min-height:44px}
+.ck2.on .box{background:var(--ok);border-color:var(--ok)}
+.stp{display:inline-block;background:var(--ink);color:#fff;border-radius:10px;padding:4px 14px;font-size:18px;margin:4px 0 10px}
+</style>
+<div class="act" id="a2">
+  <span class="code">A2＋A3 第一遍只讀不編＋印象備忘四格</span>
+  <div class="mission">
+    <h3>📖 任務：挑兩份逐字稿，第一遍只讀、不編碼</h3>
+    <p class="hint" style="margin:0 0 8px">先對資料有感覺，不要急著 Coding。讀完記下四格印象。</p>
+    <div class="pinline" id="a2pin"></div>
+    <div class="stp">步驟 1｜挑兩份，讀完就打勾</div>
+    <b>挑兩份：和研究問題有關、內容較完整，或讓你好奇的</b>
+    <div class="bar"><i id="a2bar"></i></div>
+    <div id="a2docs"></div>
+    <details class="fold"><summary>展開小提示：第一遍可以做什麼／先不要做什麼</summary>
+      <div class="rules"><div style="background:var(--okbg)"><b>✓ 這一遍可以做</b><ul><li>快速從頭讀到尾</li><li>旁邊寫一句感覺</li><li>讀完填四格備忘</li></ul></div><div style="background:#fde9ec"><b>✋ 這一遍先不要</b><ul><li>畫線、貼標籤（編碼）</li><li>決定主題</li><li>翻文獻來對照</li></ul></div></div>
+      <button class="btn ghost" id="a2urge">😣 忍不住想畫線、貼標籤？</button>
+      <div id="a2pop" class="fb pk hide">先把那個念頭寫進四格的「❓ 我想追問的點」，Part 02、03 再來處理。這一遍，讀懂比標記重要。</div>
+    </details>
+    <div class="stp" id="a3" style="margin-top:18px">步驟 2｜每讀完一份，記下這四格印象</div>
+    <div class="fb pk" style="margin:0 0 14px">🌱 印象可以很粗糙，寫錯也沒關係。這一步的重點是：先對資料有感覺。</div>
+    <div class="tabs" id="a3tabs"><button class="on" data-v="ex">看填好的範例（小安 P01）</button><button data-v="blank">空白，自己寫</button></div>
+    <div class="four" id="a3grid"></div>
+    <button class="btn" data-copy="a3">📋 複製四格模板</button><button class="soon" data-soon="把四格模板複製到你的 Notion">📄 複製到 Notion</button><button class="soon" data-soon="下載可以手寫的 PDF">🖨️ 下載手寫版</button>
+    <div id="a2done" class="fb ok hide"><b>🎉 兩份都讀完、四格也寫好了！</b>你現在對資料已經有感覺，這比急著編碼更重要。<br><button class="go" data-go="d5" data-from="Part 01・只讀不編任務">需要的話：90 分鐘只處理一份</button></div>
+  </div>
+</div>
+
+<style>
+.tline{display:flex;border-radius:14px;overflow:hidden;border:2.5px solid var(--ink);margin:10px 0 16px;font-size:16px}
+.tline div{padding:8px 4px;text-align:center;border-right:2px solid var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tline div:last-child{border-right:0}
+#d5list .ti{grid-template-columns:34px 70px minmax(0,1fr) auto}
+.ti .tb{white-space:nowrap}
+</style>
+<div class="act" id="d5">
+  <span class="code">D5 90 分鐘計時清單</span>
+  <h3>⏱️ 需要時再用｜90 分鐘，只處理一份逐字稿</h3>
+  <details class="fold" data-auto><summary>想安排一段專心分析逐字稿的時間時，點開這張計時清單</summary>
+  <p class="hint">把「開始分析」切成四個看得見終點的小步驟。時間到只會輕輕提醒，不會強迫你跳下一步。</p>
+  <button class="soon" data-soon="打開番茄鐘網站（新分頁）">🍅 開番茄鐘</button>
+  <div class="tline"><div style="flex:20;background:var(--okbg)">👀 讀 20</div><div style="flex:40;background:var(--pinkbg)">✏️ 畫線＋短標籤 40</div><div style="flex:15;background:var(--yel)">📋 抄表 15</div><div style="flex:15;background:#e6e0ff">📝 備忘 15</div></div>
+  <div class="task"><div class="cnt"><span id="d5cnt">已完成 0／4</span><span>計時：<span class="clock" id="d5clock">--:--</span></span></div><div id="d5list"></div></div>
+  <div id="d5done" class="fb ok hide"><b>🎉 恭喜，你已經從 0 走到 1 了。</b><br>剩下的逐字稿，都是照這個流程再走一次，而且會越來越快。</div>
+  </details>
+</div>
+</div></section>
+
+<!-- ============ Part 02 ============ -->
+<section class="unit" id="u2"><div class="wrap">
+<div class="uhead"><div class="uicon">✂️</div><div><div class="ulab">Part 02</div><h2>哪些句子值得標記？先找出有意義的資料片段</h2></div></div>
+<p class="ulead">不用每一句都標。帶著研究問題讀，看看哪些片段能幫你理解受訪者的經驗、想法、行動或情境。</p>
+
+<div class="act" id="d3b">
+  <span class="code">D3 研究問題填空模板（接著 Part 01）</span>
+  <h3>🧭 先把你的便利貼拿出來</h3>
+  <div class="pinnote sm"><div class="pin">📌</div><small>我的找資料便利貼</small><span class="d3echo"></span></div>
+  <p style="margin:16px 0 0;font-size:19px">標記前，每一段都問一次：<b>「這段跟這句話有關嗎？」</b>有關才標，沒關係的先放著。</p>
+  <button class="go up" data-go="d3" data-from="Part 02・研究問題便利貼">還沒寫？回 Part 01 寫一句</button>
+</div>
+
+<style>
+.c2{display:grid;gap:10px}
+.c2 button{display:grid;grid-template-columns:34px 40px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;font-size:18px}
+.c2 button .ic{font-size:28px}
+.c2 button small{display:block;color:var(--soft);font-size:16px}
+.c2 button.on{border-color:var(--ok);background:var(--okbg)}
+.c2 button.on .box{background:var(--ok);border-color:var(--ok)}
+</style>
+<div class="act" id="c2">
+  <span class="code">C2 可勾選的 3 步操作清單</span>
+  <h3>✅ 先別每份都標！挑 1 份讀過的逐字稿，練出「貼便利貼」的手感</h3>
+  <p class="hint">今天只做這 3 件事，做完一件勾一件。</p>
+  <div class="c2" id="c2list">
+    <button><span class="box"></span><span class="ic">📄</span><span>挑 1 份已經讀過、內容較完整的逐字稿<small>先不管其他份</small></span></button>
+    <button><span class="box"></span><span class="ic">🏷️</span><span>一邊讀一邊問「這句話到底在講什麼？」，在旁邊寫一個簡短的標籤<small>例如：擔心被教授負面評價。不用寫長句，也不用馬上用學術名詞。</small></span></button>
+    <button><span class="box"></span><span class="ic">✖️</span><span>暫時看不出和研究問題有關的寒暄、離題段落，先不標記<small>原文留著，之後還能回頭看；不需要每一句都貼標籤</small></span></button>
+  </div>
+  <div id="c2done" class="fb ok hide"><b>三步都做完了！</b>你已經開始練出「貼便利貼」的手感。下面兩個示範可以幫你對照看看。</div>
+</div>
+
+<style>
+.mu{display:grid;gap:10px;margin-top:12px}
+.mu div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:center;border-radius:14px;padding:10px 14px;font-size:18px}
+.mu div b{font-size:17px}
+@media(max-width:640px){.mu div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.b6g{display:grid;grid-template-columns:minmax(0,1.15fr) 110px minmax(0,1fr);gap:10px;align-items:center}
+.b6box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px}
+.b6h{display:flex;justify-content:space-between;font-size:17px;margin-bottom:8px}
+.b6h span{background:var(--line);border-radius:8px;padding:0 8px;font-size:14px}
+.b6r{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:17px;line-height:1.5;transition:box-shadow .3s}
+.b6r b,.b6c b{margin-right:8px;color:var(--soft)}
+.b6r{cursor:pointer}.b6r:hover{box-shadow:0 0 0 2px var(--blue)}.b6r.on{box-shadow:0 0 0 3px var(--pink)}
+.b6m{text-align:center;color:var(--soft);font-size:16px;background:#fff;border:2px dashed var(--line);border-radius:12px;padding:8px 4px}
+.b6c{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:14px;padding:12px 14px;margin:10px 0;font-size:17px;font-weight:700;border:2px solid #0000;opacity:.12;transform:translateX(-30px);transition:opacity .5s,transform .5s}
+.b6c.on{opacity:1;transform:none}
+.b6c i{font-style:normal;font-size:24px}
+.c1b{background:#ffe1e6}.c2b{background:#dff1e4}.c3b{background:#fff2b8}.c4b{background:#e3ecfb}
+.b6foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+@media(max-width:760px){.b6g{grid-template-columns:minmax(0,1fr)}.b6m{transform:none}}
+</style>
+<div class="act" id="b6">
+  <span class="code">B6 意義單元拆解示範</span>
+  <h3>✂️ 把一整段話，切成有意思的小片段</h3>
+  <p class="hint">看看小晴怎麼依研究問題，把小安（P01）這段話拆成四個值得分析的片段（這是其中一種拆法）。<b>點左邊任一句</b>，右邊就會出現它的片段；也可以按下面的按鈕一次播完。</p>
+  <div class="b6g">
+    <div class="b6box"><div class="b6h">📄 逐字稿　小安（P01）<span>整段</span></div>
+      <div class="b6r c1b"><b>01</b>每次跟教授 Meeting 完，我還是不知道怎麼修改。</div>
+      <div class="b6r c2b"><b>02</b>可是我不敢再去問，怕教授覺得我怎麼連這個都不懂。</div>
+      <div class="b6r c3b"><b>03</b>後來學姊跟我說，她以前也是先寫出一個很爛的版本，再慢慢修改。</div>
+      <div class="b6r c4b"><b>04</b>我才發現，好像不用一開始就寫得那麼好。</div>
+    </div>
+    <div class="b6m">點左邊一句<br>→</div>
+    <div>
+      <div class="b6c c1b"><span><b>01</b>與教授討論後，仍然不知道如何修改論文</span><i>📝</i></div>
+      <div class="b6c c2b"><span><b>02</b>不敢再次詢問教授，擔心負面評價</span><i>💬</i></div>
+      <div class="b6c c3b"><span><b>03</b>學姊分享自己的寫作經驗</span><i>👭</i></div>
+      <div class="b6c c4b"><span><b>04</b>對初稿品質的理解開始改變</span><i>💡</i></div>
+    </div>
+  </div>
+  <div class="b6foot"><span>💡 意義單元不一定是一句話，要看這一段是不是有相關的意義。</span><button class="btn pink" id="b6play">▶ 播放拆解動畫</button></div>
+</div>
+<style>
+.ln{border:2px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;margin-bottom:10px}
+.ln .who{display:inline-block;font-size:14px;border-radius:8px;padding:0 8px;background:var(--line);margin-right:6px}
+.ln .txt{font-size:19px}
+.ln .ops{margin-top:6px}
+.ln .ops button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 14px;margin:4px 8px 0 0;cursor:pointer;min-height:42px;font-size:16px}
+.ln .ans{margin-top:8px;border-radius:10px;padding:8px 12px;font-size:17px}
+.ln.mk{border-color:var(--pink)}.ln.mk .txt{background:linear-gradient(transparent 60%,#ffd1dc 60%)}
+.ln.sk{opacity:.7}.ln.sk .txt{text-decoration:line-through;text-decoration-color:#c9a9a0}
+.tag2{display:inline-block;background:var(--yel);border-radius:6px;padding:2px 10px;font-weight:700;box-shadow:2px 2px 0 #e7cf86}
+</style>
+<style>
+.a4g{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.a4h{background:var(--pinkbg);padding:8px 14px;font-size:17px;display:flex;justify-content:space-between;gap:8px}
+.a4row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.a4row .lft{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;cursor:pointer;background:none;border:0;text-align:left;font-size:18px;width:100%}
+.a4row .lft .pl{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#8a9a8a;color:#fff;font-size:16px}
+.a4row .lft small{display:block;color:var(--soft);font-size:14px}
+.a4row .lft .tap{flex:none;margin-left:auto;background:var(--line);border-radius:999px;padding:2px 10px;font-size:14px;color:var(--ink)}
+.a4row.open .lft{background:#fff3f5}
+.a4row.open .lft .pl{background:var(--pink)}
+.a4row.skip .lft{background:#f4f1ee}.a4row.skip .lft .pl{background:#b9a99f}
+.a4row .rgt{position:relative;padding:12px 14px 12px 34px;display:flex;align-items:center;border-left:2px dashed var(--line)}
+.a4row .rgt::before{content:"⇢";position:absolute;left:8px;top:50%;transform:translateY(-50%);color:var(--soft);font-size:20px}
+.a4row .rgt .res{border-radius:14px;padding:8px 12px;font-size:17px}
+.a4row .rgt .wait{color:#c9b4a6;font-size:15px}
+.res.mk{background:var(--okbg);border:2px solid #a9d6b5}.res.sk{background:#f1ece8;border:2px solid #d8c9bf}
+.res .tg{display:inline-block;background:#dff1e4;border:2px solid #a9d6b5;border-radius:12px;padding:2px 12px;font-weight:700;font-size:18px;margin-bottom:4px}
+.a4foot{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:16px}
+.a4foot .bar{flex:1;margin:0}
+.note2{display:flex;gap:10px;align-items:flex-start;background:#fffbea;border:2px dashed #e7cf86;border-radius:14px;padding:10px 14px;margin-top:12px;font-size:17px}
+.a4more{padding:10px 14px;border-top:1px solid var(--line);color:#b9a49b;font-size:16px}
+@media(max-width:700px){.a4row{grid-template-columns:minmax(0,1fr)}.a4row .rgt{border-left:0;border-top:2px dashed var(--line);padding-left:34px}}
+</style>
+<div class="act" id="a4a">
+  <span class="code">A4 逐行點開的編碼示範（Part 02：哪幾行要標？）</span>
+  <h3>🔍 一行一行點開：這行要標，還是跳過？</h3>
+  <p class="hint">點：逐行打開，看小妍老師怎麼判斷。研究問題：研究生如何理解並因應論文寫作過程中遇到的困難？</p>
+  <div class="a4g">
+    <div class="a4h"><span>逐字稿　小安（P01）（點 ▶ 展開）</span><span>點：逐行打開，看要不要標</span></div>
+    <div id="a4alist"></div>
+    <div class="a4foot"><div class="bar"><i id="a4abar"></i></div><span id="a4acnt">已點開 0／7</span></div>
+  </div>
+  <div class="note2"><span>💡</span><span><b>老師小註：</b>在這個案例裡，暖場寒暄可以先不編碼；訪談者的提問不用標，但留著，幫你看懂回答的脈絡。小安接下來談論文寫作的句子，都值得仔細讀，再判斷要怎麼標。</span></div>
+  <div id="a4aok" class="hide" style="margin-top:8px"><button class="go" data-go="a4b" data-from="Part 02・逐行點開">7 行都看完了！前往 Part 03：逐行看老師怎麼取名</button></div>
+</div>
+<style>
+.ws td[contenteditable]{background:#fffbea;min-width:120px}
+.ws td.later{color:#bba59a;font-style:italic;font-size:15px}
+.ws th{white-space:nowrap}
+</style>
+<style>
+.wsh{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
+.wsb{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.wsb button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;font-size:16px;min-height:44px}
+.wsb button:first-child{border:2.5px dashed #b9a6e0}
+.wsb button:hover{border-color:var(--pink)}
+.ws5 th{background:#e3f1e3;white-space:nowrap;text-align:center}
+.ws5 td.later{color:#bba59a;font-style:italic;font-size:15px}
+.ws5 td[contenteditable]{background:#fffbea;min-width:110px}
+.ws5 tr.addr td{color:var(--soft);cursor:pointer;background:#fffdf8}
+.ws5 tr.addr td:first-child::before{content:"＋ "}
+</style>
+<div class="act" id="b11">
+  <span class="code">B11 可直接複製的質性分析工作單（Part 02：先填資料來源）</span>
+  <div class="wsh"><div><h3>📋 可直接複製的質性分析工作單</h3><p class="hint" style="margin:0 0 10px">這一步先填前兩欄：資料從哪裡來、原話是什麼。黃色格子可以直接點進去打字。<b>位置一定要記清楚</b>，之後寫結果找引文時，你會很感謝現在的自己。</p></div>
+  <div class="wsb" data-ws="ws1"><button data-to="Excel">📋 複製到 Excel</button><button data-to="Google 試算表">複製到 Google 試算表</button><button data-to="Notion">複製到 Notion</button></div></div>
+  <div class="scroll"><table class="t ws5" id="ws1"></table></div>
+  <p class="hint" style="margin:8px 0 0;text-align:right">點了複製 → 跳出提示，貼上就能用</p>
+</div>
+</div></section>
+
+<!-- ============ Part 03 ============ -->
+<section class="unit" id="u3"><div class="wrap">
+<div class="uhead"><div class="uicon">🏷️</div><div><div class="ulab">Part 03</div><h2>編碼到底要怎麼寫？</h2></div></div>
+<p class="ulead">編碼＝為資料中值得分析的意思，寫一個簡短、清楚的小標籤。好標籤貼近受訪者的話，別人一看也懂；一段話可以有不只一個編碼，之後也可以改。</p>
+
+<style>
+.prin{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
+.prin span{background:var(--pinkbg);border-radius:999px;padding:6px 14px;font-size:17px}
+.d6{border:2px solid var(--line);border-radius:16px;background:#fff;padding:14px;margin-bottom:12px}
+.d6 .q{font-size:19px;margin-bottom:6px}
+.d6 .opts button{border:2.5px solid var(--line);background:var(--card);border-radius:12px;padding:8px 16px;margin:4px 8px 0 0;cursor:pointer;font-size:18px;min-height:46px}
+.d6 .opts button.good{border-color:var(--ok);background:var(--okbg)}
+.d6 .opts button.vague{border-color:#d9c3c3;background:#f4eeee;text-decoration:line-through}
+</style>
+<style>
+.cvban{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;border:2.5px dashed var(--line);border-radius:999px;background:#fff;padding:8px 18px;font-size:20px;margin:4px auto 14px;width:max-content;max-width:100%}
+.cvban span{border-radius:10px;padding:2px 12px}
+.cvh{display:grid;grid-template-columns:44px minmax(0,1.5fr) 26px minmax(0,.8fr) 26px minmax(0,1fr);gap:8px;font-weight:700;font-size:19px;text-align:center}
+.cvh div{border-radius:14px 14px 0 0;padding:8px}
+.cvr{display:grid;grid-template-columns:44px minmax(0,1.5fr) 26px minmax(0,.8fr) 26px minmax(0,1fr);gap:8px;align-items:center;width:100%;background:none;border:0;border-top:2px dashed var(--line);padding:12px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.cvr:hover .cq,.cvr.on .cq{border-color:var(--pink)}
+.cvr .no{width:38px;height:38px;border-radius:50%;background:#fde9ec;display:grid;place-items:center;font-weight:700;color:var(--pink)}
+.cvr .cq{background:#fff7ec;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:18px}
+.cvr .cq small{display:block;color:var(--soft);font-size:14px}
+.cvr .ca{text-align:center;font-size:22px;color:var(--soft)}
+.cvr .cx{background:#fde9ec;border:2px solid #f4b9c6;border-radius:14px;padding:12px 8px;text-align:center}
+.cvr .cx b{font-size:24px;text-decoration:underline wavy #e9849c}
+.cvr .cx i{font-style:normal;font-size:22px;margin-left:6px}
+.cvr .cg{background:var(--okbg);border:2px solid #a9d6b5;border-radius:14px;padding:12px 8px;text-align:center;font-size:20px}
+.cvr .cw{grid-column:2/-1;background:#fffbea;border:2px solid #efdc9a;border-radius:12px;padding:10px 14px;font-size:17px}
+span.x,span.ok{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;margin-left:8px;font-size:15px;color:#fff;vertical-align:middle}
+span.x{background:#e46a6a}span.ok{background:var(--ok)}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:700px){.lv{grid-template-columns:minmax(0,1fr)}}
+.lv div{border-radius:14px;padding:12px;background:#fff;border:2.5px solid var(--line)}
+.lv small{display:block;color:var(--soft);font-size:15px}
+.lv b{font-size:19px}
+.b7tip{background:#fff6d6;border:2px solid #efdc9a;border-radius:14px;padding:12px 16px;margin-top:12px;font-size:18px}
+.cvhint{display:inline-block;background:#fff6d6;border:2px solid #efdc9a;border-radius:999px;padding:4px 14px;font-size:16px;margin:4px 0 0}
+.cvchk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.cvchk div{display:flex;gap:10px;align-items:center;border:2.5px dashed var(--line);border-radius:16px;background:#fff;padding:10px 12px}
+.cvchk .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;flex:none}
+.cvchk b{display:block;font-size:18px}.cvchk small{color:var(--soft);font-size:15px}
+@media(max-width:760px){.cvh{display:none}.cvr{grid-template-columns:38px minmax(0,1fr)}.cvr .ca{display:none}.cvr .cx,.cvr .cg{grid-column:2}.cvr .cw{grid-column:1/-1}.cvchk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="act" id="d6">
+  <span class="code">D6＋B7 空泛 vs 具體對照</span>
+  <h3>🆚 空泛 vs 具體：好代碼長什麼樣</h3>
+  <div class="cvban">好代碼要留下：<span style="background:var(--okbg)">在做什麼</span>／<span style="background:#fde9ec">感覺什麼</span></div>
+  <div class="cvh"><div></div><div style="background:#fde8d4">“ 原始資料</div><div></div><div style="background:#fde3e9">太空泛 ✗</div><div></div><div style="background:var(--okbg)">較具體 ✓</div></div>
+  <div id="cvrows"><button class="cvr" data-i="0"><span class="no">01</span><span class="cq"><small>小安（P01）</small>“可是我不敢再去問，怕教授覺得我怎麼連這個都不懂。”</span><span class="ca">→</span><span class="cx"><b>教授</b><i>🌧️</i><span class="x">✗</span></span><span class="ca">→</span><span class="cg"><b>擔心被教授負面評價</b><span class="ok">✓</span></span><span class="cw hide">👁 「教授」只說出提到了誰，看不出小安在做什麼、感覺什麼。「擔心被教授負面評價」留下了他的擔心，別人一看就懂。</span></button><button class="cvr" data-i="1"><span class="no">02</span><span class="cq"><small>小雨（P02）</small>“我一直覺得自己讀的文獻還不夠多，所以每天都在找新的文章。”</span><span class="ca">→</span><span class="cx"><b>文獻</b><i>📖</i><span class="x">✗</span></span><span class="ca">→</span><span class="cg"><b>準備不足的感受</b><span class="ok">✓</span></span><span class="cw hide">👁 「文獻」只說出話題，看不出小雨的狀態。「準備不足的感受」說出她怎麼看自己，而且是她的感受，不是事實判斷。</span></button><button class="cvr" data-i="2"><span class="no">03</span><span class="cq"><small>小禾（P03）</small>“我一直想等到有完整的三個小時再寫論文，可是根本等不到。”</span><span class="ca">→</span><span class="cx"><b>時間</b><i>⏰</i><span class="x">✗</span></span><span class="ca">→</span><span class="cg"><b>等待理想的寫作條件</b><span class="ok">✓</span></span><span class="cw hide">👁 「時間」太大了，每個人都會談到時間。「等待理想的寫作條件」說出小禾在做什麼：她一直在等。</span></button></div>
+  <div style="text-align:right"><span class="cvhint">👁 點任一列，看為什麼空泛</span></div>
+  <div class="cvchk"><div><span class="ic" style="background:#fde8d4">💬</span><span><b>貼近原話</b><small>不自己亂概括</small></span></div><div><span class="ic" style="background:var(--okbg)">👁</span><span><b>看得出做什麼、感覺什麼</b><small>同時留下行為與感受</small></span></div><div><span class="ic" style="background:#fff2b8">👥</span><span><b>別人看了也懂</b><small>不用猜、不用補</small></span></div></div>
+  <div class="b7tip">💡 不是越學術越好，要看得出你在怎麼理解資料。</div>
+  <details class="fold"><summary>🪜 進階：同一句話，可以有不同的分析層次</summary>
+    <p style="margin:8px 0 0">原始資料：「怕教授覺得我怎麼連這個都不懂。」（小安）</p>
+    <div class="lv"><div><small>比較貼近資料的編碼</small><b>擔心被教授負面評價</b></div><div><small>結合「不敢再去問」的脈絡，較具分析性的理解</small><b>對負面評價的擔憂阻礙求助</b></div></div>
+    <p style="margin:12px 0 0">原始資料：「好像不用一開始就寫得那麼好。」（小安）</p>
+    <div class="lv"><div><small>描述他做了什麼</small><b>調整了對初稿品質的期待</b></div><div><small>較具分析性的理解</small><b>允許不完美的開始</b></div></div>
+    <div class="fb warn"><b>不是愈抽象就愈好</b><br>如果資料不足以支持某種詮釋，就保留比較貼近資料的理解，或先記成還需要繼續檢視的分析想法。</div>
+  </details>
+</div>
+
+<div class="act" id="a4b">
+  <span class="code">A4 逐行點開的編碼示範（Part 03：標籤怎麼取名？）</span>
+  <h3>🔍 逐行點開：看標籤怎麼從原話浮出來</h3>
+  <p class="hint">左邊是小安的逐字稿，點一行，右邊才出現老師的標籤和說明。（訪談者的提問在 Part 02 已跳過）</p>
+  <div class="a4g">
+    <div class="a4h"><span>📄 逐字稿（節錄）</span><span>小安（P01）</span></div>
+    <div id="a4blist"></div>
+    <div class="a4foot"><div class="bar"><i id="a4bbar"></i></div><span id="a4bcnt">已看 0／4 行</span><span style="color:var(--soft)">點越多行，看越多說明 →</span></div>
+  </div>
+</div>
+<style>
+.flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.flips{grid-template-columns:minmax(0,1fr)}}
+.flip{perspective:1200px;min-height:330px}
+.flip .in{position:relative;width:100%;height:100%;min-height:330px;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:16px;border:2.5px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:8px}
+.flip .b{transform:rotateY(180deg);background:var(--pinkbg);border-color:var(--pink)}
+.flip .n{color:var(--pink);font-weight:700}
+.flip .f .qt{font-size:18px;flex:1}
+.flip textarea{min-height:60px}
+</style>
+<style>
+.d7top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:17px}
+.d7dots i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);margin-right:6px}
+.d7dots i.on{background:var(--ok);width:30px;border-radius:999px}
+.d7g{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) minmax(0,.8fr);gap:12px;align-items:stretch}
+.d7c{border-radius:18px;padding:14px;border:2.5px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:8px;min-height:250px}
+.d7c .lb{font-weight:700;display:flex;justify-content:space-between}
+.d7c.front{background:#fffbea;border-color:#efdc9a}
+.d7c.bk.on{background:var(--okbg);border-color:#a9d6b5}
+.d7c.bk:not(.on){border-style:dashed;color:#c9b4a6;justify-content:center;align-items:center;text-align:center}
+.d7c.lock{background:#f3efeb;border-style:dashed;justify-content:center;align-items:center;text-align:center;color:var(--soft)}
+.d7ar{display:grid;place-items:center;font-size:26px;color:var(--soft)}
+.d7c .qt{font-size:18px;flex:1}
+.d7c .tg2{font-size:19px}
+.d7ban{display:inline-flex;gap:6px;align-items:center;background:#fde8d4;border-radius:999px;padding:6px 18px;font-size:19px;margin-bottom:10px}
+.d7ban span{color:var(--soft)}.d7ban b{text-decoration:underline #e9849c 3px}
+.d7g.four{grid-template-columns:minmax(0,1.5fr) 40px minmax(0,1fr)}
+.d7c .lb4{display:inline-block;background:var(--pink);color:#fff;border-radius:10px;padding:2px 14px;font-size:20px}
+.d7para{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:19px;line-height:2}
+.d7t5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.d7t5 label{display:flex;flex-direction:column;gap:4px;border:2px dashed var(--line);border-radius:12px;padding:8px;background:#fff;font-size:15px;color:var(--soft)}
+.d7t5 label i{font-style:normal;width:26px;height:26px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700}
+.d7t5 input{width:100%;font-size:16px;padding:4px 6px}
+.hl{border-radius:6px;padding:2px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl1{background:#fde3e9}.hl2{background:#fde8d4}.hl3{background:#dff1e4}.hl4{background:#ece6f7}.hl5{background:#dbe9f8}
+.t5{display:inline-block;border-radius:999px;padding:3px 12px;margin:3px;font-size:16px;border:2px solid #fff}
+.d7tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;border-top:2px dashed var(--line);padding-top:12px}
+.d7tips div{display:flex;gap:10px;align-items:center}
+.d7tips div>span:first-child{width:44px;height:44px;border-radius:50%;background:#fde3e9;display:grid;place-items:center;font-size:22px;flex:none}
+.d7tips b{display:block}.d7tips small{color:var(--soft)}
+@media(max-width:760px){.d7g.four{grid-template-columns:minmax(0,1fr)}.d7t5{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.d7tips{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.d7g{grid-template-columns:minmax(0,1fr)}.d7ar{transform:rotate(90deg)}.d7c{min-height:0}}
+</style>
+<div class="act" id="d7">
+  <span class="code">D7＋A5 編碼翻面卡 4 張</span>
+  <h3>🃏 編碼翻面卡：先猜，再翻面</h3>
+  <div class="d7ban">💡 前三張逐句猜<span>｜</span><b>第四張整段自己標</b></div>
+  <div class="d7top"><span class="d7dots" id="d7dots"></span><span id="d7no"></span></div>
+  <div class="d7g" id="d7g"></div>
+  <div id="d7chk" class="hide"><div style="margin:14px 0 4px;font-size:19px"><b>自己檢查兩件事：</b>（做到就打勾）</div>
+    <div class="ckl" id="a5ck"><button><span class="box"></span>我的標籤有貼著受訪者的話嗎？（不是我自己的形容詞）</button><button><span class="box"></span>我的解釋有資料依據嗎？（例如：小雨覺得文獻讀不夠，是她的感受，不代表她的知識真的不足）</button></div>
+    <div class="fb pk"><b>編碼小提醒</b>　編碼沒有固定的數量。逐字稿的長度、內容和研究問題，都會影響標多少、標多細。覺得太粗或太碎時，回到原始資料看看：重要的意思和脈絡有沒有留下來。</div>
+  </div>
+  <div class="d7tips"><div><span>🔍</span><span><b>先圈出關鍵句</b><small>不用一次想好</small></span></div><div><span>✏️</span><span><b>標籤短短幾個字</b><small>盡量貼著原話</small></span></div><div><span>🔁</span><span><b>猜完再翻面對照</b><small>看看老師怎麼標</small></span></div></div>
+</div>
+<style>
+.a5p{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 20px;font-size:19px;line-height:1.9}
+.a5in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:800px){.a5in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ckl button{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;cursor:pointer;font-size:18px;text-align:left;width:100%}
+.ckl button.on{border-color:var(--ok);background:var(--okbg)}.ckl button.on .box{background:var(--ok);border-color:var(--ok)}
+</style>
+
+<style>
+.wsh{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
+.wsb{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.wsb button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;font-size:16px;min-height:44px}
+.wsb button:first-child{border:2.5px dashed #b9a6e0}
+.wsb button:hover{border-color:var(--pink)}
+.ws5 th{background:#e3f1e3;white-space:nowrap;text-align:center}
+.ws5 td.later{color:#bba59a;font-style:italic;font-size:15px}
+.ws5 td[contenteditable]{background:#fffbea;min-width:110px}
+.ws5 tr.addr td{color:var(--soft);cursor:pointer;background:#fffdf8}
+.ws5 tr.addr td:first-child::before{content:"＋ "}
+</style>
+<div class="act" id="b11b">
+  <span class="code">B11 可直接複製的質性分析工作單（Part 03：加上編碼和備忘錄）</span>
+  <div class="wsh"><div><h3>📋 可直接複製的質性分析工作單</h3><p class="hint" style="margin:0 0 10px">接著填「初始編碼」和「研究者備忘錄」。備忘錄記下你當下的疑問和想法，之後才會記得自己為什麼這樣分析。</p></div>
+  <div class="wsb" data-ws="ws2"><button data-to="Excel">📋 複製到 Excel</button><button data-to="Google 試算表">複製到 Google 試算表</button><button data-to="Notion">複製到 Notion</button></div></div>
+  <div class="scroll"><table class="t ws5" id="ws2"></table></div>
+  <p class="hint" style="margin:8px 0 0;text-align:right">點了複製 → 跳出提示，貼上就能用</p>
+</div>
+</div></section>
+
+<!-- ============ Part 04 ============ -->
+<section class="unit" id="u4"><div class="wrap">
+<div class="uhead"><div class="uicon">🧺</div><div><div class="ulab">Part 04</div><h2>已經有好多編碼了，接下來要怎麼整理？</h2></div></div>
+<p class="ulead">像整理一桌便利貼：把意思相近的放在一起，先取暫時的名字。分不出來的先放「雜項」，不要硬塞。</p>
+
+<style>
+.d9{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:800px){.d9{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.d9 button{background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;text-align:center;font-size:18px}
+.d9 button .ic{font-size:36px;display:block}
+.d9 button .no{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:0 10px;font-size:15px}
+.d9 button.on{border-color:var(--pink);background:var(--pinkbg)}
+.d9arrow{text-align:center;color:var(--pink);font-size:15px;margin-top:4px}
+</style>
+<style>
+.d9f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:4px}
+.d9s{position:relative;background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;text-align:center;font:inherit;color:inherit}
+.d9s:hover,.d9s.on{border-color:var(--pink);background:#fff7f9}
+.d9s:not(:last-child)::after{content:"→";position:absolute;right:-20px;top:45%;color:var(--soft);font-size:20px}
+.d9s h4{margin:0;font-size:18px}
+.d9s small{display:block;color:var(--soft);font-size:14px;margin-bottom:8px}
+.d9vis{min-height:120px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.d9vis .n{background:var(--yel);border-radius:4px;padding:4px 6px;font-size:13px;box-shadow:2px 2px 0 #e7cf86;max-width:46%}
+.d9vis .ci{width:58px;height:58px;border:2px dashed #b9a6c7;border-radius:50%;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:center}
+.d9vis .ci i{width:14px;height:14px;border-radius:3px}
+.d9vis .nm{border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;border:2px solid}
+.d9vis .tx{font-size:13px;text-align:left;line-height:1.5}
+.tipbar{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 16px;margin-top:14px;font-size:17px}
+@media(max-width:760px){.d9f{grid-template-columns:repeat(2,minmax(0,1fr))}.d9s::after{display:none}}
+</style>
+<div class="act" id="d9">
+  <span class="code">D9 分堆步驟圖解</span>
+  <h3>🗺️ 分堆步驟圖解：從零散代碼到主題的四步</h3>
+  <figure class="ill"><img src="img/sort4.jpg" alt="分堆四步驟插圖：一張便利貼只寫一個代碼、意思相近的放在一起、先取暫時的名字、太大就拆開太像就合併" width="1600" height="900" loading="lazy" data-zoom><figcaption>🔍 點圖可以放大</figcaption></figure>
+  <div class="d9f" id="d9s">
+    <button class="d9s" data-i="0"><h4>① 撈出便利貼</h4><small>一張只寫一個代碼</small><div class="d9vis"><span class="n">擔心暴露自身不足</span><span class="n">認為必須充分準備才能寫作</span><span class="n">等待理想的寫作條件</span><span class="n">允許不完美的開始</span></div></button>
+    <button class="d9s" data-i="1"><h4>② 憑直覺初步分堆</h4><small>好像在講同一件事？</small><div class="d9vis"><span class="ci"><i style="background:#f4b9c6"></i><i style="background:#fff2b8"></i><i style="background:#f4b9c6"></i></span><span class="ci"><i style="background:#dff1e4"></i><i style="background:#cfe0f5"></i></span><span class="ci"><i style="background:#fff2b8"></i><i style="background:#cfe0f5"></i></span></div></button>
+    <button class="d9s" data-i="2"><h4>③ 命暫定名稱</h4><small>之後還可以改</small><div class="d9vis"><span class="nm" style="background:#fde9ec;border-color:#f4b9c6">卡住的地方</span><span class="nm" style="background:#fff6d6;border-color:#efdc9a">後來的改變</span><span class="nm" style="background:#e3ecfb;border-color:#b9cdea">別人的幫忙</span></div></button>
+    <button class="d9s" data-i="3"><h4>④ 太大拆開、太小合併</h4><small>分不出來的先放雜項</small><div class="d9vis"><span class="tx">太龐雜？拆成三堆<br>（心理／知識準備／生活限制）✓<br>太零星？合併或歸入 ✓</span></div></button>
+  </div>
+  <div class="tipbar">💡 提示：分好堆還不等於主題。接下來要想：這些編碼共同呈現了什麼意思？</div>
+  <div class="fb pk" id="d9msg">點上面任一步，看看在做什麼。</div>
+</div>
+<style>
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.pile{border:2.5px dashed var(--line);border-radius:16px;padding:10px;background:#fff;min-height:110px}
+.pile h4{margin:0 0 6px;font-size:18px}
+.pile.chg{border:3px solid var(--pink);background:#fff7f9}
+.pile.misc{background:#f7f2ee}
+.pile .stk{font-size:15px;margin:3px}
+.desk .stk{transform:rotate(var(--r))}
+</style>
+<style>
+.a6bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:12px}
+.a6bar button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:6px 14px;cursor:pointer;font-size:16px;min-height:42px}
+.a6bar button.pl{background:var(--ink);color:#fff}
+.a6bar span{margin-left:auto;color:var(--soft)}
+.sm2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+.smp{background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:12px;transition:opacity .3s}
+.smp.on{border-color:var(--pink);box-shadow:0 0 0 3px #fde3e9}
+.smp.dim{opacity:.45}
+.smp h4{margin:0 0 8px;font-size:19px}
+.smp .flow{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:6px;align-items:center}
+.smp .ar{font-size:26px;color:var(--soft);text-align:center}
+.mpile{border:2px dashed #cdb9ab;border-radius:14px;padding:6px;margin:4px 0}
+.mpile b{display:block;font-size:14px;margin-bottom:2px}
+.mpile .stk{font-size:13px;margin:2px;padding:2px 6px}
+.basket{border:3px solid #c9a46a;background:#fff6e6;border-radius:16px;padding:8px}
+.basket b{display:block;font-size:15px;margin-bottom:4px}
+.smp .cap{background:var(--card);border-radius:10px;padding:6px 10px;margin-top:8px;font-size:15px;text-align:center}
+.a6extra{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:16px}
+.a6extra span{border-radius:12px;padding:6px 12px;border:2px solid var(--line);background:#fff}
+@media(max-width:800px){.sm2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="act" id="a6">
+  <span class="code">A6 拖曳分組示範</span>
+  <h3>🎬 拆開與合併示範：14 張標籤怎麼長成主題</h3>
+  <div class="a6bar"><button id="a6prev">◀ 前一步</button><button class="pl" id="a6play">▶ 播放示範</button><button id="a6next">下一步 ▶</button><span id="a6no">步驟 1／4</span></div>
+  <div class="steps5" id="a6steps"><span role="button" tabindex="0" data-i="0" style="cursor:pointer">① 14 張攤開</span><span role="button" tabindex="0" data-i="1" style="cursor:pointer">② 憑感覺分堆</span><span role="button" tabindex="0" data-i="2" style="cursor:pointer">③ 拆開</span><span role="button" tabindex="0" data-i="3" style="cursor:pointer">④ 合併</span></div>
+  <div class="fb pk" id="a6msg"></div>
+  <div id="a6board"></div>
+  <div class="note2"><span>💡</span><span><b>老師點評：</b>拆開或合併之後，都要回到原始資料，看看這樣分說不說得通。</span></div>
+</div>
+<style>
+.dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+.zone{border:2.5px dashed var(--line);border-radius:16px;background:#fff;padding:10px;min-height:150px;transition:background .2s}
+.zone.over{background:var(--pinkbg);border-color:var(--pink)}
+.zone h4{margin:0 0 6px;font-size:18px;display:flex;justify-content:space-between;gap:6px}
+.zone h4 small{color:var(--soft);font-weight:normal}
+.zone.src{background:#f7f2ee;grid-column:1/-1;min-height:90px}
+.dc{display:inline-block;background:var(--yel);border-radius:6px;padding:6px 12px;margin:4px;font-size:17px;box-shadow:2px 2px 0 #e7cf86;cursor:grab;touch-action:none;user-select:none}
+.dc.sel{outline:3px solid var(--blue)}
+.dc.dragging{opacity:.3}
+.dc.ghost{transform:rotate(-3deg);box-shadow:4px 6px 12px #0003}
+.zone [contenteditable]{border-bottom:2px dotted var(--soft);min-width:60px}
+</style>
+<style>
+.b8top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:12px;font-size:17px}
+.b8top .sp{flex:1;min-width:200px}
+.b8g{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:14px}
+.b8g .zone{min-height:120px}
+.b8g .zone.src{grid-column:auto;background:#fff;min-height:300px}
+.b8g .zone.src .cards{display:flex;flex-direction:column;gap:2px}
+.b8r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.b8r .zone.keep{grid-column:1/-1;background:#f7f2ee}
+.dc.pa{background:#ffe1e6;box-shadow:2px 2px 0 #f4b9c6}.dc.py{background:#fff2b8;box-shadow:2px 2px 0 #e7cf86}.dc.ph{background:#e3ecfb;box-shadow:2px 2px 0 #b9cdea}
+.dc i{font-style:normal;color:#b9a49b;margin-left:6px}
+.wtabs{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;border-bottom:3px solid var(--line);margin:6px 0 14px}
+.wtabs button{display:flex;gap:10px;align-items:center;text-align:left;border:2.5px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;background:#fff;padding:10px 18px;font:inherit;cursor:pointer;color:inherit;margin-bottom:-3px}
+.wtabs button .wi{font-size:30px}
+.wtabs button b{font-size:20px}.wtabs button small{color:var(--soft);font-size:15px;margin-left:4px}
+.wtabs button em{display:block;font-style:normal;font-size:15px;color:var(--blue)}
+.wtabs button.on{background:#fde8d4;border-color:#e8a15c}
+.wtabs .wnote{margin-left:auto;font-size:15px;color:var(--soft);background:#fff;border:2px dashed var(--line);border-radius:14px;padding:4px 12px;margin-bottom:8px}
+.wtip{margin-top:12px;background:#fff6d6;border:2px solid #efdc9a;border-radius:14px;padding:10px 16px;font-size:17px}
+.b8r .zone h4 em{display:block;font-style:normal;font-weight:normal;font-size:15px;color:var(--soft)}
+.b8r .zone .cards:empty::after{content:"把卡片拖到這裡 ↓";display:block;border:2px dashed #cdb9ab;border-radius:12px;padding:14px 6px;text-align:center;color:#b9a49b;font-size:15px}
+.b8r .zone.keep .cards:empty::after{content:"還不確定放哪？先放這裡，之後再整理（不算分錯堆）"}
+.b8r .zone:nth-child(1) h4,.b8r .zone:nth-child(2) h4,.b8r .zone:nth-child(3) h4{background:#f1ece6}
+.b8r .zone h4{border-radius:10px;padding:6px 8px;margin:-4px -4px 8px}
+@media(max-width:700px){.wtabs .wnote{margin-left:0}.wtabs button{flex:1 1 100%;border-radius:14px;border-bottom:2.5px solid var(--line);margin-bottom:6px}}
+.b8leg{display:flex;flex-wrap:wrap;gap:10px;font-size:15px;color:var(--soft);margin-top:8px}
+.b8leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+@media(max-width:760px){.b8g{grid-template-columns:minmax(0,1fr)}.b8g .zone.src{min-height:0}.b8r{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="act" id="b8">
+  <span class="code">B8＋D12 編碼分堆工作區</span>
+  <h3>🗂️ 編碼分堆工作區</h3>
+  <p class="hint" style="margin:0 0 8px">把編碼卡片分到堆裡，看看哪些在講同一件事。</p>
+  <div class="wtabs" id="wtabs"><button class="on" data-p="1"><span class="wi">📘</span><span><b>先用範例練</b><small>（堆已有名字）</small><em>範例練習・照著做</em></span></button><button data-p="2"><span class="wi">✏️</span><span><b>換成我的資料</b><small>（空白堆）</small><em>正式操作・自己分</em></span></button><span class="wnote">同一個工作區，點頁籤切換，不用學兩次</span></div>
+  <div class="wpane" id="wp1">
+  <div class="b8top"><span class="sp"><b>操作提示：</b>把左邊的卡片拖到右邊的堆，或先放進雜項。手機可以先點卡片，再點要放的堆。</span><button class="btn" id="b8add" style="margin:0">＋ 新增一堆</button><button class="btn ghost" data-copy="b8" style="margin:0">匯出結果</button><button class="btn ghost" id="b8reset" style="margin:0">↺ 重新開始</button></div>
+  <div class="b8g" id="b8dd"></div>
+  <div class="b8leg"><span style="--c:#ffe1e6">小安（P01）</span><span style="--c:#fff2b8">小雨（P02）</span><span style="--c:#e3ecfb">小禾（P03）</span><span id="b8cnt" style="margin-left:auto;color:var(--ink)"></span></div>
+  <p class="hint" style="margin:6px 0 0">堆的名稱是範例的分類方式，只是其中一種可能。</p>
+  <details class="fold"><summary>💡 分完之後，記得這四件事</summary><ul style="margin:8px 0 0"><li>同一個編碼，可能和不同的主題有關。</li><li>暫時無法分類的編碼，可以先保留。</li><li>編碼數量最多的那一堆，不一定是最重要的發現。</li><li>分類完成之後，仍然要回到原始資料檢查。</li></ul></details>
+
+  </div>
+  <div class="wpane hide" id="d12">
+  <div class="d12g">
+    <div class="d12in"><div style="font-size:17px;margin-bottom:6px">貼上你的代碼清單，一行一個</div>
+      <textarea id="d12in" aria-label="我的代碼清單">擔心暴露自身不足
+允許不完美的開始
+認為必須充分準備才能寫作
+重新理解開始寫作的條件
+等待理想的寫作條件
+重新界定可行的寫作方式</textarea>
+      <div class="hint" style="margin:6px 0 0;font-size:14px">（先放了小晴的 6 個編碼，可以整個換成你的）</div>
+      <button class="mk" id="d12make">變成卡片 →</button></div>
+    <div>
+      <div class="d12how"><span>① 按住卡片</span><span>② 拖到右邊的堆</span><span>③ 放開</span><span style="background:var(--bluebg);border-color:#b7d5ea">手機：先點卡片（出現藍框），再點要放的那一堆</span></div>
+      <div class="kb" id="d12dd"></div>
+      <button class="btn ghost" id="d12add">＋ 新增一堆</button><button class="btn" style="background:#6d9bd1" data-copy="d12">匯出主題草稿 ↓</button>
+      <p class="hint" style="margin:8px 0 0">📒 Notion 版：用看板檢視（Board view）代替，每一欄就是一堆。堆的名字點一下就可以改。</p>
+    </div>
+  </div>
+
+  </div>
+  <div class="wtip">💡 小提示：分不出來時，先想「這張卡主要在說什麼？」再選堆。</div>
+</div>
+<style>
+.d12g{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:14px}
+.d12in{background:#eef4fb;border:2.5px dashed #b9cdea;border-radius:16px;padding:12px}
+.d12in textarea{min-height:190px;font-size:16px}
+.d12in .mk{display:block;width:100%;margin-top:10px;background:#5fa56b;color:#fff;border:0;border-radius:14px;padding:14px;font-size:20px;cursor:pointer}
+.kb{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;align-items:flex-start}
+.kb .zone{flex:1 0 150px;min-height:260px;display:flex;flex-direction:column;background:#fff}
+.kb .zone h4{border-radius:10px;padding:4px 8px;margin:-4px -4px 8px}
+.kb .zone .cards{display:flex;flex-direction:column;gap:2px}
+.kb .zone .slot{margin-top:auto;border:2px dashed #cdb9ab;border-radius:12px;padding:16px 6px;text-align:center;color:#b9a49b;font-size:15px}
+.kb .zone.src{background:#f7f2ee}
+.kb .dc{display:block;margin:4px 0}
+.d12how{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font-size:16px}
+.d12how span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 12px}
+.kb{position:relative}.d12hand{position:absolute;z-index:65;pointer-events:none;font-size:34px}
+@media(max-width:760px){.d12g{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.a7t{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;font-size:17px}
+.a7t th{background:#f1ece6;padding:10px;font-size:17px}
+.a7t td{border-top:1px solid var(--line);padding:10px;vertical-align:middle}
+.a7t .nm{border-radius:12px;padding:16px 10px;font-weight:700;text-align:center;font-size:18px}
+.a7t .tc{display:inline-block;border-radius:10px;padding:3px 10px;margin:3px;font-size:15px;border:2px solid}
+.a7t .qt{position:relative;padding:4px 18px;font-size:17px}
+.a7t .qt::before{content:"“";position:absolute;left:0;top:-8px;font-size:30px;color:#d9c3b5}
+.a7t .qt::after{content:"”";position:absolute;right:0;bottom:-18px;font-size:30px;color:#d9c3b5}
+.a7t .pp{display:inline-block;background:#fde3e9;border-radius:999px;padding:3px 10px;margin:2px;font-size:15px}
+.a7t td[contenteditable]{background:#fffbea;min-width:110px}
+.a7small{font-size:16px;margin-top:14px;border-top:2px dotted var(--line);padding-top:10px}
+.a7small .tabs button{font-size:15px;padding:4px 14px;min-height:36px}
+.a7small .ckl button{font-size:16px;padding:6px 10px}
+</style>
+<div class="act" id="a7">
+  <span class="code">A7 分組表模板</span>
+  <h3>📑 分組表模板 <small style="font-size:16px;color:var(--soft);font-weight:normal">　先寫暫定名，再回頭檢查</small></h3>
+  <div class="scroll"><table class="a7t" id="a7tab"></table></div>
+  <div style="text-align:center;margin-top:12px"><button class="btn" style="background:#5b8fd0" data-copy="a7">📒 複製模板到 Notion</button></div>
+  <div class="a7small">
+    <div class="tabs" id="a7tabs"><button class="on" data-v="ex">看填好的範例</button><button data-v="blank">空白模板</button></div>
+    <div style="margin:8px 0 4px"><b>分完檢查：</b>（做到就打勾）</div>
+    <div class="ckl" id="a7ck"><button><span class="box"></span>每一堆都找得到代表它的原話</button><button><span class="box"></span>堆和堆之間分得清楚，不會大幅重疊</button><button><span class="box"></span>分不出來的標籤先放雜項，沒有硬塞</button></div>
+    <div class="fb ok hide" id="a7ok"><b>三項都打勾了！</b>這些堆可以拿去 Part 05，試著長成候選主題。<br><button class="go" data-go="u5" data-from="Part 04・分組表">前往 Part 05：形成候選主題</button></div>
+  </div>
+</div>
+</div></section>
+
+<!-- ============ Part 05 ============ -->
+<section class="unit" id="u5"><div class="wrap">
+<div class="uhead"><div class="uicon">💡</div><div><div class="ulab">Part 05</div><h2>分好堆之後，怎麼形成主題？</h2></div></div>
+<p class="ulead">這張卡用的是反思式主題分析：分好堆之後，還要想想這些資料<b>共同呈現了什麼意思</b>。質性內容分析的「類別」是另一種方法的成果，兩者沒有高低之分。</p>
+
+<style>
+.vs{display:grid;grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr);gap:10px;align-items:center}
+@media(max-width:640px){.vs{grid-template-columns:minmax(0,1fr)}.vs .ar{transform:rotate(90deg)}}
+.vs>div{border-radius:18px;padding:16px;text-align:center}
+.vs .lab{font-size:15px;color:var(--soft)}
+.vs .big{font-size:22px;font-weight:700;margin-top:6px}
+.vs .ar{text-align:center;font-size:30px;color:var(--pink)}
+</style>
+<div class="act" id="d10">
+  <span class="code">D10＋C4 題目不等於主題</span>
+  <h3>🚦「題目」不等於「主題」</h3>
+  <div class="d10ban">🗂️ 訪談大綱的題目，是<b>你想問的方向</b>；🧵 這裡的主題，是你從資料讀出的<b style="color:#c0392b">共同意思</b>。</div>
+  <div class="c4p"><span class="c4vs">VS</span>
+    <div class="c4k ng"><h4>🔴 還只是題目：直接拿訪談大綱當主題</h4><div class="in" id="c4ng"></div><div class="ft">只看到名稱，讀者還不知道你究竟發現了什麼。</div></div>
+    <div class="c4k okc"><h4>🟢 說出共同意思的主題</h4><div class="in" id="c4ok"></div><div class="ft">說出這些資料共同的核心意義。</div></div>
+  </div>
+  <div class="c4btns"><button class="btn ghost" id="c4more">🔄 再看一組（<span id="c4no">1</span>／2）</button><button class="btn" id="c4qbtn">⚡ 3 秒快篩小測驗</button></div>
+  <div id="c4quiz" class="hide" style="margin-top:14px">
+    <p class="hint">每張卡點一個燈：🔴＝還只是題目名稱；🟢＝說出了資料的共同意思。</p>
+    <div class="c4" id="c4list"></div>
+    <div class="fb pk" id="c4score"></div>
+  </div>
+
+  <div class="d10end">📖 一句話記住：<b>大綱是你想問的題目，主題是你從資料中慢慢讀出的共同意思。</b> 💡</div>
+</div>
+<style>
+.c4{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.c4 .cd{background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:14px}
+.c4 .cd .tx{font-size:20px;font-weight:700;margin-bottom:6px}
+.c4 .cd button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;margin:4px 6px 0 0;cursor:pointer;min-height:42px;font-size:16px}
+.c4 .cd.r{border-color:#e46a6a;background:#fdeeee}.c4 .cd.g{border-color:var(--ok);background:var(--okbg)}
+</style>
+<style>
+.c4p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.c4k{border-radius:20px;padding:14px;border:3px solid}
+.c4k.ng{background:#fdeeee;border-color:#e9a0a0}.c4k.okc{background:#eaf6ee;border-color:#9fd0ae}
+.c4k h4{margin:0 0 10px;font-size:20px}
+.c4p{position:relative}
+.c4vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:700;z-index:2}
+.d10ban{display:block;width:max-content;max-width:100%;margin:4px auto 14px;border:2.5px dashed var(--line);border-radius:16px;background:#fff;padding:8px 18px;font-size:20px}
+.d10end{margin-top:14px;text-align:center;background:#fde9ec;border:2.5px solid #f4b9c6;border-radius:18px;padding:14px;font-size:21px}
+@media(max-width:700px){.c4vs{display:none}}
+.c4k .in{background:#fff;border-radius:14px;padding:14px;font-size:20px;min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.c4k .ft{margin-top:10px;font-size:16px;text-align:center}
+.c4btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+@media(max-width:700px){.c4p{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.layer{border-radius:18px;padding:14px 18px;margin-top:12px;border:2.5px solid var(--line);background:#fff}
+.layer .ln2{font-size:15px;color:var(--pink);font-weight:700}
+.layer.l3{border-color:var(--pink);background:#fff7f9}
+</style>
+<style>
+.b9g{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,.9fr) 44px minmax(0,1fr);gap:8px;align-items:stretch}
+.b9c{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.b9c .lh{text-align:center;font-weight:700;background:#f1ece6;border-radius:10px;padding:4px}
+.b9ar{display:grid;place-items:center;font-size:34px;color:var(--ink)}
+.pn{position:relative;background:var(--yel);border-radius:3px;padding:12px 10px 10px;box-shadow:3px 3px 0 #e7cf86;font-size:17px;cursor:pointer;border:0;text-align:left;font:inherit;font-size:17px}
+.pn::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:#a88;box-shadow:0 1px 0 #0003}
+.pn:nth-child(odd){transform:rotate(-1.5deg)}.pn:nth-child(even){transform:rotate(1.2deg)}
+.pn:hover,.pn.on{outline:3px solid var(--blue)}
+.b9pins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.fold9{background:#e3ecfb;border:2px solid #b9cdea;border-radius:6px 14px 14px 14px;padding:16px 12px;font-size:19px;font-weight:700;position:relative;margin-top:12px}
+.fold9::before{content:"";position:absolute;top:-12px;left:-2px;width:70px;height:12px;background:#e3ecfb;border:2px solid #b9cdea;border-bottom:0;border-radius:8px 8px 0 0}
+.star9{background:#fff7f9;border:3px solid var(--pink);border-radius:18px;padding:16px;font-size:21px;font-weight:700;line-height:1.5;flex:1;display:flex;align-items:center}
+.star9 u{text-decoration-color:var(--pink);text-decoration-thickness:3px}
+.b9bot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#eaf6ee;border:2px solid #a9d6b5;border-radius:14px;padding:10px 14px;margin-top:12px;font-size:17px}
+@media(max-width:800px){.b9g{grid-template-columns:minmax(0,1fr)}.b9ar{transform:rotate(90deg)}}
+</style>
+<div class="act" id="b9">
+  <span class="code">B9 類別與主題的前後對照圖</span>
+  <h3>🪜 同一組編碼，兩種分析方法會長成不同的樣子</h3>
+  <div class="b9g">
+    <div class="b9c"><div class="lh">同一組初始編碼</div><div class="b9pins" id="b9pins">
+      <button class="pn" data-q="「每次跟教授 Meeting 完，我還是不知道怎麼修改。」——小安（P01）">修改方向不明</button>
+      <button class="pn" data-q="「可是我不敢再去問，怕教授覺得我怎麼連這個都不懂。」——小安（P01）">負面評價顧慮</button>
+      <button class="pn" data-q="「我一直覺得自己讀的文獻還不夠多，所以每天都在找新的文章。」——小雨（P02）">準備不足的感受</button>
+      <button class="pn" data-q="「我一直想等到有完整的三個小時再寫論文，可是根本等不到。」——小禾（P03）">完整寫作時間不足</button>
+    </div></div>
+    <div class="b9ar">➜</div>
+    <div class="b9c"><div class="lh">質性內容分析（小寧）：類別</div><div class="fold9">📁 論文寫作困境</div><div style="font-size:15px;color:var(--soft)">小寧有系統地整理資料呈現的內容與意義。類別也可以有詮釋，不只是分類。</div></div>
+    <div class="b9ar" style="font-size:22px;transform:none">或</div>
+    <div class="b9c"><div class="lh">反思式主題分析（小晴）：候選主題</div><div class="star9"><span>⭐ 被<u>「還不能開始」的條件</u>困住</span></div><div style="font-size:15px;color:var(--soft)">小晴的主題</div></div>
+  </div>
+  <div class="b9bot"><span>💡 <b>核心意義：</b>不同的心理、準備程度與生活條件，如何影響受訪者對開始寫作的理解。</span><button class="btn ghost" id="b9hint" style="margin:0">點編碼看原話 ›</button></div>
+  <div class="fb pk hide" id="b9q"></div>
+  <p class="hint" style="margin:8px 0 0">類別和主題沒有高低之分，是兩種分析方法各自的成果；要用哪一種，看你的研究問題和第三章寫的方法。今天只有三段簡短的虛構資料，這是示範，不是正式研究結果。</p>
+</div>
+<style>
+.d11{border:2px solid var(--line);border-radius:16px;background:#fff;padding:14px;margin-bottom:12px}
+.d11 .from{font-size:20px;margin-bottom:8px}
+.d11 .from b{background:#f4eeee;border-radius:8px;padding:2px 10px}
+</style>
+<div class="act" id="d11">
+  <span class="code">D11 主題句改寫練習</span>
+  <h3>✍️ 把 2 個名詞式的題目，改寫成說出共同意思的句子</h3>
+  <p class="hint">試著寫出「受訪者共同經歷了什麼狀態或轉折」。寫完再打開示範答案。</p>
+  <div id="d11list"></div>
+</div>
+
+<style>
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:800px){.cases{grid-template-columns:minmax(0,1fr)}}
+.case{background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:14px}
+.case .p{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:0 10px;font-size:16px}
+.case .q{font-size:18px;margin:8px 0}
+.case .nt{background:var(--warnbg);border-radius:10px;padding:6px 10px;font-size:16px}
+.qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+@media(max-width:700px){.qs{grid-template-columns:minmax(0,1fr)}}
+.qs label{font-weight:700;display:block;margin-bottom:4px}
+.qs .ta{font-size:16px;background:var(--okbg);border-radius:10px;padding:8px 12px;margin-top:6px}
+</style>
+<div class="act" id="b10">
+  <span class="code">B10 跨個案比較練習（Part 05：調整候選主題）</span>
+  <h3>👥 不同受訪者說的不一樣，怎麼辦？</h3>
+  <p class="hint">三位受訪者並排比較，先試著回答下面四題，再看小妍老師的想法。</p>
+  <div class="cases">
+    <div class="case"><span class="p">小安（P01）</span><div class="q">「每次跟教授 Meeting 完，我還是不知道怎麼修改。可是我不敢再去問，怕教授覺得我怎麼連這個都不懂。」</div><div class="nt">困境：不知道如何修改<br>理解：擔心被教授認為能力不足</div></div>
+    <div class="case"><span class="p">小雨（P02）</span><div class="q">「我一直覺得自己讀的文獻還不夠多，所以每天都在找新的文章。可是找了兩個月，還是沒有開始寫。」</div><div class="nt">困境：覺得文獻讀得不夠<br>理解：認為還需要閱讀更多文獻</div></div>
+    <div class="case"><span class="p">小禾（P03）</span><div class="q">「我白天要上班，晚上還要照顧小孩。我一直想等到有完整的三個小時再寫論文，可是根本等不到。」</div><div class="nt">困境：缺乏完整的寫作時間<br>理解：希望等到完整的時間再開始寫</div></div>
+  </div>
+  <div class="qs" id="b10qs"></div><button class="btn pink" id="b10go" style="margin-top:14px">看小妍老師的想法</button>
+  <div id="b10out" class="hide">
+    <div class="fb ok"><b>不要因為小禾的經驗不符合原本的想法，就把她排除。</b>重新閱讀之後，小晴把目前的理解修正為：<div style="font-size:21px;font-weight:700;margin:8px 0">研究生面對不同的心理、知識與生活限制，並逐漸重新界定在現有條件下可以採取的寫作行動。</div><span style="font-size:16px;color:var(--soft)">這裡的「知識限制」也包括受訪者對自己準備程度的理解，不代表她的知識真的不足。這仍然只是暫時的理解。</span></div>
+  </div>
+</div>
+
+<style>
+.idc{border:3px solid var(--pink);border-radius:22px;background:#fff;padding:18px 20px}
+.idc .hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:2px dashed var(--pinkbg);padding-bottom:10px;margin-bottom:10px}
+.idc .hd b{font-size:22px;color:var(--pink)}
+.idf{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:10px}
+@media(max-width:640px){.idf{grid-template-columns:minmax(0,1fr)}}
+.idf label{font-weight:700;padding-top:10px}
+.idf textarea{min-height:52px}
+</style>
+<div class="act" id="b12">
+  <span class="code">B12 候選主題身分證（Part 05：建立）</span>
+  <h3>🪪 幫每個候選主題，做一張身分證</h3>
+  <p class="hint">如果你無法用一兩句話說明主題的核心意義，它可能還只是一組相關內容的集合，需要再分析。</p>
+  <div class="idc"><div class="hd"><b>🪪 我的候選主題身分證</b><span><button class="btn ghost" id="b12ex">填入示範</button><button class="btn ghost" id="b12clr">清空自己寫</button></span></div><div id="b12f"></div></div>
+  <button class="btn pink" data-copy="b12">📋 一鍵複製我的身分證</button>
+</div>
+</div></section>
+
+<!-- ============ Part 06 ============ -->
+<section class="unit" id="u6"><div class="wrap">
+<div class="uhead"><div class="uicon">🩺</div><div><div class="ulab">Part 06</div><h2>我的主題到底站不站得住？</h2></div></div>
+<p class="ulead">回到資料檢查：有沒有足夠的原話支持？有沒有不一樣的聲音？勾不到的地方，就是下一步要補的。</p>
+
+<style>
+.idchk{display:grid;gap:8px}
+.idchk div{display:grid;grid-template-columns:34px 190px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:17px}
+@media(max-width:640px){.idchk div{grid-template-columns:34px minmax(0,1fr)}.idchk div span:last-child{grid-column:1/-1}}
+.idchk .ok{border-color:#a9d6b5}.idchk .no{border-color:#f2c48a;background:var(--warnbg)}
+</style>
+<div class="act" id="b12b">
+  <span class="code">B12 候選主題身分證（Part 06：檢查並補齊）</span>
+  <h3>🪪 拿出 Part 05 的身分證：哪一格還空著？</h3>
+  <p class="hint">這裡會自動帶入你在 Part 05 寫的內容。空著的格子，就是這個主題還需要補的分析。</p>
+  <div class="idchk" id="idchk"></div>
+  <div class="fb pk" id="idmsg"></div>
+  <button class="go up" data-go="b12" data-from="Part 06・身分證檢查">回 Part 05 補齊身分證</button>
+</div>
+
+<style>
+.opt3 button{display:block;width:100%;text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0;cursor:pointer;font-size:18px}
+.opt3 button.r{border-color:#e46a6a;background:#fdeeee}.opt3 button.g{border-color:var(--ok);background:var(--okbg)}
+</style>
+<div class="act" id="b10b">
+  <span class="code">B10 跨個案比較練習（Part 06：找反例）</span>
+  <h3>👥 當受訪者的經驗和原本的理解不一致，怎麼辦？</h3>
+  <div class="fb pk" style="margin:0 0 12px">小晴原本的想法：「這些研究生是不是因為太追求完美，所以一直沒有辦法開始寫論文？」</div>
+  <div class="cases"><div class="case"><span class="p">小安（P01）</span><div class="q">「可是我不敢再去問，怕教授覺得我怎麼連這個都不懂。」</div><div class="nt">✓ 好像說得通</div></div><div class="case"><span class="p">小雨（P02）</span><div class="q">「我一直覺得自己讀的文獻還不夠多，所以每天都在找新的文章。」</div><div class="nt">✓ 好像說得通</div></div><div class="case"><span class="p">小禾（P03）</span><div class="q">「我白天要上班，晚上還要照顧小孩。我一直想等到有完整的三個小時再寫論文，可是根本等不到。」</div><div class="nt">⚠ 用「完美主義」說不通</div></div></div>
+  <div style="font-size:19px;margin-top:14px"><b>小禾的經驗，用「完美主義」說不通。你會怎麼處理？</b></div>
+  <div class="opt3" id="b10opt"><button data-k="0">A. 刪掉小禾的資料，反正另外兩位都符合</button><button data-k="1">B. 回去重讀小禾的逐字稿，修正原本的理解，並記下為什麼修正</button><button data-k="2">C. 還是解釋成完美主義：她就是太想要完整的三個小時</button></div>
+  <div id="b10fb"></div>
+</div>
+
+<style>
+.cnt3{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.cnt3 span{border-radius:14px;padding:8px 16px;font-size:18px}
+.hc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;font-size:18px}
+@media(max-width:700px){.hc{grid-template-columns:minmax(0,1fr)}}
+.hc .s3 button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 10px;margin-left:4px;cursor:pointer;min-height:42px;font-size:16px}
+.hc .s3 button.on0{background:var(--okbg);border-color:var(--ok)}.hc .s3 button.on1{background:var(--warnbg);border-color:#f2c48a}.hc .s3 button.on2{background:#eee;border-color:#bbb}
+</style>
+<div class="act" id="b14">
+  <span class="code">B14 候選主題品質健檢表</span>
+  <h3>✅ 我的主題可以暫時留下來嗎？健檢表</h3>
+  <p class="hint">每一項選一個：已確認／需調整／待確認。上面的數字會自動更新。</p>
+  <div class="cnt3"><span style="background:var(--okbg)">已確認 <b id="h0">0</b></span><span style="background:var(--warnbg)">需調整 <b id="h1">0</b></span><span style="background:#eee">待確認 <b id="h2">8</b></span></div>
+  <div id="b14list"></div>
+  <button class="btn" data-copy="b14">📋 複製健檢結果</button>
+  <p class="hint" style="margin-top:10px">此表用於引導分析反思，不是經過驗證的研究品質量表，也不代表完成全部項目就能確立正式主題。</p>
+</div>
+
+<style>
+.dx{background:#fff;border:2.5px solid var(--line);border-radius:16px;margin-bottom:10px}
+.dx>button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:14px 16px;cursor:pointer;font-size:19px;font-weight:700}
+.dx>button::after{content:"展開 ▼";margin-left:auto;color:var(--blue);font-size:15px;font-weight:normal;flex:none}
+.dx.on>button::after{content:"收起 ▲"}
+.dx .bd{padding:0 16px 14px}
+.dx .row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:640px){.dx .row3{grid-template-columns:minmax(0,1fr)}}
+.dx .row3 div{border-radius:12px;padding:10px 12px;font-size:17px}
+</style>
+<div class="act" id="b13">
+  <span class="code">B13 六種常見分析卡關診斷卡</span>
+  <h3>🩹 主題分得好不好？對照六種常見症狀</h3>
+  <p class="hint">點最像你的症狀，看看可能的問題、可以先做什麼，還有一組修改前後的例子。</p>
+  <div id="b13list"></div>
+</div>
+
+<div class="act" id="b2">
+  <span class="code">B2 六階段分析歷程圖</span>
+  <h3>分析不是一條直線，回頭是正常的</h3>
+  <p class="hint">以 Braun 與 Clarke 反思式主題分析為例：外圈往前走，虛線隨時回到原始資料。<b style="color:var(--blue)">點任一站，看看這一步常見的回頭。</b></p>
+  <svg class="cyc" id="cyc" viewBox="0 0 640 490" role="img" aria-label="六個分析階段圍成一圈，中心是原始資料，每一站都有虛線回到中心"></svg>
+  <div class="fb warn" id="b2msg"><b>點一站試試看</b>　例如「4 檢視與修正主題」。</div>
+</div>
+
+<style>
+.tmap{position:relative;width:100%;aspect-ratio:4/3;max-height:760px;background:#fff;border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.tmap svg{position:absolute;inset:0;width:100%;height:100%}
+.tmap .nd{position:absolute;transform:translate(-50%,-50%);text-align:center;border-radius:18px;padding:8px 10px;font-size:clamp(13px,1.8vw,19px);line-height:1.35}
+.tmap .c{width:24%;background:var(--ink);color:#fff;font-weight:700;border-radius:50%;aspect-ratio:1;display:grid;place-items:center}
+.tmap .th{width:30%;background:var(--pinkbg);border:2.5px solid var(--pink);font-weight:700}
+.tmap .sb{width:24%;background:var(--yel);border:2px solid #e7cf86}
+.tmap .xb{width:17%;background:var(--bluebg);border:2px dashed var(--blue);color:var(--blue)}
+.tmap [contenteditable]{outline:none}
+.tmap [contenteditable]:empty::before{content:attr(data-ph);color:#b9a49b}
+@media(max-width:600px){.tmap{aspect-ratio:3/4}}
+</style>
+<div class="act" id="d14">
+  <span class="code">D14 主題地圖模板</span>
+  <h3>🗺️ 主題地圖：一張圖看懂你的結果章</h3>
+  <p class="hint">中間是研究問題，粉色是候選主題，黃色是支撐主題的經驗或面向（不一定都是子主題）。這張圖可以幫你整理主題之間的關係，也能當作規劃結果章和口試簡報的參考。</p>
+  <div class="tabs" id="d14tabs"><button class="on" data-v="ex">看填好的示範</button><button data-v="blank">空白模板（點格子直接打字）</button></div>
+  <div class="tmap" id="tmap"></div>
+  <button class="btn" data-copy="d14">📋 複製成文字大綱</button><button class="soon" data-soon="提供可編輯的 PPT／Canva 主題地圖模板">🖼️ 下載可編輯模板</button>
+</div>
+</div></section>
+
+<!-- ============ 結尾 ============ -->
+<section class="unit" id="u7"><div class="wrap">
+<div class="uhead"><div class="uicon">🌷</div><div><div class="ulab">結尾</div><h2>如果我還是卡住，下一步去哪裡？</h2></div></div>
+<p class="ulead">不用一次做完。選一個今天做得到的小步驟就好。</p>
+
+<style>
+.pick button{display:grid;grid-template-columns:34px 40px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:14px;margin:8px 0;cursor:pointer;font-size:18px}
+.pick button .ic{font-size:28px}
+.pick button .rd{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--soft)}
+.pick button.on{border-color:var(--pink);background:var(--pinkbg)}
+.pick button.on .rd{background:var(--pink);border-color:var(--pink);box-shadow:inset 0 0 0 4px #fff}
+</style>
+
+<style>
+.nxban{display:block;width:max-content;max-width:100%;margin:0 auto 12px;border:2.5px dashed var(--line);border-radius:999px;background:#fff;padding:6px 18px;font-size:19px}
+.nxg{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 8px}
+.nxg .gi{width:56px;height:56px;border-radius:50%;background:#fde3e9;display:grid;place-items:center;font-size:24px;overflow:hidden}
+.nxg b{font-size:22px;background:linear-gradient(transparent 60%,#fde3e9 60%)}
+.nxg .gn{margin-left:auto;color:var(--soft);font-size:16px}
+#a10 .pick button{grid-template-columns:34px minmax(0,1fr) 64px;border-style:dashed}#a10 .pick button.on{border-style:solid}
+#a10 .pick button .ic.r{font-size:32px;text-align:center}
+.nx15{display:block;width:100%;margin-top:18px;background:#fde3e9;border:2.5px solid #f4b9c6;border-radius:20px;padding:14px;font:inherit;font-size:21px;cursor:pointer}
+.nx15 b{color:var(--pink)}
+.acard{border:3px solid var(--pink);border-radius:20px;background:#fff;padding:18px 20px;margin-top:12px;max-width:620px}
+.acard .tl{color:var(--pink);font-weight:700}
+.acard .big{font-size:23px;font-weight:700;margin:6px 0}
+</style>
+<div class="act" id="a10">
+  <span class="code">C5＋A10 選一個下一步就好</span>
+  <h3>🌿 選一個「下一步」就好</h3>
+  <div class="nxban">♡ 不用全做，選一個今天做得到的小任務就好</div>
+  <div class="nxg"><span class="gi" data-ic="nx1"><img class="ici" src="img/icon/nx1.jpg" alt="放大鏡" width="320" height="320"></span><b>還在分析組</b><span class="gn">點一個就好，其他先放著</span></div>
+  <div class="pick" id="a10list">
+    <button data-i="0"><span class="rd"></span><span>今天只挑<b>一小段有完整脈絡的逐字稿</b>，練習初步編碼</span><span class="ic r"><img class="ici" src="img/icon/o1.jpg" alt="筆記本和筆" width="320" height="320"></span></button>
+    <button data-i="1"><span class="rd"></span><span>今天只把<b>現有的標籤分堆</b></span><span class="ic r"><img class="ici" src="img/icon/o2.jpg" alt="一疊卡片" width="320" height="320"></span></button>
+    <button data-i="2"><span class="rd"></span><span>跟著 90 分鐘計時清單，<b>只處理一份逐字稿</b></span><span class="ic r"><img class="ici" src="img/icon/o6.jpg" alt="計時器和逐字稿" width="320" height="320"></span></button>
+  </div>
+  <div id="a10out"></div>
+  <div class="nxg"><span class="gi" data-ic="nx2"><img class="ici" src="img/icon/nx2.jpg" alt="籃子" width="320" height="320"></span><b>已有主題籃子組</b></div>
+  <div class="pick" id="c5list">
+    <button data-i="0"><span class="rd"></span><span>拿著目前的候選主題，回頭看還沒看過的逐字稿：<b>有沒有漏掉的經驗或反例？</b></span><span class="ic r"><img class="ici" src="img/icon/o3.jpg" alt="籃子和放大鏡" width="320" height="320"></span></button>
+    <button data-i="1"><span class="rd"></span><span>為一個主題挑幾段<b>最能說明它的受訪者原話</b>，記下出處，寫第四章時就找得到</span><span class="ic r"><img class="ici" src="img/icon/o4.jpg" alt="引號對話框" width="320" height="320"></span></button>
+    <button data-i="2"><span class="rd"></span><span>某個籃子太雜、取不出名字？帶著裡面 5 個標籤去問老師：<b>「這些放在一起會不會太寬？」</b></span><span class="ic r"><img class="ici" src="img/icon/o5.jpg" alt="吊牌和問號" width="320" height="320"></span></button>
+  </div>
+  <div id="c5out"></div>
+  <button class="nx15" data-go="d19" data-from="結尾・選一個下一步">⏰ 沒有 90 分鐘？先做 <b>15 分鐘任務</b> ↓</button>
+</div>
+<style>
+.nx{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.nx button{display:flex;flex-direction:column;gap:4px;text-align:left;background:#fff;border:2.5px solid #b7d5ea;border-radius:18px;padding:16px;cursor:pointer;font-size:18px}
+.nx button .ic{font-size:30px}
+.nx button b{font-size:19px}
+.nx button .to{color:var(--blue);font-size:16px;margin-top:auto}
+.nx button .to::after{content:" ↗"}
+</style>
+<div class="act" id="d20">
+  <span class="code">D20 下一張急救卡連結卡片</span>
+  <h3>🃏 還卡在別的地方？看看下一張急救卡</h3>
+  <div class="nx">
+    <button data-soon="打開急救卡「主題有了，卻寫不成研究結果那一章」"><span class="ic">📝</span><b>主題有了，卻寫不成「研究結果」那一章</b><span>把主題、原話和你的詮釋，寫成結果段落</span><span class="to">打開這張急救卡</span></button>
+    <button data-soon="打開急救卡「我的主題有了，但寫不出討論」"><span class="ic">💭</span><b>我的主題有了，但寫不出討論</b><span>把發現和文獻、研究問題連起來</span><span class="to">打開這張急救卡</span></button>
+    <button data-soon="帶你看學術小聚的介紹"><span class="ic">☕</span><b>還有疑問，想找人一起討論？</b><span>點這裡看看近期的學術小聚</span><span class="to">看看學術小聚</span></button>
+  </div>
+</div>
+
+<style>
+.letter{background:#fff;border:3px solid var(--pink);border-radius:24px;padding:24px 26px;margin-top:16px;font-size:19px;line-height:1.9}
+.letter h4{margin:0 0 8px;font-size:24px;color:var(--pink)}
+.letter p{margin:0 0 10px}
+</style>
+<div class="act" id="d19">
+  <span class="code">D19 今天的 15 分鐘任務＋完成打卡</span>
+  <h3>🌱 沒有 90 分鐘？先做 15 分鐘就好</h3>
+  <div class="mission">
+    <div style="font-size:21px">打開一份已經讀過的逐字稿，<b>挑一小段有完整脈絡的資料，試著寫下幾個初步編碼。</b>做完就好，今天到這裡。</div>
+    <div class="cnt" style="margin-top:12px"><span><button class="btn ghost" id="d19t">▶ 開始 15:00</button></span><span>計時：<span class="clock" id="d19clock">15:00</span></span></div>
+    <button class="ck2" id="d19ck" style="font-size:20px;margin-top:8px"><span class="box"></span>我做完了，打卡！</button>
+  </div>
+  <div id="d19out" class="hide">
+    <div class="letter"><h4>🌷 寫給被逐字稿淹沒的你</h4>
+      <p>你不需要在第一次閱讀逐字稿的時候，就知道自己的研究主題會長成什麼樣子。</p>
+      <p>你可以先理解一段話，記下一個疑問，為一段經驗取一個暫時的名字。</p>
+      <p>下一次閱讀時，你可能會發現新的共同點，也可能發現原本的理解並不完整。這些反覆思考與修正，都是質性研究分析的一部分。</p>
+      <p>主題不是你急著從逐字稿裡挖出來的答案，而是你在持續閱讀、比較、反思與詮釋資料的過程中，逐漸建立起來的研究理解。</p>
+      <p style="text-align:right;color:var(--pink)">—— 小妍老師</p>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<footer style="padding:30px 0 120px;text-align:center;color:var(--soft);font-size:16px">Dr. 小妍の論文急救箱｜逐字稿有好幾十頁，我不知道怎麼變成主題｜試玩版<br>示範內容為虛構教學範例</footer>
+
+
+
+
+
+
+
+
+<style>
+.pinnote{position:relative;background:#fff7d1;border-radius:6px 6px 6px 30px;padding:34px 26px 22px;box-shadow:4px 6px 0 #efdc9a;max-width:680px;margin:6px auto 4px}
+.pinnote .pin{position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg);width:120px;height:28px;font-size:0;color:transparent;overflow:hidden;animation:none;border-radius:3px;opacity:.9;background:repeating-linear-gradient(90deg,#f6b8c6 0 12px,#fbd3dc 12px 24px);box-shadow:0 2px 4px #0001}
+.pinnote .pl{font-size:20px;margin-top:6px}
+.pinnote input.hand{display:block;width:100%;border:0;border-bottom:2.5px dashed #c9a46a;background:transparent;border-radius:0;font-size:22px;padding:6px 4px;margin:4px 0 10px;color:var(--ink)}
+.pinnote input.hand::placeholder{color:#c7b08c}
+.pinnote .pencil{position:absolute;right:16px;bottom:12px;font-size:28px}
+.pinnote.sm{padding:26px 20px 16px;font-size:19px}
+.pinnote.sm small{display:block;color:var(--soft);font-size:15px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:680px;margin:14px auto 0}
+.bigb{display:flex;justify-content:center;align-items:center;gap:8px;min-height:54px;font-size:19px;background:#fff;border:2.5px dashed var(--line);border-radius:16px;cursor:pointer;color:var(--ink)}
+.bigb:hover{border-color:var(--pink)}
+.warnbar{max-width:680px;margin:12px auto 0;background:#fde3e9;border:2px solid #f4b9c6;border-radius:14px;padding:10px 16px;font-size:18px}
+.linkb{display:block;margin:12px auto 0;background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:17px}
+#floatnote{position:fixed;left:16px;bottom:16px;z-index:45;max-width:min(80vw,300px);background:#fff7d1;border-radius:6px;box-shadow:3px 5px 14px #0003;padding:14px 16px 12px;font-size:16px;line-height:1.5;transform:rotate(-1.5deg)}
+#floatnote b{display:block;color:var(--pink);font-size:15px}
+#floatnote button{position:absolute;top:2px;right:6px;background:none;border:0;font-size:20px;cursor:pointer;color:var(--soft)}
+.ill{margin:6px 0 14px;text-align:center}
+.ill img{width:100%;height:auto;border-radius:16px;border:2px solid var(--line);cursor:zoom-in;display:block}
+.ill.pp{max-width:760px;margin-left:auto;margin-right:auto}
+.pair .ill.pp{max-width:100%}
+.ill figcaption{color:var(--soft);font-size:15px;margin-top:4px}
+#lb{position:fixed;inset:0;z-index:70;background:#2a1a14e6;display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+#lb span{position:absolute;top:10px;right:16px;color:#fff;font-size:16px}
+.ctoast{position:absolute;right:0;top:-46px;background:#fff;border:2px solid #a9d6b5;border-radius:12px;padding:6px 12px;font-size:16px;box-shadow:0 4px 10px #0002}
+</style>
+<div id="floatnote" class="hide" role="note"><button id="fnx" aria-label="關掉便利貼">×</button><b>📌 我的找資料便利貼</b><span id="fntext"></span><div style="font-size:14px;color:var(--soft);margin-top:4px">每標一段先問：跟這句有關嗎？</div></div>
+<div id="lb" class="hide" role="dialog" aria-label="放大圖片"><img alt=""><span>點一下關閉</span></div>
+<div class="toast hide" id="toast" role="status"></div>
+<button class="back hide" id="back"></button>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const UNITS={u0:"開頭",u1:"Part 01",u2:"Part 02",u3:"Part 03",u4:"Part 04",u5:"Part 05",u6:"Part 06",u7:"結尾",d20:"下一張急救卡"};
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hide'),3200)}
+const copies={};
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('✔ 已複製！可以貼到 Notion、Word 或試算表。')}catch(e){toast('這個視窗不能直接複製，正式版會提供複製按鈕。')}}
+let backY=null;
+function go(id,from,pick){
+  backY=window.scrollY;
+  const sec=document.getElementById(id); if(!sec)return;
+  if(id==='d12'&&typeof wtab==='function')wtab('2');
+  if(sec.tagName==='DETAILS')sec.open=true;sec.querySelectorAll('details[data-auto]').forEach(x=>x.open=true);{let p=sec.parentElement&&sec.parentElement.closest('details');while(p){p.open=true;p=p.parentElement&&p.parentElement.closest('details')}}
+  $$('.arrived').forEach(e=>e.remove());
+  const a=document.createElement('div');a.className='arrived';
+  if(pick){a.textContent='你選的是：'+pick;const r=document.createElement('button');r.className='d1re';r.textContent='重新選';a.append(r)}else a.textContent='你從「'+from+'」跳過來的。看完可以按右下角的藍色按鈕回去。';
+  (sec.querySelector('.ulead')||sec.querySelector('h3')||sec.firstElementChild||sec).after(a);
+  sec.scrollIntoView();
+  const b=$('#back');b.textContent='↑ 回到剛剛的位置（'+from+'）';b.classList.remove('hide');
+}
+$('#back').addEventListener('click',()=>{if(backY!=null)window.scrollTo(0,backY);$('#back').classList.add('hide');$$('.arrived').forEach(e=>e.remove())});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go,g.dataset.from||'上一段');return}
+  const s=e.target.closest('[data-soon]');if(s){toast('試玩版先到這裡：正式版會'+s.dataset.soon+'。');return}
+  const c=e.target.closest('[data-copy]');if(c){const f=copies[c.dataset.copy];copy(typeof f==='function'?f():f);return}
+});
+// 目錄高亮
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){$$('#toc a').forEach(a=>{const on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('on',on);if(on){const w=$('#toc');w.scrollLeft=a.offsetLeft-w.clientWidth/2+a.offsetWidth/2}})}})},{rootMargin:'-40% 0px -55% 0px'});
+$$('.unit').forEach(u=>io.observe(u));
+
+/* ---------- 開頭 A1（資料狀態） ---------- */
+let pinAt=0;
+function a1(){
+  const on=$$('#a1opts button.on').map(b=>+b.dataset.i);
+  $$('#d1brs .d1c').forEach(c=>c.classList.remove('sug'));
+  if(!on.length){$('#a1msg').textContent='符合的都可以勾，對應的那一格會亮起來。';pinAt=0;drawMtn();return}
+  const k=Math.max(...on);$$('#d1brs .d1c')[k].classList.add('sug');
+  $('#a1msg').textContent='建議你先點亮起來的 '+'ABCD'[k]+' 格。';pinAt=[0,1,3,4][k];drawMtn();
+}
+$('#a1opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');b.querySelector('.box').textContent=b.classList.contains('on')?'✓':'';a1()});
+
+/* ---------- 開頭 D1 ---------- */
+$('#d1brs').addEventListener('click',e=>{const b=e.target.closest('.d1c');if(!b)return;$$('#d1brs .d1c').forEach(x=>x.classList.toggle('on',x===b));go(b.dataset.t,'開頭・30 秒分流',b.dataset.l)});
+document.addEventListener('click',e=>{if(!e.target.closest('.d1re'))return;$$('#d1brs .d1c').forEach(x=>x.classList.remove('on'));$$('.arrived').forEach(x=>x.remove());$('#back').classList.add('hide');$('#d1').scrollIntoView()});
+
+/* ---------- 開頭 D2 ---------- */
+const st=[["📄","逐字稿","受訪者說的全部的話",80,350,"u1"],["✂️","有意義的片段","跟研究問題有關的那幾句",300,300,"u2"],["🏷️","代碼","幫一段話貼一張小標籤",530,250,"u3"],["🧺","分堆","意思相近或有關聯的編碼",760,195,"u4"],["💡","主題","一句有主張的話",990,140,"u5"],["📝","結果段落","把主題寫進第四章",1170,90,"d20"]];
+function drawMtn(){
+  $('#stations').innerHTML=st.map(([ic,n,d,x,y,u],i)=>{
+    const on=i===pinAt, anc=i===5?'end':(i===0?'start':'middle'), tx=i===5?x+30:(i===0?x-40:x);
+    return `<g class="st" tabindex="0" role="button" data-go="${u}" data-from="開頭・路線圖" aria-label="${n}，前往${UNITS[u]}">
+    <clipPath id="stc${i}"><circle cx="${x}" cy="${y}" r="34"/></clipPath><circle cx="${x}" cy="${y}" r="34" fill="#fbe3e6"/>
+    <image href="img/icon/st${i+1}.jpg" x="${x-40}" y="${y-40}" width="80" height="80" clip-path="url(#stc${i})" preserveAspectRatio="xMidYMid slice"/>
+    <circle cx="${x}" cy="${y}" r="34" fill="none" stroke="${on?'#e9849c':'#4a2e24'}" stroke-width="${on?6:3}"/>
+    <text x="${tx}" y="${y+66}" text-anchor="${anc}" font-size="26" font-weight="700">${n}</text>
+    <text x="${tx}" y="${y+92}" text-anchor="${anc}" font-size="18" style="fill:#8a6a5c">${d}</text></g>`+(on?`<g class="pin"><path d="M${x} ${y-36} L${x} ${y-100}" stroke="#4a2e24" stroke-width="3"/><rect x="${x}" y="${y-104}" width="118" height="38" rx="8" fill="#e9849c"/><text x="${x+14}" y="${y-77}" font-size="20" style="fill:#fff">你在這裡</text></g>`:'');
+  }).join('');
+}
+drawMtn();
+$('#stations').addEventListener('keydown',e=>{if(e.key==='Enter'){const g=e.target.closest('[data-go]');if(g)go(g.dataset.go,g.dataset.from)}});
+{const fr=$$('#loop .fr'),dur=[1000,1500,1500,1000];let li=0;const step=()=>{fr.forEach((f,i)=>f.classList.toggle('on',i===li));const d=dur[li];li=(li+1)%4;setTimeout(step,d)};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)step()}
+
+/* ---------- 開頭 B2 ---------- */
+const ph=["熟悉資料","產生初始代碼","建構候選主題","檢視與修正主題","定義與命名主題","撰寫報告"];
+const phb=["只看小安的其中一句，可能只注意到「不知道怎麼修改」 → 回去把整段一起讀，才看見他對寫作的理解發生了變化。","「不敢再去問」那句先編成「擔心被教授負面評價」，回頭再讀，發現也可以是「擔心暴露自身不足」 → 回去補上另一個編碼。","有了暫時的主題「等待理想條件，延後當下的行動」 → 回到三份逐字稿，看看這個理解說不說得通。","原本想說大家都是「太追求完美」，重讀小禾的逐字稿：「白天要上班，晚上還要照顧小孩。」 → 修改原本的理解。這不是失敗，是分析正在進行。","主題除了名字，還要說得出核心意義 → 回到資料，檢查兩個主題有沒有太多重疊。","想寫「小安後來完成了初稿」，可是逐字稿裡沒有這筆資料 → 回到原話，只寫資料能支持的部分。"];
+{const cx=320,cy=232,R=182,pts=ph.map((_,i)=>{const a=(-90+i*60)*Math.PI/180;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#4a2e24"/></marker><marker id="ahn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2f78a6"/></marker></defs>`;
+pts.forEach(([x,y],i)=>{const[x2,y2]=pts[(i+1)%6];if(i<5)s+=`<line x1="${x+(x2-x)*.32}" y1="${y+(y2-y)*.32}" x2="${x+(x2-x)*.68}" y2="${y+(y2-y)*.68}" stroke="#4a2e24" stroke-width="3" marker-end="url(#ah)"/>`;s+=`<line x1="${x+(cx-x)*.25}" y1="${y+(cy-y)*.25}" x2="${x+(cx-x)*.6}" y2="${y+(cy-y)*.6}" stroke="#2f78a6" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#ahn)"/>`});
+s+=`<circle cx="${cx}" cy="${cy}" r="58" fill="#fde3e9" stroke="#e9849c" stroke-width="3"/><text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="19" fill="#4a2e24">回到</text><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="19" fill="#4a2e24">原始資料</text>`;
+pts.forEach(([x,y],i)=>{s+=`<g class="ph" data-i="${i}" tabindex="0" role="button"><rect x="${x-94}" y="${y-27}" width="188" height="54" rx="16" fill="#fffaf3" stroke="#4a2e24" stroke-width="2.5"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" fill="#4a2e24">${i+1} ${ph[i]}</text></g>`});
+s+=`<text x="${cx}" y="482" text-anchor="middle" font-size="17" fill="#2f78a6">虛線＝隨時可以回頭重讀，不必一次走完</text>`;
+$('#cyc').innerHTML=s;}
+function b2(i){$$('#cyc .ph rect').forEach((r,j)=>{r.setAttribute('fill',j==i?'#e9849c':'#fffaf3');r.nextElementSibling.setAttribute('fill',j==i?'#fff':'#4a2e24')});$('#b2msg').innerHTML=`<b>${i+1} ${ph[i]}：這一站常見的回頭</b><br>${phb[i]}`}
+$('#cyc').addEventListener('click',e=>{const g=e.target.closest('.ph');if(g)b2(+g.dataset.i)});
+$('#cyc').addEventListener('keydown',e=>{const g=e.target.closest('.ph');if(g&&e.key==='Enter')b2(+g.dataset.i)});
+
+/* ---------- 開頭 B3 ---------- */
+const B3=[
+["主題分析","資料中有意義的模式與主題","01｜主題分析（Thematic Analysis）","小晴發現，有些研究生明明很認真閱讀文獻、參加 Meeting，也花了很多時間準備論文，卻還是經常遇到寫不下去的情況。她想理解的是：研究生如何理解並因應論文寫作過程中遇到的困難？除了關注研究生遇到哪些困難，她也希望理解受訪者如何看待自己的困境，以及不同經驗之間可能具有什麼共同意義。於是，她透過反覆閱讀、編碼、比較及詮釋，逐漸發展具有核心組織概念的主題。","所以，這個方法適合想從不同受訪者的經驗中，探索共同意義、發展主題的研究。"],
+["質性內容分析","內容的意義、編碼與類別","02｜質性內容分析（Qualitative Content Analysis）","小寧想知道，研究生究竟遇到了哪些困難？他們又是怎麼面對這些困難的？她的研究問題是：研究生在論文寫作過程中面臨哪些困難？又採取哪些因應方式？她反覆閱讀訪談資料，比較不同受訪者的經驗，有系統地組織與理解資料。最後，她可能整理出論文寫作的知識與技能困難、師生溝通與求助障礙、時間與生活條件的限制，以及研究生的因應策略與支持需求。","所以，這個方法適合想有系統地呈現研究生遇到哪些困難、又如何因應的研究。"],
+["紮根理論","概念、類別、關係與理論建構","03｜紮根理論（Grounded Theory）","小傑發現，當研究生遇到寫作困難時，有些人會繼續蒐集資料，有些人會尋求協助，也有些人可能暫時逃避寫作；而且，同一個人也可能在不同情況下，採取不同的因應方式。他想知道，這些因應策略究竟是如何形成，又是如何改變的。他在資料蒐集與分析之間反覆往返，透過持續比較資料、發展概念及撰寫分析備忘錄，逐漸形成對研究現象的理解；也可能依照正在發展的概念，尋找有助於深化分析的資料。","所以，這個方法適合想理解某個歷程如何形成與轉變，並發展概念性解釋的研究。"],
+["敘事研究","故事、時間脈絡與經驗敘說","04｜敘事研究（Narrative Research）","小美訪談了一位研究生。這位研究生剛進研究所時原本很有自信，後來因為研究計畫被退回，開始懷疑自己是否適合做研究；直到有一次與學姊談話，才慢慢改變對自己的看法。小美會注意故事中的時間、事件、重要人物，以及當事人如何理解這些轉折。她關心的不只是這位研究生遇到了哪些困難，也包括如何敘說自己的經歷，以及如何透過這些經歷理解自己。","所以，這個方法適合想理解一個人如何透過故事，理解自己經歷的研究。"],
+["現象學","個人如何理解經驗、賦予意義","05｜現象學（Phenomenology）","小莉想知道，明明每天都很努力，卻始終覺得自己沒有進展，那究竟是一種什麼樣的經驗？她訪談的研究生提到，當一天結束時，看到文件仍然是空白的，會開始懷疑自己的價值。小莉想更仔細地理解：他們如何感受到時間的流逝？寫作困境如何進入日常生活？又如何影響他們對自己的理解？","所以，這個方法適合想理解經歷某些困難，對當事人而言是什麼樣經驗的研究。"],
+["論述分析","語言如何建構意義與社會現實","06｜論述分析（Discourse Analysis）","小言發現，人們談到使用 AI 寫論文時，經常出現「偷懶」、「作弊」或「有效率」等不同說法。她開始關注這些語言是如何形塑大家對 AI 使用者的看法，以及什麼樣的研究生會被認為是「認真的研究生」。她想理解的不只是大家說了什麼，而是這些說法如何建構身分、規範與價值判斷。","所以，這個方法適合想理解語言如何建構意義、身分與社會現實的研究。"],
+["我還不確定","","07｜我還不確定自己用的是什麼方法","小宇的逐字稿已經整理好了，也聽過老師提到編碼、類別和主題，但他還是不確定自己到底使用哪一種分析方法。其實，這時候不需要急著選一個方法，而是可以先翻開自己的第三章，看看原本的研究問題、引用的方法學文獻，以及預計進行的分析步驟。如果還是無法確認，也可以把這些資料帶去跟指導教授討論。","還不確定也沒關係，我們先弄清楚自己想從資料中理解什麼，再來確認適合的分析方法。"]];
+const B3IM={};
+[[2,'紮根理論｜小傑的故事'],[3,'敘事研究｜小美的故事'],[4,'現象學｜小莉的故事'],[5,'論述分析｜小言的故事'],[6,'我還不確定｜小宇的故事']].forEach(([k,t])=>{B3IM[k]=['<figure class="ill pp"><img src="img/story/b3_'+k+'.jpg" alt="四格漫畫：'+t+'" width="1600" height="904" loading="lazy" data-zoom><figcaption>🔍 點圖可以放大</figcaption></figure>']});
+$('#b3chips').innerHTML=B3.map((r,i)=>`<button class="chip" data-i="${i}">${r[0]}</button>`).join('');
+$('#b3tab tbody').innerHTML=B3.slice(0,6).map((r,i)=>`<tr class="${i?'':'me'}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+$('#b3chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const i=+b.dataset.i,r=B3[i];
+  $$('#b3chips .chip').forEach(c=>c.classList.toggle('on',c===b));$$('#b3tab tbody tr').forEach((t,j)=>t.classList.toggle('on',j===i));
+  const fbk=i===0?`<div class="fb ok"><b>這張卡就是為你準備的</b><br>往下走，跟著 Part 01～06 一步一步做。</div>`:i===6?`<div class="fb warn"><b>先翻開第三章，看你寫的是哪一種</b><br>確認之後再回來，這張卡會更好用。</div>`:`<div class="fb warn"><b>可以參考思路，但步驟會不一樣</b><br>步驟名稱與做法，請對照你的第三章和方法學文獻，也和指導教授確認。</div>`;
+  const b3im=(B3IM[i]||[]).join('');$('#b3out').innerHTML=`<div class="story"><h4>🌙 床邊故事　${r[2]}</h4><p>${r[3]}</p><p class="so">${r[4]}</p></div>${b3im}${fbk}<button class="btn" id="b3ok">我知道了，繼續看</button><button class="btn ghost" id="b3ch3">先回第三章確認</button>`;});
+$('#b3out').addEventListener('click',e=>{if(e.target.closest('#b3ok'))$('#u1').scrollIntoView();if(e.target.closest('#b3ch3'))toast('先翻開你的第三章，看看寫的是哪一種方法，確認後再回來繼續。')});
+
+/* ---------- 開頭 B4 ---------- */
+const B4=[
+["逐字稿很多，完全還沒開始分析","逐字稿閱讀示範","b5","先讀懂受訪者在說什麼，不急著標記任何東西。",`<div>「每次跟教授 Meeting 完，我還是不知道怎麼修改。可是我不敢再去問……我才發現，好像不用一開始就寫得那麼好。」（小安）</div><div style="margin-top:6px">只看一句，只會注意到「不知道怎麼修改」；整段一起讀，才看得見小安對寫作的理解發生了變化。</div>`],
+["不知道哪些句子值得標記","意義單元拆解練習","b6","意義單元＝和研究問題有關的一小段話，可以是半句，也可以是好幾句。",`小安（P01）的逐字稿，可以暫時分成四塊：<br><span class="stk" style="background:#ffe1e6">與教授討論後仍不知道如何修改</span><span class="stk" style="background:#dff1e4">不敢再次詢問、擔心負面評價</span><span class="stk" style="background:#fff2b8">學姊分享寫作經驗</span><span class="stk" style="background:#e6e0ff">對初稿品質的理解開始改變</span>`],
+["標記了很多句子，卻不知道怎麼命名","空泛 vs 具體對照","d6","編碼＝幫一段話貼一張 2～5 個字的小標籤，盡量用受訪者自己的話。",`原話「怕教授覺得我怎麼連這個都不懂」（小安）<br>✗ 太空泛：<b>教授</b>　→　✓ 具體：<span class="stk">擔心被教授負面評價</span>`],
+["已經有幾十個編碼，不知道怎麼整理","編碼便利貼工作台","b8","把意思相近的編碼（小標籤）放在一起，像整理一桌便利貼。",`<div class="mboard"><div class="col"><div class="h">尚未分類：3 張</div><span class="stk">準備不足的感受</span><span class="stk">完整寫作時間不足</span><span class="stk">利用零碎時間寫作</span></div><div class="col"><div class="h">論文寫作困境</div><span class="stk">修改方向不明</span></div><div class="col"><div class="h">外部支持資源</div><span class="stk">同儕經驗分享</span></div></div><small>（範例的分類方式，只是其中一種）</small>`],
+["已經分好堆，但不知道怎麼形成主題","同一組編碼的兩種樣子","b9","主題＝一句有主張的話，說出這一堆資料共同在講什麼。",`分好的一堆：<span class="stk" style="background:#ffe1e6">論文寫作困境</span><br>↓ 想想它們共同在說什麼<br><b>主題：被「還不能開始」的條件困住</b>（小晴）`],
+["已經有主題，卻不知道主題好不好","候選主題健檢表","b14","回到原始資料檢查：有沒有足夠的原話支持？有沒有不一樣的聲音？",`✅ 我能清楚說明這個主題的核心意義<br>✅ 我能回到逐字稿找到支持的資料<br>⚠️ 我沒有忽略和主題不一致的資料（需調整）`]];
+$('#b4lad').innerHTML=B4.map((r,i)=>`<button data-i="${i}"><span class="n">${i+1}</span><span>${r[0]}</span><span class="to">→ ${r[1]}</span></button>`).join('');
+$('#b4lad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=B4[+b.dataset.i];$$('#b4lad button').forEach(x=>x.classList.toggle('on',x===b));
+  $('#b4out').innerHTML=`<div class="prev"><div class="hd">${r[1]}</div><div class="w"><b>這一步在做什麼？</b>${r[3]}</div><div class="mini">${r[4]}</div><button class="btn" data-go="${r[2]}" data-from="開頭・卡關定位器">打開完整工具 ↓</button><button class="btn ghost" id="b4re">不是這一階，重選</button></div>`});
+$('#b4out').addEventListener('click',e=>{if(e.target.closest('#b4re')){$$('#b4lad button').forEach(x=>x.classList.remove('on'));$('#b4out').innerHTML='';$('#b4lad').scrollIntoView({block:'nearest'})}});
+
+/* ---------- 開頭 B16 ---------- */
+const B16=[[3,"重新閱讀自己的研究問題","確認今天想理解的現象"],[7,"選一小段有完整脈絡的逐字稿","先讀懂，不急著編碼"],[5,"辨認相關的意義單元","標出和研究問題有關的資料"],[7,"嘗試初始編碼","寫下暫定編碼和自己的理解"],[5,"比較編碼之間的關係","看看共同點、差異和可能的模式"],[3,"留下分析備忘錄","記下理解、疑問和下一步"]];
+const b16d=B16.map(()=>false);let b16t=null,b16left=0,b16run=-1;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function b16draw(){
+  const n=b16d.filter(Boolean).length,now=b16d.indexOf(false);
+  $('#b16list').innerHTML=B16.map(([m,w,s],i)=>`<div class="ti ${b16d[i]?'done':''} ${i===now?'now':''}"><span class="box ${b16d[i]?'on':''}" data-i="${i}" role="checkbox" aria-checked="${b16d[i]}" tabindex="0">${b16d[i]?'✓':''}</span><span class="min">${m} 分鐘</span><span class="w"><span>${w}</span><small>${s}</small></span></div>`).join('');
+  $('#b16cnt').textContent=`已完成 ${n}／6 項`;$('#b16bar').style.width=(n/6*100)+'%';$('#b16done').classList.toggle('hide',n<6);
+  $('#b16start').classList.toggle('hide',n===6);$('#b16pause').classList.toggle('hide',n===6);
+  $('#b16start').textContent=(b16run>=0&&b16run===now&&!b16t)?'▶ 繼續計時':'▶ 開始這一步的計時';
+}
+function b16stop(){clearInterval(b16t);b16t=null}
+$('#b16list').addEventListener('click',e=>{const bx=e.target.closest('.box');if(!bx)return;const i=+bx.dataset.i;b16d[i]=!b16d[i];b16stop();b16run=-1;$('#b16clock').textContent='--:--';b16draw()});
+$('#b16start').addEventListener('click',()=>{const now=b16d.indexOf(false);if(now<0)return;if(b16t)return;
+  if(b16run!==now){b16run=now;b16left=B16[now][0]*60}
+  $('#b16clock').textContent=fmt(b16left);
+  b16t=setInterval(()=>{b16left--;$('#b16clock').textContent=fmt(Math.max(0,b16left));if(b16left<=0){b16stop();b16run=-1;toast('⏰ 時間到了！做完就打勾；還沒做完也沒關係，可以慢慢來。');b16draw()}},1000);b16draw()});
+$('#b16pause').addEventListener('click',()=>{if(!b16t)return;b16stop();b16draw();toast('⏸ 已暫停，按「繼續計時」接著算。')});
+b16draw();
+copies.b16memo=()=>"今天的分析備忘錄\n我今天讀的資料：\n我目前的理解：\n我還有的疑問：\n下一次從這裡開始：";
+
+/* ---------- Part 01 ---------- */
+function timerList(listEl,cntEl,clockEl,items,onAll){
+  const d=items.map(()=>false);let t=null,left=0,run=-1;
+  function draw(){const n=d.filter(Boolean).length,now=d.indexOf(false);
+    listEl.innerHTML=items.map(([m,w,s],i)=>`<div class="ti ${d[i]?'done':''} ${i===now?'now':''}"><span class="box ${d[i]?'on':''}" data-i="${i}" role="checkbox" aria-checked="${d[i]}" tabindex="0">${d[i]?'✓':''}</span><span class="min">${m} 分鐘</span><span class="w">${w}<small>${s}</small></span>${d[i]?'<span></span>':`<button class="tb" data-t="${i}">${run===i?'⏸ 暫停':'▶ 開始 '+m+':00'}</button>`}</div>`).join('');
+    cntEl.textContent=`已完成 ${n}／${items.length}`;onAll(n===items.length,n)}
+  listEl.addEventListener('click',e=>{
+    if(e.target.closest('a,[data-go],[data-soon]'))return;
+    const bx=e.target.closest('.box');if(bx){const i=+bx.dataset.i;d[i]=!d[i];if(d[i]&&run===i){clearInterval(t);run=-1;clockEl.textContent='--:--'}draw();return}
+    const tb=e.target.closest('.tb');if(tb){const i=+tb.dataset.t;if(run===i){clearInterval(t);run=-1;draw();return}
+      clearInterval(t);run=i;left=items[i][0]*60;clockEl.textContent=fmt(left);
+      t=setInterval(()=>{left--;clockEl.textContent=fmt(Math.max(0,left));if(left<=0){clearInterval(t);run=-1;toast('⏰ 時間到了！做完就打勾；還沒做完也沒關係。');draw()}},1000);draw()}});
+  draw();
+  return {reset(){clearInterval(t);run=-1;d.fill(false);clockEl.textContent='--:--';draw()}};
+}
+// D3
+const D3EX=["研究生如何理解並因應論文寫作過程中遇到的困難？","遇到什麼寫作困難、怎麼理解這些困難、後來又做了哪些事情"];
+function d3find(){return $('#d3f').value.trim()||D3EX[1]}
+window.d3find=d3find;
+function d3sync(){const s='我要找的是：受訪者在說「'+d3find()+'」的地方。';$('#a2pin').textContent='📌 '+s+'（來自 Part 01 的便利貼）';$$('.d3echo').forEach(e=>e.textContent=s);$('#fntext').textContent=s}
+$('#d3fillex').addEventListener('click',()=>{$('#d3q').value=D3EX[0];$('#d3f').value=D3EX[1];d3sync();toast('已填入示範句，你也可以直接改成自己的。')});
+['#d3q','#d3f'].forEach(i=>$(i).addEventListener('input',d3sync));
+$('#d3pin').addEventListener('click',()=>{d3sync();$('#floatnote').classList.remove('hide');toast('📌 已貼在螢幕左下角，往下捲也一直看得到。')});
+$('#fnx').addEventListener('click',()=>$('#floatnote').classList.add('hide'));
+copies.d3=()=>'我的研究問題是：'+($('#d3q').value.trim()||D3EX[0])+'\n所以我要找的是受訪者在說「'+d3find()+'」的地方。';
+// 放大圖
+document.addEventListener('click',e=>{const im=e.target.closest('img[data-zoom]');if(im){const lb=$('#lb');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.classList.remove('hide');return}if(e.target.closest('#lb'))$('#lb').classList.add('hide')});
+// B5
+let b5i=0;function b5(){$$('#b5steps span').forEach((s,i)=>s.className=i<b5i?'dn':i===b5i?'on':'');$('#b5q').classList.toggle('hl',b5i>=1);$('#b5s1').classList.toggle('hide',b5i!==0);$('#b5s2').classList.toggle('hide',b5i<1);$('#b5s3').classList.toggle('hide',b5i<2);$('#b5prev').disabled=b5i===0;$('#b5next').textContent=b5i===0?'下一步：讀出轉折 ▶':b5i===1?'下一步：寫下初步備忘 ▶':'✓ 看完了，換你試試四格備忘';}
+$('#b5next').addEventListener('click',()=>{if(b5i<2){b5i++;b5()}else go('a3','Part 01・逐字稿閱讀示範')});$('#b5prev').addEventListener('click',()=>{if(b5i>0){b5i--;b5()}});b5();
+// A3
+const A3=[["c1","🔁 重複聽到的詞","哪些詞一直出現？","「修改」「教授」（各出現兩次）"],["c2","💥 情緒最強的段落","哪一段讀起來最有感覺？","「怕教授覺得我怎麼連這個都不懂」，讀起來很緊張，好像很在意教授怎麼看他。"],["c3","🤔 跟預期不一樣的說法","哪裡和你原本想的不同？","我原本以為他卡住是因為不會改，讀完才發現，他也卡在「不敢再去問」。"],["c4","❓ 我想追問的點","如果能再訪談一次，你想問什麼？","「你剛剛提到，不知道怎麼修改。可以跟我說說，當時發生了什麼事情嗎？」"]];
+function a3(v){$$('#a3tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#a3grid').innerHTML=A3.map(([c,h,q,ex],i)=>`<div class="cell ${c}"><h4>${h}</h4><div class="q">${q}</div>${v==='ex'?`<p>${ex}</p>`:`<textarea rows="3" id="a3t${i}" aria-label="${h}" placeholder="寫一點點就好"></textarea>`}</div>`).join('')+(v==='ex'?'<div class="hint" style="grid-column:1/-1;margin:0">範例：讀完小安（P01）之後的印象（虛構教學案例）</div>':'')}
+$('#a3tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)a3(b.dataset.v)});a3('ex');
+copies.a3=()=>A3.map(([,h,q],i)=>h.replace(/^\S+ /,'')+'（'+q+'）：'+(($('#a3t'+i)||{}).value||'')).join('\n');
+// A2
+const a2s=[[false,false],[false,false]];
+function a2(){$('#a2docs').innerHTML=a2s.map((r,i)=>`<div class="doc"><b>${i?'②':'①'}</b><input type="text" id="a2n${i}" placeholder="逐字稿名稱，例如 ${i?'小禾（P03）':'小安（P01）'}" aria-label="第${i+1}份逐字稿名稱" value="${(($('#a2n'+i)||{}).value||'').replace(/"/g,'&quot;')}"><button class="ck2 ${r[0]?'on':''}" data-r="${i}" data-c="0"><span class="box">${r[0]?'✓':''}</span>讀完了</button><button class="ck2 ${r[1]?'on':''}" data-r="${i}" data-c="1"><span class="box">${r[1]?'✓':''}</span>四格備忘寫好了</button></div>`).join('');
+  const n=a2s.flat().filter(Boolean).length;$('#a2bar').style.width=(n/4*100)+'%';$('#a2done').classList.toggle('hide',n<4)}
+$('#a2docs').addEventListener('click',e=>{const b=e.target.closest('.ck2');if(!b)return;a2s[b.dataset.r][b.dataset.c]=!a2s[b.dataset.r][b.dataset.c];a2()});
+$('#a2urge').addEventListener('click',()=>$('#a2pop').classList.toggle('hide'));a2();d3sync();
+// D5
+const d5r=timerList($('#d5list'),$('#d5cnt'),$('#d5clock'),[[20,"👀 從頭讀一遍，不標任何東西，只寫第一印象（3～5 句）",'可以直接用 <button class="go up" data-go="a3" data-from="Part 01・90 分鐘計時清單">四格備忘</button>'],[40,"✏️ 第二遍：把跟研究問題有關的句子畫起來，旁邊寫一個短標籤","對照你的便利貼：這段跟研究問題有關嗎？"],[15,"📋 把今天的標籤抄進代碼表",'<button class="go" data-go="b11" data-from="Part 01・90 分鐘計時清單">打開分析工作單（Part 02）</button>'],[15,"📝 寫一段分析備忘錄","這位受訪者最讓我在意的是什麼？哪裡讓我意外？"]],(all)=>$('#d5done').classList.toggle('hide',!all));
+
+/* ---------- Part 02 ---------- */
+$('#c2list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');b.querySelector('.box').textContent=b.classList.contains('on')?'✓':'';$('#c2done').classList.toggle('hide',$$('#c2list .on').length<3)});
+let b6t=[];function b6reset(){b6t.forEach(clearTimeout);b6t=[];$$('#b6 .b6c').forEach(c=>c.classList.remove('on'));$$('#b6 .b6r').forEach(r=>r.classList.remove('on'));$('#b6play').textContent='▶ 播放拆解動畫'}
+$$('#b6 .b6r').forEach((r,i)=>r.addEventListener('click',()=>{$$('#b6 .b6r').forEach(x=>x.classList.toggle('on',x===r));$$('#b6 .b6c')[i].classList.add('on')}));
+$('#b6play').addEventListener('click',()=>{b6reset();const rs=$$('#b6 .b6r'),cs=$$('#b6 .b6c');rs.forEach((r,i)=>{b6t.push(setTimeout(()=>{rs.forEach(x=>x.classList.remove('on'));r.classList.add('on');cs[i].classList.add('on');if(i===3)b6t.push(setTimeout(()=>{r.classList.remove('on');$('#b6play').textContent='↺ 再播一次'},800))},i*900+200))})});
+const LINES=[["訪談者（小晴）","謝謝你今天撥空。最近天氣變冷了，你這學期還有修課嗎？",0,"這是暖場寒暄，和研究問題無關。"],
+["小安（P01）","還有一門，不過很輕鬆。",0,"這是暖場寒暄，和研究問題無關。"],
+["訪談者（小晴）","可以跟我分享一次，你覺得論文特別難寫的經驗嗎？",0,"這是訪談者的提問，不是受訪者的經驗，通常不標。"],
+["小安（P01）","每次跟教授 Meeting 完，我還是不知道怎麼修改。",1,"這是他遇到的寫作困難，和研究問題直接有關。","修改方向不明","短短幾個字，就說出他卡在哪裡。"],
+["小安（P01）","可是我不敢再去問，怕教授覺得我怎麼連這個都不懂。",1,"這是他怎麼理解自己的處境，研究問題想知道的正是這個。","擔心暴露自身不足","也可以編成「擔心被教授負面評價」，同一段話可以有不同的編碼。這不是說小安的能力真的不足，而是他擔心被這樣看待。"],
+["小安（P01）","後來學姊跟我說，她以前也是先寫出一個很爛的版本，再慢慢修改。",1,"別人的經驗影響了他的因應方式。","同儕經驗分享","寫出是誰、做了什麼。"],
+["小安（P01）","我才發現，好像不用一開始就寫得那麼好。",1,"他對寫作的理解改變了，這是「因應」的一部分。","允許不完美的開始","從「調整了對初稿品質的期待」再往前想一步，就是「允許不完美的開始」。"]];
+const a4aOpen=LINES.map(()=>false);
+function a4aR(){$('#a4alist').innerHTML=LINES.map((l,i)=>{const o=a4aOpen[i];return `<div class="a4row ${o?(l[2]?'open':'skip'):''}"><button class="lft" data-i="${i}"><span class="pl">▶</span><span><small>${l[0]}</small>${l[1]}</span>${o?'':'<span class="tap">點我 ▾</span>'}</button><div class="rgt">${o?`<div class="res ${l[2]?'mk':'sk'}"><b>${l[2]?'✓ 要標':'✗ 跳過'}</b>　${l[3]}</div>`:'<span class="wait">點左邊那一行，這裡會出現老師的判斷</span>'}</div></div>`}).join('');
+ const n=a4aOpen.filter(Boolean).length;$('#a4abar').style.width=(n/LINES.length*100)+'%';$('#a4acnt').textContent=`已點開 ${n}／${LINES.length}`;$('#a4aok').classList.toggle('hide',n<LINES.length)}
+$('#a4alist').addEventListener('click',e=>{const b=e.target.closest('.lft');if(!b)return;a4aOpen[b.dataset.i]=true;a4aR()});a4aR();
+const WSH=["資料來源與位置","原始逐字稿","初始編碼","研究者備忘錄","暫定類別"];
+const WSR=[["小安（P01）逐字稿第 2 句","可是我不敢再去問，怕教授覺得我怎麼連這個都不懂。","擔心暴露自身不足","不是說小安的能力真的不足，而是他擔心被這樣看待。","（小晴不先建類別）"],["小安（P01）逐字稿第 4 句","我才發現，好像不用一開始就寫得那麼好。","允許不完美的開始","他對初稿品質的期待開始改變；目前還不能說他已經完成初稿。","（小晴不先建類別）"]];
+function wsInit(id,upto){const el=$('#'+id);el.innerHTML='<thead><tr>'+WSH.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+WSR.map(r=>'<tr>'+r.map((c,j)=>j<upto||j===4?`<td>${c}</td>`:'<td class="later">Part 03 再填</td>').join('')+'</tr>').join('')+'<tr class="addr"><td colspan="5">新增一列</td></tr></tbody>'}
+function wsRows(id){return [WSH,...[...$('#'+id+' tbody').rows].filter(r=>!r.classList.contains('addr')).map(r=>[...r.cells].map(c=>c.classList.contains('later')?'':c.textContent.trim()))].map(r=>r.join('\t')).join('\n')}
+document.addEventListener('click',e=>{const a=e.target.closest('.ws5 tr.addr');if(a){a.insertAdjacentHTML('beforebegin','<tr>'+WSH.map(h=>`<td contenteditable="true" aria-label="${h}"></td>`).join('')+'</tr>');a.previousElementSibling.cells[0].focus();return}
+ const b=e.target.closest('.wsb button');if(!b)return;const box=b.parentElement,txt=wsRows(box.dataset.ws);
+ (async()=>{let ok=true;try{await navigator.clipboard.writeText(txt)}catch(er){ok=false}box.querySelectorAll('.ctoast').forEach(x=>x.remove());box.insertAdjacentHTML('beforeend',`<div class="ctoast">${ok?'✅ 已複製！貼到 '+b.dataset.to+' 就能用':'這個視窗不能直接複製，正式版會提供複製'}</div>`);setTimeout(()=>box.querySelectorAll('.ctoast').forEach(x=>x.remove()),2600)})()});
+wsInit('ws1',2);
+
+
+/* ---------- Part 03 ---------- */
+const A4BI=LINES.map((l,i)=>i).filter(i=>LINES[i][2]);const a4bOpen=A4BI.map(()=>false);
+function a4bR(){const k=a4bOpen.indexOf(false);let h='';A4BI.forEach((li,j)=>{const l=LINES[li];
+  if(a4bOpen[j])h+=`<div class="a4row open"><div class="lft" style="cursor:default"><span class="pl">✓</span><span>${l[1]}</span></div><div class="rgt"><div class="res mk"><span class="tg">${l[4]} ✓</span><br>${l[5]}</div></div></div>`;
+  else if(j===k)h+=`<div class="a4row"><div class="lft" style="cursor:default;background:#fff8dc"><span class="pl">▶</span><span>${l[1]}<br><button class="btn pink a4bgo" data-j="${j}" style="margin-top:8px">▶ 點開看老師怎麼標</button></span></div><div class="rgt"><span class="wait">點開後才顯示 →</span></div></div>`});
+  const rest=A4BI.length-(k<0?A4BI.length:k+1);if(k>=0&&rest>0)h+=`<div class="a4more">（下一行尚未展開，還有 ${rest} 行）</div>`;
+  $('#a4blist').innerHTML=h;const n=a4bOpen.filter(Boolean).length;$('#a4bbar').style.width=(n/A4BI.length*100)+'%';$('#a4bcnt').textContent=`已看 ${n}／${A4BI.length} 行`}
+$('#a4blist').addEventListener('click',e=>{const b=e.target.closest('.a4bgo');if(!b)return;a4bOpen[b.dataset.j]=true;a4bR()});a4bR();
+const D7=[["小雨（P02）","「我一直覺得自己讀的文獻還不夠多，所以每天都在找新的文章。」","準備不足的感受","也可以再標「持續蒐集文獻」。不是兩個編碼就比一個好，重點是這樣編能不能幫助你理解資料。"],["小禾（P03）","「我一直想等到有完整的三個小時再寫論文，可是根本等不到。」","等待理想的寫作條件","別忘了她白天上班、晚上照顧小孩，這是很實際的生活限制。"],["小禾（P03）","「後來教授跟我說，每天能寫一小段也可以。我才開始利用零碎的時間，一點一點完成。」","重新界定可行的寫作方式","比較貼近資料，也可以寫成「利用零碎時間寫作」。"]];
+let d7i=0,d7f=false;const d7ans=D7.map(()=>''),a5ans=['','','','',''],N7=4;
+const A5P=[["我一直覺得自己讀的文獻還不夠多，",1],["所以每天都在找新的文章。",2],["可是找了兩個月，還是沒有開始寫。",0],["後來我試著先把目前知道的東西寫下來，",3],["再去找缺少的文獻，",4],["才發現原來我已經可以開始了。",5]];
+const A5T=["準備不足的感受","持續蒐集文獻","先寫下目前知道的內容","調整寫作與蒐集文獻的順序","重新理解開始寫作的條件"],A5C=["#e9849c","#e8a15c","#5fa56b","#9b84c9","#5b8fd0"];
+function d7R(){const [p,q,c,w]=D7[d7i]||[];$('#d7dots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<=d7i?'on':''}"></i>`).join('')+` ${Math.min(d7i+1,N7)}／${N7}`;$('#d7no').textContent=d7i<N7?`第 ${d7i+1} 張（共 ${N7} 張）`:`${N7} 張都完成了！`;
+ const g=$('#d7g');g.classList.toggle('four',d7i===3);$('#d7chk').classList.toggle('hide',!(d7i===3&&d7f));
+ if(d7i>=N7){g.innerHTML=`<div class="d7c bk on" style="grid-column:1/-1;min-height:0"><div class="lb">🎉 ${N7} 張都完成了！</div>你已經從一句話，練到整段自己標。<button class="btn ghost" id="d7again">↺ 從第 1 張重來</button></div>`;return}
+ if(d7i===3){
+  g.innerHTML=`<div class="d7c front"><div class="lb"><span class="lb4">第 4 張</span><span>小雨（P02）的一段話</span></div><div class="d7para">「${A5P.map(x=>x[0]).join('')}」</div><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>✏️ 在下方為這段話標上標籤</b><small style="color:var(--soft)">不必湊滿 5 個，也可以寫更多</small></div><div class="d7t5">${[0,1,2,3,4].map(i=>`<label><i style="background:${A5C[i]}">${i+1}</i><input type="text" data-a5="${i}" placeholder="標籤 ${i+1}" value="${esc(a5ans[i])}" aria-label="標籤 ${i+1}"></label>`).join('')}</div><button class="btn pink" id="d7flip" ${d7f?'disabled':''} style="font-size:20px">寫好了，翻面看示範 ↻</button></div>
+  <div class="d7ar">⇄</div>
+  <div class="d7c bk ${d7f?'on':''}">${d7f?`<div class="lb"><span>背面</span><span style="color:var(--ok)">已翻面 ✓</span></div><div><b>翻面後出現老師的標法</b></div><div class="d7para" style="font-size:17px">「${A5P.map(([t,k])=>k?`<span class="hl hl${k}">${t}</span>`:t).join('')}」</div><div>${A5T.map((t,i)=>`<span class="t5" style="background:${['#fde3e9','#fde8d4','#dff1e4','#ece6f7','#dbe9f8'][i]}">${i+1}. ${t}</span>`).join('')}</div><div style="background:#fff;border-radius:12px;padding:8px 12px;font-size:16px">🙂 沒有標準答案，用你自己的標法，說得出理由就好。中間那句「可是找了兩個月，還是沒有開始寫」也可以標，例如：持續準備卻還沒開始寫。</div><button class="btn" id="d7next">看完成畫面 →</button>`:'背面<br>（翻面後出現老師的標法）'}</div>`;return}
+ g.innerHTML=`<div class="d7c front"><div class="lb"><span>正面</span><span>${p}</span></div><div class="qt">${q}</div><input type="text" id="d7in" placeholder="先寫你的代碼（2～5 個字）" aria-label="你的代碼" value="${esc(d7ans[d7i])}"><button class="btn pink" id="d7flip" ${d7f?'disabled':''}>寫好了，翻面看示範 ↻</button></div>
+ <div class="d7ar">⇄</div>
+ <div class="d7c bk ${d7f?'on':''}">${d7f?`<div class="lb"><span>背面</span><span style="color:var(--ok)">已翻面 ✓</span></div><div>小妍老師示範：</div><div><span class="tag2 tg2">${c}</span></div><div>${w}</div><div style="color:var(--soft)">${d7ans[d7i]?'你寫的是：'+esc(d7ans[d7i]):'你還沒寫也沒關係，下一張試試看。'}</div><div style="font-size:16px">沒有標準答案，說得出理由就好。</div>`:'背面<br>（翻面後出現老師的示範）'}</div>
+ <div class="d7c lock">${d7f?`<div>第 ${d7i+2} 張已解鎖</div><button class="btn" id="d7next">下一張 →</button>`:'🔒<br>完成上一張後開啟'}</div>`}
+$('#cvrows').addEventListener('click',e=>{const r=e.target.closest('.cvr');if(!r)return;const w=r.querySelector('.cw');w.classList.toggle('hide');r.classList.toggle('on',!w.classList.contains('hide'))});
+$('#d7g').addEventListener('input',e=>{const a=e.target.dataset.a5;if(a!=null)a5ans[+a]=e.target.value});
+$('#d7g').addEventListener('input',e=>{if(e.target.id==='d7in')d7ans[d7i]=e.target.value});
+$('#d7g').addEventListener('click',e=>{if(e.target.closest('#d7flip')){d7f=true;d7R()}else if(e.target.closest('#d7next')){d7i++;d7f=false;d7R()}else if(e.target.closest('#d7again')){d7i=0;d7f=false;d7ans.fill('');d7R()}});d7R();
+$('#a5ck').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');b.querySelector('.box').textContent=b.classList.contains('on')?'✓':''});
+wsInit('ws2',4);
+const _oldws2=()=>[WSH,...[...$('#ws2 tbody').rows].map(r=>[...r.cells].map(c=>c.classList.contains('later')?'':c.textContent.trim()))].map(r=>r.join('\t')).join('\n');
+
+/* ---------- Part 04 ---------- */
+const D9M=["把每一個代碼各寫成一張便利貼（實體或線上白板都可以）。一張只寫一個。","不用想太多，憑感覺把「好像在講同一件事」的放一堆。","每一堆先取一個暫時的名字，之後還可以改。用受訪者的語言，不要直接套文獻的章節標題。","太大的堆（裡面其實有好幾件事）拆開；太小、又和別堆很像的，合併。分不出來的先放雜項。"];
+$('#d9s').addEventListener('click',e=>{const b=e.target.closest('.d9s');if(!b)return;$$('#d9s .d9s').forEach(x=>x.classList.toggle('on',x===b));$('#d9msg').innerHTML='<b>第 '+(+b.dataset.i+1)+' 步</b>　'+D9M[b.dataset.i]+(b.dataset.i==='3'?'<br><button class="go" data-go="a6" data-from="Part 04・分堆步驟">看拆開與合併的完整示範</button>':'')});
+const T6={A:["修改方向不明","擔心被教授負面評價","擔心暴露自身不足"],Y:["準備不足的感受","持續蒐集文獻"],H:["完整寫作時間不足","等待理想的寫作條件"],C:["允許不完美的開始","先寫下目前知道的內容","重新理解開始寫作的條件","利用零碎時間寫作","重新界定可行的寫作方式"],S:["同儕經驗分享","教師提供建議"]};const T6C={A:"#ffe1e6",Y:"#dff1e4",H:"#fff2b8"};
+const A6M=["這 14 張標籤，是小晴從三位受訪者的資料整理出的示範編碼。先不急著分堆取名，看看它們在講什麼。","先憑感覺分成三堆：卡住的地方、後來的改變、別人的幫忙。","<b>拆開：</b>重新讀小禾的逐字稿：「白天要上班，晚上還要照顧小孩。」她的困難不能全部解釋成太追求完美。所以把「卡住的地方」拆成三堆。","<b>合併：</b>三種限制不一樣，卻有共同的意義：都把某些條件當成「開始寫之前，必須先滿足」。所以合成一個主題，三種限制用三種顏色保留差異。最後是 2 個主題＋1 堆待探索。"];
+const chips=(ks,col)=>[...ks].flatMap(k=>T6[k].map(t=>`<span class="stk" style="${col&&T6C[k]?'background:'+T6C[k]:''}">${t}</span>`)).join('');
+const SUB=[["A","心理：對負面評價的擔憂（小安）"],["Y","知識準備：對文獻準備程度的要求（小雨）"],["H","生活限制：實際的時間與生活限制（小禾）"]];
+let a6i=0,a6t=null;
+function a6(){$$('#a6steps span').forEach((x,i)=>x.className=i<a6i?'dn':i===a6i?'on':'');$('#a6msg').innerHTML=A6M[a6i];$('#a6no').textContent=`步驟 ${a6i+1}／4`;
+ let h='';
+ if(a6i===0)h=`<div class="pile desk">${[...'AYHCS'].flatMap(k=>T6[k]).map((t,i)=>`<span class="stk" style="--r:${(i%5-2)*1.5}deg">${t}</span>`).join('')}</div>`;
+ else if(a6i===1)h=`<div class="board">${[["卡住的地方：是不是太追求完美？","AYH"],["後來的改變","C"],["別人的幫忙","S"]].map(([n,k])=>`<div class="pile"><h4>${n}（${[...k].flatMap(x=>T6[x]).length}）</h4>${chips(k)}</div>`).join('')}</div>`;
+ else h=`<figure class="ill" style="margin-top:12px"><img src="img/splitmerge.jpg" alt="拆開與合併插圖：小晴把「是不是太追求完美？」那一大堆拆成心理、知識準備、生活限制三堆，再合進「被『還不能開始』的條件困住」的籃子" width="1600" height="900" loading="lazy" data-zoom><figcaption>🔍 點圖可以放大</figcaption></figure>
+ <div class="sm2"><div class="smp ${a6i===2?'on':'dim'}"><h4>✂️ 拆開示範</h4><div class="flow"><div class="mpile"><b>卡住的地方：是不是太追求完美？（7）</b>${chips('AYH')}</div><div class="ar">→</div><div>${SUB.map(([k,n])=>`<div class="mpile" style="background:${T6C[k]}55"><b>${n}</b>${chips(k,1)}</div>`).join('')}</div></div><div class="cap">小禾的資料提醒我們：困難不能全部解釋成太追求完美</div></div>
+ <div class="smp ${a6i===3?'on':'dim'}"><h4>🧺 合併示範${a6i===2?'（下一步）':''}</h4><div class="flow"><div>${SUB.map(([k,n])=>`<div class="mpile" style="background:${T6C[k]}55"><b>${n.split('：')[0]}（${T6[k].length}）</b></div>`).join('<div style="text-align:center;color:var(--soft)">＆</div>')}</div><div class="ar">→</div><div class="basket"><b>🧺 主題一：被「還不能開始」的條件困住（7）</b>${chips('AYH',1)}</div></div><div class="cap">三種限制有共同的意義，合成一個主題，顏色保留差異</div></div></div>
+ ${a6i===3?`<div class="a6extra"><span>主題二：從等待理想條件，到重新界定可行的開始（5）</span><span style="border-style:dashed">待探索：人際支持扮演什麼角色？（2）</span></div>`:''}`;
+ $('#a6board').innerHTML=h;$('#a6prev').disabled=a6i===0;$('#a6next').disabled=a6i===3}
+function a6jump(e){const x=e.target.closest('#a6steps [data-i]');if(!x||(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();a6stop();a6i=+x.dataset.i;a6()}
+$('#a6steps').addEventListener('click',a6jump);$('#a6steps').addEventListener('keydown',a6jump);
+function a6stop(){clearInterval(a6t);a6t=null;$('#a6play').textContent='▶ 播放示範'}
+$('#a6next').addEventListener('click',()=>{a6stop();if(a6i<3){a6i++;a6()}});$('#a6prev').addEventListener('click',()=>{a6stop();if(a6i){a6i--;a6()}});
+$('#a6play').addEventListener('click',()=>{if(a6t){a6stop();return}if(a6i===3)a6i=0;a6();$('#a6play').textContent='⏸ 暫停';a6t=setInterval(()=>{if(a6i<3){a6i++;a6()}if(a6i===3)a6stop()},3800)});
+a6();
+function dragify(root,onDrop){
+ root.addEventListener('pointerdown',e=>{const c=e.target.closest('.dc');if(!c||!root.contains(c))return;e.preventDefault();
+  const r=c.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;let g=null,over=null,moved=false;
+  const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;if(!moved){moved=true;g=c.cloneNode(true);g.classList.add('ghost');Object.assign(g.style,{position:'fixed',width:r.width+'px',pointerEvents:'none',zIndex:60,margin:0});document.body.append(g);c.classList.add('dragging')}
+   g.style.left=ev.clientX-(sx-r.left)+'px';g.style.top=ev.clientY-(sy-r.top)+'px';const el=document.elementFromPoint(ev.clientX,ev.clientY),z=el&&el.closest('.zone');if(over&&over!==z)over.classList.remove('over');over=z&&root.contains(z)?z:null;if(over)over.classList.add('over')};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+   if(!moved){c.classList.toggle('sel');return}g.remove();c.classList.remove('dragging');if(over){over.classList.remove('over');over.querySelector('.cards').append(c);onDrop()}};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+ root.addEventListener('click',e=>{if(e.target.closest('.dc,[contenteditable]'))return;const z=e.target.closest('.zone');if(!z)return;const sel=[...root.querySelectorAll('.dc.sel')];if(!sel.length)return;sel.forEach(c=>{c.classList.remove('sel');z.querySelector('.cards').append(c)});onDrop()});
+}
+const B8C=[["小安","修改方向不明","pa"],["小安","負面評價顧慮","pa"],["小雨","準備不足的感受","py"],["小禾","完整寫作時間不足","ph"],["小安","同儕經驗分享","pa"],["小禾","教師提供建議","ph"],["小安","調整初稿品質期待","pa"],["小禾","利用零碎時間寫作","ph"],["小雨","持續蒐集文獻","py"]];
+const B8Z=["論文寫作困境","外部支持資源","寫作策略調整"],B8S=["卡住的地方","可以求助的人事物","可以試著改變的方法"];
+function zoneHTML(name,cards,src,edit,cls,sub){return `<div class="zone ${src?'src':''} ${cls||''}"><h4><span ${edit?'contenteditable="true"':''}>${name}</span><small></small>${sub?`<em>${sub}</em>`:''}</h4><div class="cards">${cards.map(c=>`<span class="dc">${c}</span>`).join('')}</div></div>`}
+function b8init(){$('#b8dd').innerHTML=`<div class="zone src"><h4><span>尚未分類的編碼卡片</span><small></small></h4><div class="cards">${B8C.map(([p,c,k])=>`<span class="dc ${k}" data-t="${p}：${c}">${p}：${c}<i>⠿</i></span>`).join('')}</div></div><div class="b8r">${B8Z.map((z,i)=>zoneHTML(['📚 ','🤝 ','💡 '][i]+z,[],0,0,'',B8S[i])).join('')}${zoneHTML('⏸ 雜項（暫時放這裡）',[],0,0,'keep')}</div>`;b8c()}
+function b8c(){const zs=$$('#b8dd .zone');zs.forEach(z=>z.querySelector('small').textContent=z.querySelectorAll('.dc').length+' 張');const n=zs[0].querySelectorAll('.dc').length;$('#b8cnt').innerHTML=n?`已分類 <b>${9-n}</b>／9`:'<b>全部分好了！</b>回頭看看：每一堆真的在講同一件事嗎？'}
+dragify($('#b8dd'),b8c);b8init();$('#b8reset').addEventListener('click',b8init);
+$('#b8add').addEventListener('click',()=>{const r=$('#b8dd .b8r'),n=r.querySelectorAll('.zone').length;r.querySelector('.keep').insertAdjacentHTML('beforebegin',zoneHTML('新的一堆（點這裡改名字）',[],0,1));b8c()});
+copies.b8=()=>$$('#b8dd .zone').map(z=>'【'+z.querySelector('h4 span').textContent.replace(/^\S+ /,'').trim()+'】'+[...z.querySelectorAll('.dc')].map(c=>c.dataset.t).join('、')).join('\n');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const D12COL=[["#fde3e9"],["#e3ecfb"],["#eeeeee"]];
+function d12col(name,cards,src,bg){return `<div class="zone ${src?'src':''}"><h4 style="background:${bg}"><span ${src?'':'contenteditable="true"'}>${name}</span><small></small></h4><div class="cards">${cards.map(c=>`<span class="dc" style="border-top:5px solid ${bg==='#f7f2ee'?'#e7cf86':bg}">${c}</span>`).join('')}</div><div class="slot">拖到這裡放下 ↓</div></div>`}
+function d12reset(){$('#d12dd').innerHTML=d12col('還沒分堆',[],1,'#f7f2ee').replace('拖到這裡放下 ↓','按左邊的「變成卡片」，卡片會出現在這一欄')+d12col('堆 A',[],0,'#fde3e9')+d12col('堆 B',[],0,'#e3ecfb')+d12col('雜項堆',[],0,'#eeeeee');d12c()}
+function d12c(){$$('#d12dd .zone').forEach(z=>z.querySelector('small').textContent=z.querySelectorAll('.dc').length)}
+function d12demo(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=$('#d12dd'),c=box.querySelector('.zone .dc'),t=$$('#d12dd .zone')[1].querySelector('.slot');if(!c||!t)return;
+ const o=box.getBoundingClientRect(),a=c.getBoundingClientRect(),b=t.getBoundingClientRect(),x=r=>r.left-o.left+box.scrollLeft+r.width/2-17+'px',y=r=>r.top-o.top+box.scrollTop+'px';
+ box.querySelectorAll('.d12hand').forEach(h=>h.remove());const h=document.createElement('div');h.className='d12hand';h.textContent='✋';box.append(h);
+ const k=h.animate([{left:x(a),top:y(a),opacity:0},{left:x(a),top:y(a),opacity:1,offset:.2},{left:x(b),top:y(b),opacity:1,offset:.8},{left:x(b),top:y(b),opacity:0}],{duration:1800,iterations:2});k.onfinish=()=>h.remove();toast('示範：像這隻手一樣，把卡片拖到「堆 A」下面的虛線框。')}
+$('#d12make').addEventListener('click',()=>{const cs=$('#d12in').value.split('\n').map(s=>s.trim()).filter(Boolean);if(!cs.length){toast('先貼上至少一個代碼喔！');return}d12reset();$$('#d12dd .zone')[0].querySelector('.cards').innerHTML=cs.map(x=>`<span class="dc" style="border-top:5px solid #e7cf86">${esc(x)}</span>`).join('');$$('#d12dd .zone')[0].querySelector('.slot').textContent='拖到這裡放下 ↓';d12c();$('#d12dd').scrollIntoView({block:'nearest'});setTimeout(d12demo,400)});
+$('#d12add').addEventListener('click',()=>{const n=$$('#d12dd .zone').length;const last=$$('#d12dd .zone').pop();last.insertAdjacentHTML('beforebegin',d12col('堆 '+'ABCDEFGH'[n-2],[],0,'#e3f1e3'));d12c()});
+dragify($('#d12dd'),d12c);d12reset();
+$('#wtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;wtab(b.dataset.p)});
+function wtab(p){$$('#wtabs button').forEach(x=>x.classList.toggle('on',x.dataset.p===p));$('#wp1').classList.toggle('hide',p!=='1');$('#d12').classList.toggle('hide',p!=='2')}
+copies.d12=()=>'主題草稿\n'+$$('#d12dd .zone').slice(1).map(z=>'【'+z.querySelector('h4 span').textContent.trim()+'】'+[...z.querySelectorAll('.dc')].map(c=>c.textContent).join('、')).join('\n')+'\n（還沒分堆：'+[...$$('#d12dd .zone')[0].querySelectorAll('.dc')].map(c=>c.textContent).join('、')+'）';
+const A7H=["暫定名稱","包含的標籤","代表原話一句","出現的受訪者"];
+const A7R=[["怎麼理解自己的處境","擔心暴露自身不足、認為必須充分準備才能寫作、等待理想的寫作條件","「我一直想等到有完整的三個小時再寫論文，可是根本等不到。」（小禾）","小安、小雨、小禾"],["後來的改變","允許不完美的開始、重新理解開始寫作的條件、重新界定可行的寫作方式","「才發現原來我已經可以開始了。」（小雨）","小安、小雨、小禾"]];
+const A7C=[["#fde9ec","#f4b9c6"],["#ece6f7","#c9b8e6"]],TC=[["#dff1e4","#a9d6b5"],["#fff2e0","#f2c48a"],["#e3ecfb","#b9cdea"]];
+function a7(v){$$('#a7tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));const ex=v==='ex';
+ $('#a7tab').innerHTML='<thead><tr>'+A7H.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+(ex?A7R.map((r,i)=>`<tr><td><div class="nm" style="background:${A7C[i%2][0]}">${r[0]}</div></td><td>${r[1].replace(/……$/,'').split('、').map((t,j)=>`<span class="tc" style="background:${TC[j%3][0]};border-color:${TC[j%3][1]}">${t}</span>`).join('')}</td><td><div class="qt">${r[2]}</div></td><td>${r[3].split('、').map(p=>`<span class="pp">${p}</span>`).join('')}</td></tr>`).join(''):[0,1,2].map(()=>'<tr>'+A7H.map(h=>`<td contenteditable="true" aria-label="${h}"></td>`).join('')+'</tr>').join(''))+'</tbody>'}
+$('#a7tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)a7(b.dataset.v)});a7('ex');
+copies.a7=()=>[A7H,...[...$('#a7tab tbody').rows].map(r=>[...r.cells].map(c=>c.textContent.trim()))].map(r=>r.join('\t')).join('\n');
+$('#a7ck').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');b.querySelector('.box').textContent=b.classList.contains('on')?'✓':'';$('#a7ok').classList.toggle('hide',$$('#a7ck .on').length<3)});
+
+/* ---------- Part 05 ---------- */
+const D10=[["寫作困境","被「還不能開始」的條件困住"],["因應策略","從等待理想條件，到重新界定可行的開始"],["研究方法、文獻閱讀、論文寫作（圖書館的書架）","讓複雜的研究變得可以行動"]];let d10i=0;
+
+
+const C4=[["寫作困境",0],["被「還不能開始」的條件困住",1],["支持資源",0],["從等待理想條件，到重新界定可行的開始",1],["因應策略",0],["等待理想條件，延後當下的行動",1]];const c4a=C4.map(()=>null);
+function c4(){$('#c4list').innerHTML=C4.map(([t,k],i)=>{const a=c4a[i];return `<div class="cd ${a===null?'':k?'g':'r'}"><div class="tx">「${t}」</div>${a===null?`<button data-i="${i}" data-a="0">🔴 還只是題目</button><button data-i="${i}" data-a="1">🟢 說出共同意思</button>`:`<div style="font-size:17px"><b>${a===k?'✓ 答對了！':'再看看：'}${k?'🟢 OK':'🔴 NG'}</b>　${k?'用一句話說出受訪者共同經歷的狀態或轉折。':'直接用題目當標題，看不出受訪者共同經歷了什麼。'}</div>`}</div>`}).join('');
+ const n=c4a.filter(x=>x!==null).length;$('#c4score').innerHTML=n<6?`已判斷 ${n}／6 張`:`<b>6 張都判斷完了，答對 ${c4a.filter((a,i)=>a===C4[i][1]).length} 張！</b>回頭看看你自己的主題，是紅燈還是綠燈？`}
+$('#c4list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;c4a[b.dataset.i]=+b.dataset.a;c4()});c4();
+const C4P=[[["寫作困境","因應策略"],"被「還不能開始」的條件困住"],[["心理感受","支持資源"],"從等待理想條件，到重新界定可行的開始"]];let c4pi=0;
+function c4pair(){const [ng,ok]=C4P[c4pi];$('#c4ng').innerHTML=ng.map(t=>t.startsWith('（')?`<small style="color:var(--soft);font-size:15px">${t}</small>`:`<div>「${t}」</div>`).join('');$('#c4ok').innerHTML=`<div style="font-weight:700">「${ok}」</div>`;$('#c4no').textContent=c4pi+1}
+$('#c4more').addEventListener('click',()=>{c4pi=(c4pi+1)%2;c4pair()});$('#c4qbtn').addEventListener('click',()=>{const q=$('#c4quiz');q.classList.toggle('hide');if(!q.classList.contains('hide'))q.scrollIntoView({block:'nearest'})});c4pair();
+const D11=[["寫作困境","被「還不能開始」的條件困住"],["因應策略","從等待理想條件，到重新界定可行的開始"]];
+$('#d11list').innerHTML=D11.map(([a,b],i)=>`<div class="d11"><div class="from">${i+1}. 名詞式題目：<b>「${a}」</b></div><textarea rows="2" placeholder="改寫成一句有主張的話……" aria-label="第${i+1}題改寫"></textarea><details class="fold"><summary>👀 打開示範答案</summary><p style="margin:8px 0 0;font-size:19px">「${b}」</p><p style="margin:4px 0 0;font-size:15px;color:var(--soft)">示範不是唯一答案。你的句子只要說得出「誰、經歷了什麼狀態或轉折」，就是好的開始。</p></details></div>`).join('');
+const B10Q=[["三位受訪者的經驗有哪些共同點？","三位都面對寫作困境，而且似乎都把某些條件，當成開始寫之前必須先滿足的前提。"],["他們的經驗有哪些差異？","困境的來源不同：小安擔心被教授認為能力不足，小雨覺得文獻讀得不夠，小禾缺乏完整的寫作時間。"],["哪些情境，可能和這些差異有關？","小禾白天上班、晚上照顧小孩，這是很實際的生活限制，不能全部解釋成心理因素。"],["原本的想法需要調整嗎？","需要。如果只用「太追求完美」來解釋，就會忽略小禾的生活限制。"]];
+$('#b10qs').innerHTML=B10Q.map(([q,a],i)=>`<div><label for="b10t${i}">${i+1}. ${q}</label><textarea id="b10t${i}" rows="2" placeholder="寫一兩句就好"></textarea><details class="fold"><summary>看示範想法</summary><div class="ta">${a}</div></details></div>`).join('');
+$('#b10go').addEventListener('click',()=>$('#b10out').classList.remove('hide'));
+const B12F=[["候選主題名稱","從等待理想條件，到重新界定可行的開始"],["核心意義","受訪者如何重新理解寫作條件，或者調整自己在現有條件下可以採取的行動。"],["與研究問題的關係","幫助理解受訪者如何看待開始寫作需要具備的條件，以及如何重新理解這些條件。"],["包含的編碼或資料","允許不完美的開始（小安）、重新理解開始寫作的條件（小雨）、重新界定可行的寫作方式（小禾）"],["不符合或具有差異的資料","小禾的改變發生在工作與家庭的限制下，不能只用心理因素解釋；目前也不能說三位已經克服困難。"],["與其他主題的界線","主題一「被『還不能開始』的條件困住」談卡住的條件；這個主題談後來怎麼重新界定可行的開始。"],["下一步分析任務","回到完整資料，看看學姊、教授等支持資源如何參與他們的因應經驗，以及這些改變是否持續。"]];
+$('#b12f').innerHTML=B12F.map(([l],i)=>`<div class="idf"><label for="b12t${i}">${l}</label><textarea id="b12t${i}" rows="2" placeholder="${['先取一個暫時的名稱','這些資料共同呈現了什麼？','它幫我理解研究問題的哪一部分？','列出相關編碼、原話和出處','哪些經驗需要再檢視？','它和其他主題有什麼不同或關聯？','接下來我需要回頭看什麼？'][i]}"></textarea></div>`).join('');
+$('#b12ex').addEventListener('click',()=>{B12F.forEach(([,v],i)=>$('#b12t'+i).value=v);window.idSync&&idSync()});
+$('#b12clr').addEventListener('click',()=>{B12F.forEach((_,i)=>$('#b12t'+i).value='');window.idSync&&idSync()});
+copies.b12=()=>'候選主題身分證\n'+B12F.map(([l],i)=>l+'：'+$('#b12t'+i).value.trim()).join('\n');
+
+$('#b9pins').addEventListener('click',e=>{const b=e.target.closest('.pn');if(!b)return;$$('#b9pins .pn').forEach(x=>x.classList.toggle('on',x===b));$('#b9q').innerHTML='<b>「'+b.textContent+'」的原話：</b><br>'+b.dataset.q;$('#b9q').classList.remove('hide')});
+$('#b9hint').addEventListener('click',()=>{const b=$('#b9pins .pn');b.click();toast('點左邊任一張黃色便利貼，下面就會出現它的原話。')});
+
+/* ---------- Part 06 ---------- */
+function idSync(){const v=B12F.map((_,i)=>$('#b12t'+i).value.trim());$('#idchk').innerHTML=B12F.map(([l],i)=>`<div class="${v[i]?'ok':'no'}"><span>${v[i]?'✅':'⚠️'}</span><b>${l}</b><span>${v[i]?esc(v[i]):'尚未填寫：可以回頭補上目前的理解'}</span></div>`).join('');
+ const n=v.filter(Boolean).length;$('#idmsg').innerHTML=n===7?'<b>七格都寫了！</b>接著用下面的健檢表，再檢查一次。':!v[1]?`還有 ${7-n} 格空著。<b>「核心意義」最重要</b>：如果寫不出來，這個主題可能還只是一組相關內容的集合。`:`還有 ${7-n} 格空著，回 Part 05 補一補。`}
+window.idSync=idSync;$('#b12f').addEventListener('input',idSync);idSync();
+const B10F=["<b>先別刪。</b>只有一位不符合，不代表她的經驗不重要。小禾的生活限制，正好提醒我們原本的理解太簡單了。","<b>✓ 這樣很好！</b>小晴就是這樣做的：把理解修正成「研究生面對不同的心理、知識與生活限制，並逐漸重新界定在現有條件下可以採取的寫作行動」，也把這次的分析決策記錄下來。","<b>要小心。</b>小禾確實期待完整的寫作時間，但她同時有非常實際的工作與家庭責任。如果只用完美主義來解釋，就會忽略這些重要的脈絡。"];
+$('#b10opt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;$$('#b10opt button').forEach(x=>x.className=x===b?(k===1?'g':'r'):'');$('#b10fb').innerHTML=`<div class="fb ${k===1?'ok':'warn'}">${B10F[k]}</div>`});
+const B14=["我能清楚說明這個主題的核心意義。","這個主題與研究問題具有合理的關聯。","我能回到原始逐字稿找到支持主題的資料。","我已檢查主題內部資料的共同點及差異。","我沒有忽略與主題不一致的重要資料。","我能說明這個主題與其他主題的界線。","主題名稱和我對它的詮釋，都能回到目前的資料與脈絡說明。","我已記下重要的分析決策、修正理由，以及自己的觀點可能怎麼影響分析。"];const B14L=["已確認","需調整","待確認"];const b14s=B14.map(()=>2);
+function b14(){$('#b14list').innerHTML=B14.map((t,i)=>`<div class="hc"><span>${i+1}. ${t}</span><span class="s3">${B14L.map((l,k)=>`<button data-i="${i}" data-k="${k}" class="${b14s[i]===k?'on'+k:''}">${l}</button>`).join('')}</span></div>`).join('');[0,1,2].forEach(k=>$('#h'+k).textContent=b14s.filter(x=>x===k).length)}
+$('#b14list').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;b14s[b.dataset.i]=+b.dataset.k;b14()});b14();
+copies.b14=()=>'候選主題健檢結果\n'+B14.map((t,i)=>'['+B14L[b14s[i]]+'] '+t).join('\n');
+const B13=[["每一道訪談題目都變成一個主題","把訪談大綱直接當成分析結果","跨題目比較資料中的意義","把訪談大綱的六個面向（困境、理解、感受、行動、影響、變化）直接當成六個主題","訪談大綱是資料蒐集的規劃，不是研究結果；主題要從實際取得的資料慢慢發展出來"],
+["主題名稱只有一兩個名詞","尚未形成清楚的核心意義","試著寫出主題想說明的現象","「寫作困境」","「被『還不能開始』的條件困住」"],
+["主題有十幾個，彼此很像","主題界線不清楚","比較、合併或重新界定","「擔心被教授負面評價」「擔心暴露自身不足」「因擔心負面評價而不敢再次求助」三個都當成主題","它們其實是同一段話的不同編碼 → 收在一起，回到資料想想它們共同在說什麼"],
+["所有資料都硬塞進主題","過度追求完整分類","保留待分析資料及不同經驗","把學姊的分享、教授的建議，也硬塞進「研究生如何看待寫作困境」","先保留，記成值得繼續探索的方向：人際支持扮演什麼角色？"],
+["主題聽起來很深奧，卻找不到資料支持","過度詮釋","回到原始資料及分析紀錄","「研究生普遍具有完美主義人格」","回到小禾的原話「白天要上班，晚上還要照顧小孩」→ 修正成「研究生面對不同的心理、知識與生活限制」"],
+["只有一位受訪者提到，就直接刪除","將出現頻率等同研究重要性","評估其研究意義、情境及證據","只有小禾提到工作和照顧小孩 → 刪掉","保留：它讓主題能呈現不同的限制，也提醒我們別用單一原因解釋所有人"]];
+$('#b13list').innerHTML=B13.map(([s,p,d,b,a],i)=>`<div class="dx" id="dx${i}"><button aria-expanded="false" data-i="${i}">😣 ${s}</button><div class="bd hide"><div class="row3"><div style="background:var(--warnbg)"><b>可能的問題</b><br>${p}</div><div style="background:var(--okbg)"><b>可以先做什麼？</b><br>${d}</div></div><div class="row3" style="margin-top:10px"><div style="background:#f4eeee"><b>✗ 修改前</b><br>${b}</div><div style="background:var(--pinkbg)"><b>✓ 修改後</b><br>${a}</div></div></div></div>`).join('');
+$('#b13list').addEventListener('click',e=>{const b=e.target.closest('.dx>button');if(!b)return;const d=b.parentElement,on=d.classList.toggle('on');b.setAttribute('aria-expanded',on);d.querySelector('.bd').classList.toggle('hide',!on)});
+const TM={c:[50,50,"研究生如何理解並因應論文寫作過程中遇到的困難？","我的研究問題"],t:[[50,25,"被「還不能開始」的條件困住","主題一"],[50,75,"從等待理想條件，到重新界定可行的開始","主題二"]],s:[[[16,9,"對負面評價的擔憂（小安）"],[50,6,"對文獻準備程度的要求（小雨）"],[84,9,"實際的時間與生活限制（小禾）"]],[[16,91,"允許不完美的開始（小安）"],[50,94,"調整寫作與蒐集文獻的順序（小雨）"],[84,91,"利用零碎時間寫作（小禾）"]]],x:[86,50,"待探索：人際支持扮演什麼角色？"]};
+function d14(v){$$('#d14tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));const ex=v==='ex',ce=ex?'':' contenteditable="true"';
+ let ln='';TM.t.forEach(([x,y],i)=>{ln+=`<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="#e9849c" stroke-width=".6"/>`;TM.s[i].forEach(([sx,sy])=>ln+=`<line x1="${x}" y1="${y}" x2="${sx}" y2="${sy}" stroke="#e7cf86" stroke-width=".5" stroke-dasharray="1.5 1"/>`)});
+ ln+=`<line x1="50" y1="50" x2="${TM.x[0]}" y2="${TM.x[1]}" stroke="#2f78a6" stroke-width=".4" stroke-dasharray="1.5 1.2"/>`;
+ $('#tmap').innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ln}</svg><div class="nd c" style="left:50%;top:50%"><span${ce} data-ph="${TM.c[3]}">${ex?TM.c[2]:''}</span></div>`+TM.t.map(([x,y,t,ph],i)=>`<div class="nd th" style="left:${x}%;top:${y}%"${ce} data-ph="${ph}">${ex?t:''}</div>`+TM.s[i].map(([sx,sy,st])=>`<div class="nd sb" style="left:${sx}%;top:${sy}%"${ce} data-ph="子主題">${ex?st:''}</div>`).join('')).join('')+`<div class="nd xb" style="left:${TM.x[0]}%;top:${TM.x[1]}%"${ce} data-ph="待探索的方向">${ex?TM.x[2]:''}</div>`}
+$('#d14tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)d14(b.dataset.v)});d14('ex');
+copies.d14=()=>{const th=$$('#tmap .th'),sb=$$('#tmap .sb');return '研究問題：'+$('#tmap .c span').textContent.trim()+'\n'+th.map((t,i)=>`主題${'一二'[i]}：${t.textContent.trim()}\n`+[0,1,2].map(j=>`  ・${sb[i*3+j].textContent.trim()}`).join('\n')).join('\n')+'\n待探索：'+$('#tmap .xb').textContent.trim()};
+
+/* ---------- 結尾 ---------- */
+function pick(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;$$(id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(+b.dataset.i)})}
+pick('#c5list',i=>{$('#c5out').innerHTML=[`<div class="fb ok"><b>好選擇！</b>找到不一樣的聲音也別緊張，它會讓主題更細緻。</div><button class="go up" data-go="b10b" data-from="結尾・卡住時的下一步">複習 Part 06：遇到反例怎麼辦</button>`,`<div class="fb ok"><b>好選擇！</b>每段原話都記下受訪者代碼和頁碼，寫第四章時就不用再翻。</div><button class="go up" data-go="a7" data-from="結尾・卡住時的下一步">打開 Part 04 分組表（有「代表原話」欄）</button>`,`<div class="fb ok"><b>好選擇！</b>問老師不是丟臉，是讓分析更站得住。可以直接複製這句話：</div><button class="btn" data-copy="c5ask">📋 複製「問老師」的訊息</button>`][i]});
+copies.c5ask='老師好，我在分析逐字稿時，把下面這 5 個標籤放在同一堆，但一直取不出名字：\n1. \n2. \n3. \n4. \n5. \n想請教老師：這些放在一起會不會太寬？謝謝老師！';
+const A10=[["今天只挑一小段有完整脈絡的逐字稿，練習初步編碼","u3","Part 03：編碼怎麼寫"],["今天只把現有的標籤分堆","u4","Part 04：把編碼分堆"],["跟著 90 分鐘計時清單，只處理一份逐字稿","d5","Part 01：90 分鐘計時清單"]];
+$('#a10list').addEventListener('click',()=>{$$('#c5list button').forEach(x=>x.classList.remove('on'));$('#c5out').innerHTML=''},true);
+$('#c5list').addEventListener('click',()=>{$$('#a10list button').forEach(x=>x.classList.remove('on'));$('#a10out').innerHTML=''},true);
+pick('#a10list',i=>{const d=new Date(),t=(d.getMonth()+1)+'/'+d.getDate();$('#a10out').innerHTML=`<div class="acard"><div class="tl">🎯 我的下一步行動卡｜${t}</div><div class="big">${A10[i][0]}</div><div style="color:var(--soft)">90 分鐘以內，做完就好。</div><button class="btn" data-copy="a10">📋 複製行動卡</button><button class="go up" data-go="${A10[i][1]}" data-from="結尾・下一步行動卡">先複習 ${A10[i][2]}</button></div>`;copies.a10='我的下一步行動卡（'+t+'）\n'+A10[i][0]+'\n90 分鐘以內，做完就好。'});
+let d19t=null,d19l=900;
+$('#d19t').addEventListener('click',()=>{if(d19t){clearInterval(d19t);d19t=null;$('#d19t').textContent='▶ 繼續';return}$('#d19t').textContent='⏸ 暫停';d19t=setInterval(()=>{d19l--;$('#d19clock').textContent=fmt(Math.max(0,d19l));if(d19l<=0){clearInterval(d19t);d19t=null;$('#d19t').textContent='▶ 再來 15:00';d19l=900;toast('⏰ 15 分鐘到了！做完就打卡吧。')}},1000)});
+$('#d19ck').addEventListener('click',()=>{const on=$('#d19ck').classList.toggle('on');$('#d19ck .box').textContent=on?'✓':'';$('#d19out').classList.toggle('hide',!on);if(on){toast('🎉 打卡成功！今天辛苦了。');$('#d19out').scrollIntoView({block:'nearest'})}});
+
+/* ---------- 重來按鈕 ---------- */
+const R={
+d1:()=>{$$('#d1brs .d1c').forEach(x=>x.classList.remove('on'));$$('#a1opts button').forEach(b=>{b.classList.remove('on');b.querySelector('.box').textContent=''});a1();$$('#b4lad button').forEach(x=>x.classList.remove('on'));$('#b4out').innerHTML=''},
+d2:()=>{pinAt=0;drawMtn()},
+b2:()=>{$$('#cyc .ph rect').forEach(r=>{r.setAttribute('fill','#fffaf3');r.nextElementSibling.setAttribute('fill','#4a2e24')});$('#b2msg').innerHTML='<b>點一站試試看</b>　例如「4 檢視與修正主題」。'},
+b3:()=>{$$('#b3chips .chip').forEach(c=>c.classList.remove('on'));$$('#b3tab tbody tr').forEach(t=>t.classList.remove('on'));$('#b3out').innerHTML=''},
+b16:()=>{b16stop();b16run=-1;b16d.fill(false);$('#b16clock').textContent='--:--';b16draw()},
+d3:()=>{$('#floatnote').classList.add('hide');d3sync()},
+b5:()=>{b5i=0;b5()},
+a2:()=>{a2s.forEach(r=>{r[0]=r[1]=false});$$('#a2docs input').forEach(i=>i.value='');a2();$('#a2pop').classList.add('hide');a3('ex')},
+d5:()=>d5r.reset(),
+c2:()=>{$$('#c2list button').forEach(b=>{b.classList.remove('on');b.querySelector('.box').textContent=''});$('#c2done').classList.add('hide')},
+b6:()=>b6reset(),
+a4a:()=>{a4aOpen.fill(false);a4aR()},
+b11:()=>wsInit('ws1',2),
+a4b:()=>{a4bOpen.fill(false);a4bR()},
+d6:()=>$$('#cvrows .cvr').forEach(r=>{r.classList.remove('on');r.querySelector('.cw').classList.add('hide')}),
+d7:()=>{d7i=0;d7f=false;d7ans.fill('');a5ans.fill('');$$('#a5ck button').forEach(b=>{b.classList.remove('on');b.querySelector('.box').textContent=''});d7R()},
+
+b11b:()=>wsInit('ws2',4),
+d9:()=>{$$('#d9s .d9s').forEach(x=>x.classList.remove('on'));$('#d9msg').textContent='點上面任一步，看看在做什麼。'},
+a6:()=>{a6stop();a6i=0;a6()},
+b8:()=>{b8init();d12reset();wtab('1')},
+a7:()=>{a7('ex');$$('#a7ck button').forEach(b=>{b.classList.remove('on');b.querySelector('.box').textContent=''});$('#a7ok').classList.add('hide')},
+d10:()=>{c4a.fill(null);c4();c4pi=0;c4pair();$('#c4quiz').classList.add('hide')},
+b9:()=>{$$('#b9pins .pn').forEach(x=>x.classList.remove('on'));$('#b9q').classList.add('hide')},
+b10:()=>$('#b10out').classList.add('hide'),
+b12:()=>idSync(),
+b10b:()=>{$$('#b10opt button').forEach(x=>x.className='');$('#b10fb').innerHTML=''},
+b14:()=>{b14s.fill(2);b14()},
+b13:()=>$$('#b13list .dx').forEach(d=>{d.classList.remove('on');d.querySelector('button').setAttribute('aria-expanded','false');d.querySelector('.bd').classList.add('hide')}),
+d14:()=>d14('ex'),
+a10:()=>{$$('#a10list button,#c5list button').forEach(x=>x.classList.remove('on'));$('#a10out').innerHTML='';$('#c5out').innerHTML=''},
+d19:()=>{clearInterval(d19t);d19t=null;d19l=900;$('#d19clock').textContent='15:00';$('#d19t').textContent='▶ 開始 15:00';$('#d19ck').classList.remove('on');$('#d19ck .box').textContent='';$('#d19out').classList.add('hide')}};
+// 已經有自己的重來鈕、或沒有可重來狀態的做法，不另外加
+const noBtn=['d2','b2','d3b','d9','a6','b8','b9','b12','b12b','d20'];
+function resetAct(a){a.querySelectorAll('textarea,input[type=text]').forEach(e=>e.value=e.defaultValue);a.querySelectorAll('details').forEach(d=>d.open=false);(R[a.id]||(()=>{}))()}
+$$('.act').forEach(a=>{if(noBtn.includes(a.id)||!R[a.id])return;const h=a.querySelector('h3,.mission')||a.firstElementChild;h.insertAdjacentHTML('beforebegin','<button class="rst" title="清掉這個做法，從頭再試一次">↺ 重來</button>')});
+document.addEventListener('click',e=>{const b=e.target.closest('.rst');if(!b)return;resetAct(b.closest('.act'));toast('↺ 已經重來，可以再試一次！')});
+let allT=null;
+$('#resetAll').addEventListener('click',()=>{const b=$('#resetAll');
+  if(!allT){b.textContent='再按一次，確定全部重來';b.classList.add('sure');allT=setTimeout(()=>{allT=null;b.textContent='↺ 全部重來';b.classList.remove('sure')},3500);return}
+  clearTimeout(allT);allT=null;b.textContent='↺ 全部重來';b.classList.remove('sure');
+  $$('.act').forEach(resetAct);idSync();$('#back').classList.add('hide');$$('.arrived').forEach(x=>x.remove());window.scrollTo(0,0);toast('↺ 整頁都重來了，從開頭再玩一次吧！')});
+
+/*JS-END*/
+
+
+
+
+
+
+
+
+}
+</script>
+</body>
+</html>
