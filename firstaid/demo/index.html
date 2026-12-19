@@ -430,6 +430,7 @@ table.t td{border-top:1px solid var(--line);padding:10px;vertical-align:top}
 .rules ul{margin:4px 0 0;padding-left:22px}
 .doc{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px;background:#fffdf8}
 .doc input{flex:1 1 200px;width:auto}
+.docq{flex:1 1 100%;background:#fff;border:2px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:17px;line-height:1.9}.docq small{display:block;color:var(--soft);font-size:14px;line-height:1.5}.docq:empty{display:none}
 .ck2{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:none;border:0;font-size:18px;min-height:44px}
 .ck2.on .box{background:var(--ok);border-color:var(--ok)}
 .stp{display:inline-block;background:var(--ink);color:#fff;border-radius:10px;padding:4px 14px;font-size:18px;margin:4px 0 10px}
@@ -441,7 +442,7 @@ table.t td{border-top:1px solid var(--line);padding:10px;vertical-align:top}
     <p class="hint" style="margin:0 0 8px">先對資料有感覺，不要急著 Coding。讀完記下四格印象。</p>
     <div class="pinline" id="a2pin"></div>
     <div class="stp">步驟 1｜挑兩份，讀完就打勾</div>
-    <b>挑兩份：和研究問題有關、內容較完整，或讓你好奇的</b><div class="hint" style="margin:4px 0 0">先用小晴的受訪者練習，已經幫你填好小安和小禾兩份；要換成自己的逐字稿，直接改名字就好。</div>
+    <b>挑兩份：和研究問題有關、內容較完整，或讓你好奇的</b><div class="hint" style="margin:4px 0 0">先用小晴的受訪者練習，已經幫你放好小安和小禾的逐字稿，讀完就打勾；要換成自己的逐字稿，直接改名字就好。</div>
     <div class="bar"><i id="a2bar"></i></div>
     <div id="a2docs"></div>
     <details class="fold"><summary>展開小提示：第一遍可以做什麼／先不要做什麼</summary>
@@ -1533,9 +1534,12 @@ $('#a3tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(
 copies.a3=()=>A3.map(([,h,q],i)=>h.replace(/^\S+ /,'')+'（'+q+'）：'+(($('#a3t'+i)||{}).value||'')).join('\n');
 // A2
 const a2s=[[false,false],[false,false]];
-function a2(){$('#a2docs').innerHTML=a2s.map((r,i)=>`<div class="doc"><b>${i?'②':'①'}</b><input type="text" id="a2n${i}" placeholder="逐字稿名稱，例如 ${i?'小禾（P03）':'小安（P01）'}" aria-label="第${i+1}份逐字稿名稱" value="${(($('#a2n'+i)||{value:['小安（P01）','小禾（P03）'][i]}).value||'').replace(/"/g,'&quot;')}"><button class="go up" data-go="ppl" data-from="Part 01・只讀不編任務" style="margin:0">看這份逐字稿</button><button class="ck2 ${r[0]?'on':''}" data-r="${i}" data-c="0"><span class="box">${r[0]?'✓':''}</span>讀完了</button><button class="ck2 ${r[1]?'on':''}" data-r="${i}" data-c="1"><span class="box">${r[1]?'✓':''}</span>四格備忘寫好了</button></div>`).join('');
+const A2T={"小安": "「每次跟教授 Meeting 完，我還是不知道怎麼修改。可是我不敢再去問，怕教授覺得我怎麼連這個都不懂。後來學姊跟我說，她以前也是先寫出一個很爛的版本，再慢慢修改。我才發現，好像不用一開始就寫得那麼好。」", "小雨": "「我一直覺得自己讀的文獻還不夠多，所以每天都在找新的文章。可是找了兩個月，還是沒有開始寫。後來我試著先把目前知道的東西寫下來，再去找缺少的文獻，才發現原來我已經可以開始了。」", "小禾": "「我白天要上班，晚上還要照顧小孩。我一直想等到有完整的三個小時再寫論文，可是根本等不到。後來教授跟我說，每天能寫一小段也可以。我才開始利用零碎的時間，一點一點完成。」"};
+function a2q(i){const v=(($('#a2n'+i)||{value:['小安（P01）','小禾（P03）'][i]}).value||'');const k=Object.keys(A2T).find(k=>v.includes(k));return `<div class="docq" id="a2q${i}">${k?'<small>📄 '+k+'的逐字稿（虛構教學案例）</small>'+A2T[k]:''}</div>`}
+function a2(){$('#a2docs').innerHTML=a2s.map((r,i)=>`<div class="doc"><b>${i?'②':'①'}</b><input type="text" id="a2n${i}" placeholder="逐字稿名稱，例如 ${i?'小禾（P03）':'小安（P01）'}" aria-label="第${i+1}份逐字稿名稱" value="${(($('#a2n'+i)||{value:['小安（P01）','小禾（P03）'][i]}).value||'').replace(/"/g,'&quot;')}"><button class="ck2 ${r[0]?'on':''}" data-r="${i}" data-c="0"><span class="box">${r[0]?'✓':''}</span>讀完了</button><button class="ck2 ${r[1]?'on':''}" data-r="${i}" data-c="1"><span class="box">${r[1]?'✓':''}</span>四格備忘寫好了</button>${a2q(i)}</div>`).join('');
   const n=a2s.flat().filter(Boolean).length;$('#a2bar').style.width=(n/4*100)+'%';$('#a2done').classList.toggle('hide',n<4)}
 $('#a2docs').addEventListener('click',e=>{const b=e.target.closest('.ck2');if(!b)return;a2s[b.dataset.r][b.dataset.c]=!a2s[b.dataset.r][b.dataset.c];a2()});
+$('#a2docs').addEventListener('input',e=>{const m=(e.target.id||'').match(/^a2n(\d)$/);if(m)$('#a2q'+m[1]).outerHTML=a2q(+m[1])});
 $('#a2urge').addEventListener('click',()=>$('#a2pop').classList.toggle('hide'));a2();d3sync();
 // D5
 const d5r=timerList($('#d5list'),$('#d5cnt'),$('#d5clock'),[[20,"👀 從頭讀一遍，不標任何東西，只寫第一印象（3～5 句）",'可以直接用 <button class="go up" data-go="a3" data-from="Part 01・90 分鐘計時清單">四格備忘</button>'],[40,"✏️ 第二遍：把跟研究問題有關的句子畫起來，旁邊寫一個短標籤","對照你的便利貼：這段跟研究問題有關嗎？"],[15,"📋 把今天的標籤抄進代碼表",'<button class="go" data-go="b11b" data-from="Part 01・90 分鐘計時清單">打開分析工作單（Part 03）</button>'],[15,"📝 寫一段分析備忘錄","這位受訪者最讓我在意的是什麼？哪裡讓我意外？"]],(all)=>$('#d5done').classList.toggle('hide',!all));
