@@ -617,13 +617,6 @@ table.t td{border-top:1px solid var(--line);padding:10px;vertical-align:top}
 .ws5 tr.addr td{color:var(--soft);cursor:pointer;background:#fffdf8}
 .ws5 tr.addr td:first-child::before{content:"＋ "}
 </style>
-<div class="act" id="b11">
-  <span class="code">B11 可直接複製的質性分析工作單（Part 02：先填資料來源）</span>
-  <div class="wsh"><div><h3>📋 可直接複製的質性分析工作單</h3><p class="hint" style="margin:0 0 10px">這一步先填前兩欄：資料從哪裡來、原話是什麼。黃色格子可以直接點進去打字。<b>位置一定要記清楚</b>，之後寫結果找引文時，你會很感謝現在的自己。</p></div>
-  <div class="wsb" data-ws="ws1"><button data-to="Excel">📋 複製到 Excel</button><button data-to="Google 試算表">複製到 Google 試算表</button><button data-to="Notion">複製到 Notion</button></div></div>
-  <div class="scroll"><table class="t ws5" id="ws1"></table></div>
-  <p class="hint" style="margin:8px 0 0;text-align:right">點了複製 → 跳出提示，貼上就能用</p>
-</div>
 </div></section>
 
 <!-- ============ Part 03 ============ -->
@@ -777,9 +770,9 @@ span.x{background:#e46a6a}span.ok{background:var(--ok)}
 .ws5 tr.addr td:first-child::before{content:"＋ "}
 </style>
 <div class="act" id="b11b">
-  <span class="code">B11 可直接複製的質性分析工作單（Part 03：加上編碼和備忘錄）</span>
-  <div class="wsh"><div><h3>📋 可直接複製的質性分析工作單</h3><p class="hint" style="margin:0 0 10px">接著填「初始編碼」和「研究者備忘錄」。備忘錄記下你當下的疑問和想法，之後才會記得自己為什麼這樣分析。</p></div>
-  <div class="wsb" data-ws="ws2"><button data-to="Excel">📋 複製到 Excel</button><button data-to="Google 試算表">複製到 Google 試算表</button><button data-to="Notion">複製到 Notion</button></div></div>
+  <span class="code">B11 分析工作單</span>
+  <div class="wsh"><div><h3>📋 我的分析工作單：一句話記一列</h3><p class="hint" style="margin:0 0 10px">先記下這句話是誰說的、在哪裡，貼上原話，再寫你的編碼和當下的想法。上面兩列是小晴的範例，<b>黃色那一列直接點進去打字</b>。出處一定要記清楚，之後寫結果找引文時，你會很感謝現在的自己。</p></div>
+  <div class="wsb" data-ws="ws2"><button data-to="Excel、Google 試算表或 Notion">📋 複製這張表</button></div></div>
   <div class="scroll"><table class="t ws5" id="ws2"></table></div>
   <p class="hint" style="margin:8px 0 0;text-align:right">點了複製 → 跳出提示，貼上就能用</p>
 </div>
@@ -1545,7 +1538,7 @@ function a2(){$('#a2docs').innerHTML=a2s.map((r,i)=>`<div class="doc"><b>${i?'�
 $('#a2docs').addEventListener('click',e=>{const b=e.target.closest('.ck2');if(!b)return;a2s[b.dataset.r][b.dataset.c]=!a2s[b.dataset.r][b.dataset.c];a2()});
 $('#a2urge').addEventListener('click',()=>$('#a2pop').classList.toggle('hide'));a2();d3sync();
 // D5
-const d5r=timerList($('#d5list'),$('#d5cnt'),$('#d5clock'),[[20,"👀 從頭讀一遍，不標任何東西，只寫第一印象（3～5 句）",'可以直接用 <button class="go up" data-go="a3" data-from="Part 01・90 分鐘計時清單">四格備忘</button>'],[40,"✏️ 第二遍：把跟研究問題有關的句子畫起來，旁邊寫一個短標籤","對照你的便利貼：這段跟研究問題有關嗎？"],[15,"📋 把今天的標籤抄進代碼表",'<button class="go" data-go="b11" data-from="Part 01・90 分鐘計時清單">打開分析工作單（Part 02）</button>'],[15,"📝 寫一段分析備忘錄","這位受訪者最讓我在意的是什麼？哪裡讓我意外？"]],(all)=>$('#d5done').classList.toggle('hide',!all));
+const d5r=timerList($('#d5list'),$('#d5cnt'),$('#d5clock'),[[20,"👀 從頭讀一遍，不標任何東西，只寫第一印象（3～5 句）",'可以直接用 <button class="go up" data-go="a3" data-from="Part 01・90 分鐘計時清單">四格備忘</button>'],[40,"✏️ 第二遍：把跟研究問題有關的句子畫起來，旁邊寫一個短標籤","對照你的便利貼：這段跟研究問題有關嗎？"],[15,"📋 把今天的標籤抄進代碼表",'<button class="go" data-go="b11b" data-from="Part 01・90 分鐘計時清單">打開分析工作單（Part 03）</button>'],[15,"📝 寫一段分析備忘錄","這位受訪者最讓我在意的是什麼？哪裡讓我意外？"]],(all)=>$('#d5done').classList.toggle('hide',!all));
 
 /* ---------- Part 02 ---------- */
 $('#c2list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');b.querySelector('.box').textContent=b.classList.contains('on')?'✓':'';$('#c2done').classList.toggle('hide',$$('#c2list .on').length<3)});
@@ -1563,14 +1556,13 @@ const a4aOpen=LINES.map(()=>false);
 function a4aR(){$('#a4alist').innerHTML=LINES.map((l,i)=>{const o=a4aOpen[i];return `<div class="a4row ${o?(l[2]?'open':'skip'):''}"><button class="lft" data-i="${i}"><span class="pl">▶</span><span><small>${l[0]}</small>${l[1]}</span>${o?'':'<span class="tap">點我 ▾</span>'}</button><div class="rgt">${o?`<div class="res ${l[2]?'mk':'sk'}"><b>${l[2]?'✓ 要標':'✗ 跳過'}</b>　${l[3]}</div>`:'<span class="wait">點左邊那一行，這裡會出現老師的判斷</span>'}</div></div>`}).join('');
  const n=a4aOpen.filter(Boolean).length;$('#a4abar').style.width=(n/LINES.length*100)+'%';$('#a4acnt').textContent=`已點開 ${n}／${LINES.length}`;$('#a4aok').classList.toggle('hide',n<LINES.length)}
 $('#a4alist').addEventListener('click',e=>{const b=e.target.closest('.lft');if(!b)return;a4aOpen[b.dataset.i]=true;a4aR()});a4aR();
-const WSH=["資料來源與位置","原始逐字稿","初始編碼","研究者備忘錄","暫定類別"];
-const WSR=[["小安（P01）逐字稿第 2 句","可是我不敢再去問，怕教授覺得我怎麼連這個都不懂。","擔心暴露自身不足","不是說小安的能力真的不足，而是他擔心被這樣看待。","（小晴不先建類別）"],["小安（P01）逐字稿第 4 句","我才發現，好像不用一開始就寫得那麼好。","允許不完美的開始","他對初稿品質的期待開始改變；目前還不能說他已經完成初稿。","（小晴不先建類別）"]];
-function wsInit(id,upto){const el=$('#'+id);el.innerHTML='<thead><tr>'+WSH.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+WSR.map(r=>'<tr>'+r.map((c,j)=>j<upto||j===4?`<td>${c}</td>`:'<td class="later">Part 03 再填</td>').join('')+'</tr>').join('')+'<tr class="addr"><td colspan="5">新增一列</td></tr></tbody>'}
+const WSH=["這句話出自哪裡","原話","初始編碼","我的想法（研究者備忘錄）"];
+const WSR=[["範例｜小安（P01）節錄第 2 句","可是我不敢再去問，怕教授覺得我怎麼連這個都不懂。","擔心暴露自身不足","不是說小安的能力真的不足，而是他擔心被這樣看待。"],["範例｜小安（P01）節錄第 4 句","我才發現，好像不用一開始就寫得那麼好。","允許不完美的開始","他對初稿品質的期待開始改變；目前還不能說他已經完成初稿。"]];
+function wsInit(id,upto){const el=$('#'+id);el.innerHTML='<thead><tr>'+WSH.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+WSR.map(r=>'<tr style="color:var(--soft)">'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'<tr>'+WSH.map(h=>`<td contenteditable="true" aria-label="${h}"></td>`).join('')+'</tr><tr class="addr"><td colspan="4">新增一列</td></tr></tbody>'}
 function wsRows(id){return [WSH,...[...$('#'+id+' tbody').rows].filter(r=>!r.classList.contains('addr')).map(r=>[...r.cells].map(c=>c.classList.contains('later')?'':c.textContent.trim()))].map(r=>r.join('\t')).join('\n')}
 document.addEventListener('click',e=>{const a=e.target.closest('.ws5 tr.addr');if(a){a.insertAdjacentHTML('beforebegin','<tr>'+WSH.map(h=>`<td contenteditable="true" aria-label="${h}"></td>`).join('')+'</tr>');a.previousElementSibling.cells[0].focus();return}
  const b=e.target.closest('.wsb button');if(!b)return;const box=b.parentElement,txt=wsRows(box.dataset.ws);
  (async()=>{let ok=true;try{await navigator.clipboard.writeText(txt)}catch(er){ok=false}box.querySelectorAll('.ctoast').forEach(x=>x.remove());box.insertAdjacentHTML('beforeend',`<div class="ctoast">${ok?'✅ 已複製！貼到 '+b.dataset.to+' 就能用':'這個視窗不能直接複製，正式版會提供複製'}</div>`);setTimeout(()=>box.querySelectorAll('.ctoast').forEach(x=>x.remove()),2600)})()});
-wsInit('ws1',2);
 
 
 /* ---------- Part 03 ---------- */
