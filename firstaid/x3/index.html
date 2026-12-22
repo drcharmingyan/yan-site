@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fbf1e4;--card:#fffaf3;--ink:#4a2e24;--soft:#8a6a5c;--pink:#e9849c;--pinkbg:#fde3e9;--line:#ead8c6;--blue:#2f78a6;--bluebg:#e6f1f9;--ok:#3f8f6a;--okbg:#e3f4ea;--warn:#a86a12;--warnbg:#fff1d9;--yel:#ffe9a8}
+:root{color-scheme:light;--bg:#f7f3ec;--card:#fdfbf8;--ink:#4a2e24;--soft:#8a6a5c;--pink:#dfa3b1;--btn:#c04c6d;--pinkbg:#fde3e9;--line:#e0d8ce;--blue:#2f78a6;--bluebg:#e6f1f9;--ok:#3f8f6a;--okbg:#e3f4ea;--warn:#a86a12;--warnbg:#fff1d9;--yel:#ffe9a8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "jf open 粉圓","jf-openhuninn-2.0","Huninn","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
@@ -18,7 +18,7 @@ textarea:focus,input:focus,select:focus,button:focus-visible,[tabindex]:focus-vi
 .wrap{max-width:1180px;margin:auto;padding:0 18px}
 .btn{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--card);border:0;border-radius:14px;padding:10px 18px;min-height:46px;font-size:17px;cursor:pointer;margin:6px 8px 0 0;text-align:left}
 .btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
-.btn.pink{background:var(--pink)}
+.btn.pink{background:var(--btn);color:#fff}
 .btn:disabled{opacity:.45;cursor:default}
 .go{display:inline-flex;align-items:center;gap:6px;background:var(--bluebg);color:var(--blue);border:2px solid #b7d5ea;border-radius:14px;padding:8px 16px;min-height:46px;font-size:17px;cursor:pointer;margin:6px 8px 0 0;text-align:left}
 .go::after{content:"→";font-weight:700}
@@ -26,7 +26,7 @@ textarea:focus,input:focus,select:focus,button:focus-visible,[tabindex]:focus-vi
 .soon::after{content:"↗"}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.tag[style*="--warn"]{color:#fff}</style>
 </head>
 <body>
 
@@ -44,7 +44,7 @@ nav.toc{position:sticky;top:0;z-index:20;background:var(--pinkbg);border-bottom:
 nav.toc .wrap{display:flex;gap:8px;align-items:center;padding:10px 18px}
 #toc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;flex:1;padding:2px}
 #toc button{flex:none;display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 14px;color:var(--ink);font-size:16px;white-space:nowrap;cursor:pointer;min-height:42px}
-#toc button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+#toc button.on{background:#f8cbd6;border-color:#cf8c9d;color:var(--ink);font-weight:700}
 .tool{flex:none;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:6px 14px;min-height:42px;cursor:pointer;font-size:16px}
 .tool.gh{background:#fff;color:var(--ink);border:2px solid var(--ink)}
 @media(max-width:640px){.tool .t{display:none}}
@@ -69,14 +69,14 @@ main{padding:10px 0 130px}
 .unit.on{display:block}
 body.all .unit{display:block;border-bottom:3px dotted var(--line)}
 .uhead{display:flex;gap:16px;align-items:center;margin-bottom:6px}
-.uicon{flex:none;width:64px;height:64px;border-radius:20px;background:var(--pink);display:grid;place-items:center;font-size:34px}
-.ulab{color:var(--pink);font-size:18px;font-weight:700}
+.uicon{flex:none;width:64px;height:64px;border-radius:20px;background:var(--pinkbg);display:grid;place-items:center;font-size:34px}
+.ulab{color:var(--ink);font-size:18px;font-weight:700}
 .uhead h2{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.25}
 .ulead{color:var(--soft);font-size:19px;margin:6px 0 20px}
 .act{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px;margin:22px 0;position:relative}
 .act h3{margin:0 0 4px;font-size:25px;line-height:1.35}
 .act .hint{color:var(--soft);margin:0 0 16px;font-size:17px}
-.tag{display:inline-block;background:var(--pink);color:#fff;font-size:17px;padding:4px 14px;border-radius:999px;margin-bottom:10px}
+.tag{display:inline-block;background:var(--pinkbg);color:var(--ink);font-size:17px;padding:4px 14px;border-radius:999px;margin-bottom:10px}
 .fb{border-radius:16px;padding:14px 18px;margin-top:14px;font-size:18px}
 .fb.ok{background:var(--okbg)}.fb.ok b{color:var(--ok)}
 .fb.warn{background:var(--warnbg)}.fb.warn b{color:var(--warn)}
@@ -117,15 +117,15 @@ body.all .pager{display:none}
 <style>
 .d1q{display:flex;gap:12px;align-items:center;border:2.5px dashed #e7b9c4;border-radius:20px;padding:12px 18px;background:#fff;font-size:21px;margin-bottom:14px}
 .d1q .qi{font-size:34px}
-.d1q b{color:var(--pink);display:block;font-size:19px}
+.d1q b{color:var(--ink);display:block;font-size:19px}
 .d1g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
 .d1c{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:#fff;border:2.5px dashed #efc3cd;border-radius:22px;padding:18px 16px 12px;cursor:pointer;font:inherit;color:inherit}
 .d1c:hover{border-color:var(--pink)}
 .d1c.on{border-style:solid;border-color:var(--pink);background:#fff7f9;box-shadow:0 0 0 4px #fde3e9}
-.d1c .lt{position:absolute;top:-14px;left:-10px;width:46px;height:46px;border-radius:50%;background:var(--pink);color:#fff;font-size:26px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 0 #c96a80}
+.d1c .lt{position:absolute;top:-14px;left:-10px;width:46px;height:46px;border-radius:50%;background:var(--pinkbg);color:var(--ink);font-size:26px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 0 #e9c3cc}
 .d1c .ic{font-size:56px;text-align:center;line-height:1}
 .d1c .tx{font-size:21px;font-weight:700;line-height:1.4}
-.d1c .pill{display:table;margin-top:8px;background:var(--pink);color:#fff;border-radius:999px;padding:5px 14px;font-size:16px;font-weight:700}
+.d1c .pill{display:table;margin-top:8px;background:var(--pinkbg);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:16px;font-weight:700}
 .d1c .get{display:block;margin-top:6px;font-size:15px;color:var(--soft)}
 .d1c .get em{font-style:normal;color:var(--blue);font-weight:700}
 .d1c .jp{grid-column:1/-1;text-align:right;color:var(--soft);font-size:15px}
@@ -165,9 +165,9 @@ body.all .pager{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
 .chip{border:2.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:16px;background:#fff;cursor:pointer;min-height:44px}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chip.me::after{content:"本卡示範";margin-left:6px;font-size:13px;background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px}
+.chip.me::after{content:"本卡示範";margin-left:6px;font-size:13px;background:var(--pinkbg);color:var(--ink);border-radius:999px;padding:1px 8px}
 .story{background:#fff;border:2.5px solid var(--pink);border-radius:18px;padding:16px 18px;margin-top:14px}
-.story h4{margin:0 0 6px;font-size:19px;color:var(--pink)}
+.story h4{margin:0 0 6px;font-size:19px;color:var(--ink)}
 .story p{margin:0 0 10px;font-size:17px}
 </style>
 <section class="unit" id="p1" data-n="1">
@@ -217,7 +217,7 @@ body.all .pager{display:none}
 .memo{margin-top:14px;background:var(--yel);border-radius:4px;padding:14px 18px;box-shadow:3px 4px 0 #e7cf86;transform:rotate(.6deg)}
 .memo textarea{background:#fffbea;border-color:#efdc9a}
 #floatnote{position:fixed;left:16px;bottom:16px;z-index:45;max-width:min(80vw,300px);background:#fff7d1;border-radius:6px;box-shadow:3px 5px 14px #0003;padding:14px 16px 12px;font-size:16px;line-height:1.5;transform:rotate(-1.5deg)}
-#floatnote b{display:block;color:var(--pink);font-size:15px}
+#floatnote b{display:block;color:var(--ink);font-size:15px}
 #floatnote button{position:absolute;top:2px;right:6px;background:none;border:0;font-size:20px;cursor:pointer;color:var(--soft);min-width:36px;min-height:36px}
 </style>
 <section class="unit" id="p2" data-n="2">
@@ -277,7 +277,7 @@ body.all .pager{display:none}
 .cvh div{border-radius:14px 14px 0 0;padding:8px}
 .cvr{display:grid;grid-template-columns:44px minmax(0,1.5fr) 26px minmax(0,.7fr) 26px minmax(0,1fr);gap:8px;align-items:center;width:100%;background:none;border:0;border-top:2px dashed var(--line);padding:12px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .cvr:hover .cq,.cvr.on .cq{border-color:var(--pink)}
-.cvr .no{width:38px;height:38px;border-radius:50%;background:#fde9ec;display:grid;place-items:center;font-weight:700;color:var(--pink)}
+.cvr .no{width:38px;height:38px;border-radius:50%;background:#fde9ec;display:grid;place-items:center;font-weight:700;color:var(--ink)}
 .cvr .cq{background:#fff7ec;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:18px}
 .cvr .cq small{display:block;color:var(--soft);font-size:14px}
 .cvr .ca{text-align:center;font-size:22px;color:var(--soft)}
@@ -386,8 +386,8 @@ span.x{background:#e46a6a}span.ok{background:var(--ok)}
 <style>
 .steps5{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .steps5 span{border-radius:999px;padding:6px 14px;font-size:17px;border:2px solid var(--line);background:#fff}
-.steps5 span.on{background:var(--pink);border-color:var(--pink);color:#fff}
-.steps5 span.dn{background:var(--pinkbg);color:var(--pink);border-color:#f6c3cf}
+.steps5 span.on{background:var(--pinkbg);border-color:var(--pink);color:var(--ink)}
+.steps5 span.dn{background:var(--pinkbg);color:var(--ink);border-color:#f6c3cf}
 .quote{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 18px;font-size:18px;line-height:1.9;max-height:360px;overflow:auto}
 .quote p{margin:4px 0;transition:opacity .4s}.quote p.dim{opacity:.18}
 .task{border:2.5px solid var(--line);border-radius:18px;padding:16px;background:#fff}
@@ -398,10 +398,10 @@ span.x{background:#e46a6a}span.ok{background:var(--ok)}
 .ti{display:grid;grid-template-columns:34px 70px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.45}
 .ti:last-child{border:0}
 .ti .box{cursor:pointer}
-.ti .min{color:var(--pink);font-weight:700}
+.ti .min{color:var(--ink);font-weight:700}
 .ti.done .w{text-decoration:line-through;color:var(--soft)}
-.ti.now{background:var(--pinkbg);border-radius:12px}
-.ti.now .w>span::after{content:"進行中";margin-left:8px;font-size:13px;background:var(--pink);color:#fff;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.ti.now{background:#fdeef2;border-radius:12px}
+.ti.now .w>span::after{content:"進行中";margin-left:8px;font-size:13px;background:var(--pinkbg);color:var(--ink);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .ti .tb{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 10px;cursor:pointer;font-size:15px;min-height:40px;white-space:nowrap}
 @media(max-width:600px){.ti{grid-template-columns:34px minmax(0,1fr)}.ti .min{grid-column:2}.ti .w{grid-column:1/-1}.ti .tb{grid-column:1/-1;justify-self:start}}
 .tline{display:flex;border-radius:14px;overflow:hidden;border:2.5px solid var(--ink);margin:10px 0 16px;font-size:16px}
@@ -895,7 +895,7 @@ span.x{background:#e46a6a}span.ok{background:var(--ok)}
 <style>
 .idc{border:3px solid var(--pink);border-radius:22px;background:#fff;padding:18px 20px}
 .idc .hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:2px dashed var(--pinkbg);padding-bottom:10px;margin-bottom:10px}
-.idc .hd b{font-size:22px;color:var(--pink)}
+.idc .hd b{font-size:22px;color:var(--ink)}
 .idf{display:grid;grid-template-columns:220px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:10px}
 @media(max-width:640px){.idf{grid-template-columns:minmax(0,1fr)}}
 .idf label{font-weight:700;padding-top:10px}
@@ -903,10 +903,10 @@ span.x{background:#e46a6a}span.ok{background:var(--ok)}
 .idchk{display:grid;gap:8px;margin-top:14px}
 .idchk div{display:grid;grid-template-columns:34px 210px minmax(0,1fr);gap:10px;align-items:start;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:17px}
 @media(max-width:640px){.idchk div{grid-template-columns:34px minmax(0,1fr)}.idchk div span:last-child{grid-column:1/-1}}
-.idchk .ok{border-color:#a9d6b5}.idchk .no{border-color:#f2c48a;background:var(--warnbg)}
+.idchk .ok{border-color:#a9d6b5}.idchk .no{border-color:#ddd8d2;background:#f3f1ee;color:#6b625c}.idchk .ok{background:var(--okbg)}
 .tabs{display:inline-flex;border:2.5px solid var(--pink);border-radius:999px;overflow:hidden;margin-bottom:14px}
 .tabs button{border:0;background:#fff;padding:8px 20px;font-size:17px;cursor:pointer;min-height:44px}
-.tabs button.on{background:var(--pink);color:#fff}
+.tabs button.on{background:var(--pinkbg);color:var(--ink)}
 .tmap{position:relative;width:100%;aspect-ratio:16/10;background:#fff;border:2px solid var(--line);border-radius:20px;overflow:hidden}
 .tmap svg{position:absolute;inset:0;width:100%;height:100%}
 .tmap .nd{position:absolute;transform:translate(-50%,-50%);text-align:center;border-radius:18px;padding:8px 10px;font-size:clamp(13px,1.8vw,19px);line-height:1.35}
@@ -946,7 +946,7 @@ span.x{background:#e46a6a}span.ok{background:var(--ok)}
 <style>
 .flow5{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:18px}
 .flow5 b{border-radius:10px;padding:6px 14px}
-.flow5 i{font-style:normal;color:var(--pink);font-weight:700}
+.flow5 i{font-style:normal;color:var(--ink);font-weight:700}
 .cmpq{border-radius:16px;padding:14px 18px;font-size:18px;line-height:1.9;margin-top:8px}
 .cmpq.bad{background:#f4eeee;border:2px solid #d9c3c3}.cmpq.good{background:var(--okbg);border:2px solid #a9d6b5}
 </style>
@@ -1210,7 +1210,7 @@ AI 協助我做了什麼：
 <div class="preorder"><a class="buy" href="https://docs.google.com/forms/d/e/1FAIpQLSe6nFwoqQarZOfhfHRb49kuWzvI9Rt6cuwFDgkrqPi-LY_wBA/viewform?usp=header" target="_blank" rel="noopener">前往預購表單</a></div>
 </div><style>
 .preorder{text-align:center;padding:10px 0 40px}
-.buy{display:inline-flex;align-items:center;justify-content:center;background:var(--pink);color:#fff;border-radius:999px;padding:14px 38px;min-height:56px;font-size:21px;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #c96a80}
+.buy{display:inline-flex;align-items:center;justify-content:center;background:var(--btn);color:#fff;border-radius:999px;padding:14px 38px;min-height:56px;font-size:21px;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #8c3450}
 .buy:hover{filter:brightness(1.05)}
 </style>
 </main>
@@ -1319,7 +1319,7 @@ const wrapT=(t,n)=>{const out=[];for(let i=0;i<t.length;i+=n)out.push(t.slice(i,
 function stHTML(here,trial){return ST.map(([ic,n,d,p],i)=>{const [x,y]=XY[i],on=i===here,anc=i===5?'end':(i===0?'start':'middle'),tx=i===5?x+30:(i===0?x-40:x);
  const lines=wrapT(d,i===5?9:10).slice(0,4);
  return `<g class="st" tabindex="0" role="button" data-i="${i}" ${trial?'':`data-p="${p}"`} aria-label="${n}${trial?'':'，前往第 '+p+' 部分'}"><circle cx="${x}" cy="${y}" r="36" fill="${on?'#fde3e9':'#fffaf3'}"/><text x="${x}" y="${y+12}" text-anchor="middle" font-size="34">${ic}</text><circle class="rim" cx="${x}" cy="${y}" r="36" fill="none" stroke="${on?'#e9849c':'#4a2e24'}" stroke-width="${on?6:3}"/>
- <text x="${tx}" y="${y+68}" text-anchor="${anc}" font-size="25" font-weight="700">${n}</text>${lines.map((l,k)=>`<text x="${tx}" y="${y+94+k*22}" text-anchor="${anc}" font-size="17" style="fill:#8a6a5c">${l}</text>`).join('')}</g>`+(on?`<g class="pinbob"><path d="M${x} ${y-38} L${x} ${y-100}" stroke="#4a2e24" stroke-width="3"/><rect x="${i===5?x-118:x}" y="${y-104}" width="118" height="38" rx="8" fill="#e9849c"/><text x="${i===5?x-104:x+14}" y="${y-78}" font-size="20" style="fill:#fff">你在這裡</text></g>`:'')}).join('')}
+ <text x="${tx}" y="${y+68}" text-anchor="${anc}" font-size="25" font-weight="700">${n}</text>${lines.map((l,k)=>`<text x="${tx}" y="${y+94+k*22}" text-anchor="${anc}" font-size="17" style="fill:#8a6a5c">${l}</text>`).join('')}</g>`+(on?`<g class="pinbob"><path d="M${x} ${y-38} L${x} ${y-100}" stroke="#4a2e24" stroke-width="3"/><rect x="${i===5?x-118:x}" y="${y-104}" width="118" height="38" rx="8" fill="#fde3e9" stroke="#dfa3b1" stroke-width="2"/><text x="${i===5?x-104:x+14}" y="${y-78}" font-size="20" style="fill:#4a2e24">你在這裡</text></g>`:'')}).join('')}
 function drawMtn(){const h=S.pick!=null?D1[S.pick][6]:-1;$('#stations').innerHTML=stHTML(h);$('#hereNote').classList.toggle('hide',h<0)}
 drawMtn();
 const stGo=e=>{const g=e.target.closest('#stations .st');if(!g||(e.type==='keydown'&&e.key!=='Enter'))return;go(+g.dataset.p,null,'第 1 部分・路線圖')};
@@ -1518,7 +1518,7 @@ echoAssume();
 const IDF=[["一句話主張","為了避免被老師看低，研究生可能以自行查找代替提問。"],["這個主題的核心意義","提問不只是尋求知識，也可能讓研究生感覺自己的能力正在接受評價。"],["支持的原話（先選 2～3 句，附受訪者編號與位置）","「我是不是問了很蠢的問題」〔B-p3-06〕；「後來我就乾脆不問了，自己查，查不到就算了」〔B-p3-06〕。"],["不同的經驗或尚待釐清的地方","E 同樣選擇不問，但目前看見的是對老師時間的顧慮。"],["如何幫助回答研究問題","說明研究生如何經驗提問時的評價壓力，以及如何透過自行查找因應這種壓力。"],["跟其他主題的界線","目前先區分對自身能力評價的擔心，以及對老師時間的顧慮。"],["還需要回頭檢查什麼","其他受訪者是否也有相似經驗？自行查找無法解決問題時，又會怎麼處理？"]];
 $('#b12f').innerHTML=IDF.map(([l],i)=>`<div class="idf"><label for="id${i}">${l}</label><textarea id="id${i}" rows="2"></textarea></div>`).join('');
 IDF.forEach((_,i)=>{const el=$('#id'+i);if(S['f_id'+i])el.value=S['f_id'+i];el.addEventListener('input',()=>{S['f_id'+i]=el.value;save()})});
-function idSync(){const v=IDF.map((_,i)=>val('id'+i));$('#idchk').innerHTML=IDF.map(([l],i)=>`<div class="${v[i]?'ok':'no'}"><span>${v[i]?'✅':'⚠️'}</span><b>${l.replace(/（.*）/,'')}</b><span>${v[i]?esc(v[i]):'還空著：這就是下一步要回去補的地方'}</span></div>`).join('');
+function idSync(){const v=IDF.map((_,i)=>val('id'+i));$('#idchk').innerHTML=IDF.map(([l],i)=>`<div class="${v[i]?'ok':'no'}"><span>${v[i]?'✅':'⬜'}</span><b>${l.replace(/（.*）/,'')}</b><span>${v[i]?esc(v[i]):'還空著：這就是下一步要回去補的地方'}</span></div>`).join('');
  const n=v.filter(Boolean).length;$('#idmsg').innerHTML=n===7?'<b>七格都填了！</b>可以接著畫主題地圖。':`還有 ${7-n} 格空著。填不滿的那一格，就是下一步要回去補的地方。`}
 $('#b12f').addEventListener('input',idSync);idSync();
 $('#b12ex').addEventListener('click',()=>{IDF.forEach(([,v],i)=>{$('#id'+i).value=v;S['f_id'+i]=v});save();idSync()});
@@ -1526,7 +1526,7 @@ $('#b12clr').addEventListener('click',()=>{IDF.forEach((_,i)=>{$('#id'+i).value=
 const TM={c:"碩士生如何經驗並因應與指導教授溝通時的困難？",t:"為了避免被老師看低，研究生可能以自行查找代替提問。",x:[[14,78,"顧慮老師時間而不問"],[50,90,"透過同儕確認再向老師提問"],[86,78,"透過書面提問減少當場反應的壓力"]]};
 function d14(v){$$('#d14tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));const ex=v==='ex',ce=ex?'':' contenteditable="true"';
  let ln=`<line x1="50" y1="48" x2="50" y2="16" stroke="#e9849c" stroke-width=".7"/>`+TM.x.map(([x,y])=>`<line x1="50" y1="48" x2="${x}" y2="${y}" stroke="#2f78a6" stroke-width=".45" stroke-dasharray="1.5 1.2"/>`).join('');
- $('#tmap').innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ln}</svg><div class="nd c" style="left:50%;top:48%"><span${ce} data-ph="我的研究問題">${ex?TM.c:''}</span></div><div class="nd th" style="left:50%;top:15%"><small style="display:block;color:var(--pink);font-size:13px">目前正在發展的候選主題</small><span${ce} data-ph="候選主題">${ex?TM.t:''}</span></div>`+TM.x.map(([x,y,t])=>`<div class="nd xb" style="left:${x}%;top:${y}%"${ce} data-ph="其他待探索的線索">${ex?t:''}</div>`).join('')}
+ $('#tmap').innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ln}</svg><div class="nd c" style="left:50%;top:48%"><span${ce} data-ph="我的研究問題">${ex?TM.c:''}</span></div><div class="nd th" style="left:50%;top:15%"><small style="display:block;color:var(--ink);font-size:13px">目前正在發展的候選主題</small><span${ce} data-ph="候選主題">${ex?TM.t:''}</span></div>`+TM.x.map(([x,y,t])=>`<div class="nd xb" style="left:${x}%;top:${y}%"${ce} data-ph="其他待探索的線索">${ex?t:''}</div>`).join('')}
 tabs('#d14tabs','data-none');$('#d14tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)d14(b.dataset.v)});d14('ex');
 C.d14=()=>'研究問題：'+$('#tmap .c span').textContent.trim()+'\n候選主題：'+$('#tmap .th span').textContent.trim()+'\n其他待探索的線索：\n'+$$('#tmap .xb').map(x=>'・'+x.textContent.trim()).join('\n');
 
