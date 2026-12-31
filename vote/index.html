@@ -22,6 +22,7 @@ button{font:inherit;border:0;cursor:pointer;color:inherit}.c{background:none;pad
 button:focus-visible{outline:4px solid #6A35B5;outline-offset:3px;border-radius:14px}
 .big{text-align:center}.big img{max-width:330px;margin:14px auto 12px}.r{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .go{background:#C4206F;color:#fff;border-radius:28px;padding:12px 30px;min-height:56px;text-decoration:none;display:inline-block}.no{background:#F1E7FD;color:#4E2392;border-radius:28px;padding:12px 26px;min-height:56px}.w{font-size:14px;color:#6A35B5}.id{display:flex;gap:12px;align-items:center;max-width:360px;margin:0 auto;text-align:left;background:#F1E7FD;border-radius:18px;padding:8px 12px}.big .id img{width:92px;min-width:92px;max-width:92px;height:92px;margin:0;border-radius:50%;border:3px solid #fff}.id b{display:table;background:#6A35B5;color:#fff;border-radius:9px;padding:0 10px;font-size:18px;line-height:1.55}.id i{font-style:normal;font-size:15px;line-height:1.5;display:block;margin-top:2px}mark{background:#FFE48F;color:#8C1D55;border-radius:5px;padding:2px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.d{max-width:360px;margin:8px auto 0;font-size:16px;line-height:1.75;text-align:left}.big img{max-width:min(250px,calc((100vh - 400px)*.727));min-width:150px;margin:10px auto 8px;border-radius:12px}#c .id{justify-content:center;gap:16px;padding:12px}#c .id img{width:84px;min-width:84px;max-width:84px;height:auto;border-radius:9px;border:0}#c .id span{font-size:17px;white-space:nowrap}#c .id b{display:inline-block;margin-left:8px}.ct{--c:#2F6F9E;--l:#E4F0F8;display:flex;align-items:center;justify-content:center;gap:18px;max-width:380px;margin:14px auto 0}.yan{--c:#C4206F;--l:#FFEAF3;margin-top:18px;gap:14px}.big .ct img{width:120px;min-width:120px;max-width:120px;height:auto;margin:0;border-radius:0}.big .yan img{width:142px;min-width:142px;max-width:142px}.big .mp img{mix-blend-mode:multiply}#c .ct p{position:relative;background:var(--l);border:2px solid var(--c);border-radius:18px;padding:10px 13px;font-size:16px;line-height:1.75;text-align:left;white-space:nowrap}.ct p:before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:var(--l);border:solid var(--c);border-width:0 0 2px 2px;transform:translateY(-50%) rotate(45deg)}.yan p:before{left:auto;right:-9px;border-width:2px 2px 0 0}.ct b{display:inline-block;background:var(--c);color:#fff;border-radius:8px;padding:0 9px;margin-bottom:3px}[hidden]{display:none!important}
+.late{grid-column:1/-1}.late .c{position:relative;--w:calc(50% - 7px);width:var(--w);margin:0 auto 0 calc((100% - var(--w) - 88px)/2)}.late .lt{position:absolute;left:calc(100% + 16px);top:50%;transform:translateY(-70%);white-space:nowrap;text-align:left;background:#FFE48F;color:#7A3E12;border-radius:14px;padding:6px 12px;font-size:16px;line-height:1.5}.late .lt:before{content:'';position:absolute;right:100%;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right:10px solid #FFE48F}@media(min-width:640px){.late .c{--w:calc(25% - 11px)}}
 </style>
 </head>
 <body>
@@ -32,11 +33,11 @@ button:focus-visible{outline:4px solid #6A35B5;outline-offset:3px;border-radius:
 </main>
 <script>
 {
-const B=['門上有一張紙條','頭上那個，要叫什麼？','打烊後的小鈴鐺','沒有格子可以填的謝謝','沒有人叫他眨眼','我檢查了會不會閃','牌子背面','自救？？？'];
+const B=['門上有一張紙條','頭上那個，要叫什麼？','打烊後的小鈴鐺','沒有格子可以填的謝謝','沒有人叫他眨眼','我檢查了會不會閃','牌子背面','自救？？？','我不知道自己是什麼顏色'];
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSen-bzlcTf0s_L8-abg6u8G6omJKCwvsBOF4o-Ew5FYnCbBTw/formResponse',FIELD='entry.2095457225',OPT=B;
 const $=i=>document.getElementById(i);let k=0;
 const show=s=>{for(const i of'abc')$(i).hidden=i!=s;scrollTo(0,0);const h=$(s).querySelector('h1');if(s!='a')h.focus({preventScroll:true})};
-B.forEach((t,i)=>{const l=document.createElement('li');l.innerHTML=`<button class="c"><img src="c${i+1}.webp" width="720" height="990" alt="${t}"><span class="n">${i+1}</span></button>`;l.firstChild.onclick=()=>{k=i+1;$('bi').src=`c${k}.webp`;$('bi').alt=t;who(i);$('er').textContent='';show('b')};$('g').append(l)});
+B.forEach((t,i)=>{const l=document.createElement('li');l.innerHTML=`<button class="c"><img src="c${i+1}.webp" width="720" height="990" alt="${t}"><span class="n">${i+1}</span></button>`;if(i==8){l.className='late';l.firstChild.insertAdjacentHTML('beforeend','<span class="lt">剛剛才<br>趕到的</span>')}l.firstChild.onclick=()=>{k=i+1;$('bi').src=`c${k}.webp`;$('bi').alt=t;who(i);$('er').textContent='';show('b')};$('g').append(l)});
 // 名字要看得出是名字：頭像（做頭像.py 量的，整個人）＋名字牌＋他是誰。一本只畫一句重點
 const N=[
 ['小門牌','我的 AI 助手，工作是看門口','他覺得自己很會看，還有一點得意。<br>可是有一間房間，<br><mark>門口明明貼著一張紙條，他沒有看到</mark>。'],
@@ -46,7 +47,8 @@ const N=[
 ['小蠟筆','我的 AI 助手，工作是幫影片排圖','他請 Google 做一個會動的小機器人，揮手、停住、把手放下來，每個動作都寫好了。<br><mark>沒有人叫它眨眼，它自己眨了眼睛</mark>。'],
 ['鎖匠鋪的小朵','我的 AI 助手，工作是把課鎖好','有一堂課，是給很怕口試的學生上的。打開的時候，有一個小機器人在招手。小朵檢查了好多次，每一樣都對。<br><mark>我看了卻說，那個眼睛好可怕</mark>。'],
 ['小路標','我的 AI 助手，工作是幫大家帶路','他的牌子，正面寫給別人看。<br><mark>背面平常沒有人看，他就寫自己想記的</mark>。<br>裡面有一件事，他到現在都還想不通。'],
-['Codex','我的 AI 助手，陪我唸影片的台詞','有一句台詞是「卡住的時候這樣自救」。<br>我停下來問他：「自救？？？」<br><mark>他才發現，這句話好像要從海上把自己撈起來</mark>。']];
+['Codex','我的 AI 助手，陪我唸影片的台詞','有一句台詞是「卡住的時候這樣自救」。<br>我停下來問他：「自救？？？」<br><mark>他才發現，這句話好像要從海上把自己撈起來</mark>。'],
+['探路小燈','我的 AI 助手，工作是走前面看路','有一本書要寫他的名字，他很認真去量自己是什麼顏色，量到桃紅色。<br>我跟他說：「我記得你是咖啡色的。」<br><mark>他自己量了半天，量錯了</mark>。']];
 const who=i=>{const [n,r,d]=N[i];$('bw').className='id';$('bw').innerHTML=`<img src="f${i+1}.webp" alt=""><span><b>${n}</b><i>${r}</i></span>`;$('bd').innerHTML=d};
 const done=n=>{const [w]=N[n-1];$('ci').innerHTML=`<img src="c${n}.webp" alt="${B[n-1]}"><span>你投給了<b>${w}</b></span>`;show('c')};
 $('back').onclick=()=>show('a');
