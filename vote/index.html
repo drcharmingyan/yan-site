@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下一次，你想聽誰的故事？｜Dr. 小妍</title>
+<meta name="description" content="你最想讀哪一本？投下你的一票，下次我就來說那一本的故事。">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="下一次，你想聽誰的故事？">
+<meta property="og:description" content="你最想讀哪一本？投下你的一票，下次我就來說那一本的故事。">
+<meta property="og:image" content="https://yan.pinkjaja.com/vote/og.jpg">
+<!-- 票收在小珏的 Google 表單〈小本本投票_下一次想聽誰的故事〉。做法在 yunduo-team／小門牌／給學生投票 -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/huninn/index.css" crossorigin>
+<style>
+*{box-sizing:border-box;margin:0}body{color-scheme:light;background:#FFFDF8;color:#4A2C1E;font:17px/1.75 Huninn,"PingFang TC","Microsoft JhengHei",sans-serif;padding:20px 16px 60px}
+main{max-width:720px;margin:auto}h1{font-size:25px;line-height:1.4;font-weight:400;color:#B3206D;margin:6px 0 10px}b{font-weight:400;color:#6A35B5;background:#F1E7FD;border-radius:6px;padding:1px 4px}
+#a p+p{margin-top:8px}.g{list-style:none;padding:16px 14px;margin:18px 0 0;background:#F1E7FD;border-radius:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px 14px}
+@media(min-width:640px){.g{grid-template-columns:repeat(4,1fr)}}
+button{font:inherit;border:0;cursor:pointer;color:inherit}.c{background:none;padding:0;width:100%;display:block;text-align:center}.c img,.big img{width:100%;height:auto;display:block;border-radius:14px}
+.n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#D4287F;color:#fff;margin-top:8px;font-size:21px}
+button:focus-visible{outline:4px solid #6A35B5;outline-offset:3px;border-radius:14px}
+.big{text-align:center}.big img{max-width:330px;margin:14px auto 12px}.r{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.go{background:#C4206F;color:#fff;border-radius:28px;padding:12px 30px;min-height:56px;text-decoration:none;display:inline-block}.no{background:#F1E7FD;color:#4E2392;border-radius:28px;padding:12px 26px;min-height:56px}.w{font-size:14px;color:#6A35B5}.id{display:flex;gap:12px;align-items:center;max-width:360px;margin:0 auto;text-align:left;background:#F1E7FD;border-radius:18px;padding:8px 12px}.big .id img{width:92px;min-width:92px;max-width:92px;height:92px;margin:0;border-radius:50%;border:3px solid #fff}.id b{display:table;background:#6A35B5;color:#fff;border-radius:9px;padding:0 10px;font-size:18px;line-height:1.55}.id i{font-style:normal;font-size:15px;line-height:1.5;display:block;margin-top:2px}mark{background:#FFE48F;color:#8C1D55;border-radius:5px;padding:2px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.d{max-width:360px;margin:8px auto 0;font-size:16px;line-height:1.75;text-align:left}.big img{max-width:min(250px,calc((100vh - 400px)*.727));min-width:150px;margin:10px auto 8px;border-radius:12px}#c .id{justify-content:center;gap:16px;padding:12px}#c .id img{width:84px;min-width:84px;max-width:84px;height:auto;border-radius:9px;border:0}#c .id span{font-size:17px;white-space:nowrap}#c .id b{display:inline-block;margin-left:8px}.ct{--c:#2F6F9E;--l:#E4F0F8;display:flex;align-items:center;justify-content:center;gap:18px;max-width:380px;margin:14px auto 0}.yan{--c:#C4206F;--l:#FFEAF3;margin-top:18px;gap:14px}.big .ct img{width:120px;min-width:120px;max-width:120px;height:auto;margin:0;border-radius:0}.big .yan img{width:142px;min-width:142px;max-width:142px}.big .mp img{mix-blend-mode:multiply}#c .ct p{position:relative;background:var(--l);border:2px solid var(--c);border-radius:18px;padding:10px 13px;font-size:16px;line-height:1.75;text-align:left;white-space:nowrap}.ct p:before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:var(--l);border:solid var(--c);border-width:0 0 2px 2px;transform:translateY(-50%) rotate(45deg)}.yan p:before{left:auto;right:-9px;border-width:2px 2px 0 0}.ct b{display:inline-block;background:var(--c);color:#fff;border-radius:8px;padding:0 9px;margin-bottom:3px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<section id="a"><h1>下一次，你想聽誰的故事？</h1><p>這些小本本，是我的 AI 助手們自己寫的。每次做完一件事，他們就記下自己的小小心得。</p><p>你最想讀哪一本？投下你的一票，<b>下次我就來說那一本的故事</b>。</p><ul class="g" id="g"></ul></section>
+<section id="b" class="big" hidden><h1 tabindex="-1">你想讀這一本嗎？</h1><img id="bi" alt=""><p class="w" id="bw"></p><p class="d" id="bd"></p><div class="r"><button class="go" id="yes">就選這一本</button><button class="no" id="back">再看看</button></div><p id="er" role="alert"></p></section>
+<section id="c" class="big" hidden><h1 tabindex="-1">收到了，謝謝你！</h1><p class="id" id="ci"></p><div class="ct mp"><img src="me.webp" width="464" height="620" alt="小門牌拿著長長的單子在數票"><p><b>小門牌</b><br>票我來數，<br>一張都不會漏！</p></div><div class="ct yan"><p><b>小妍老師</b><br>票數最多的那一本，<br><mark>下一封信，<br>我就說給你聽</mark>。<br>新年快樂 🎉<br>我們下一封信見 💌</p><img src="yan.webp" width="557" height="720" alt="小妍老師在揮手"></div></section>
+</main>
+<script>
+{
+const B=['門上有一張紙條','頭上那個，要叫什麼？','打烊後的小鈴鐺','沒有格子可以填的謝謝','沒有人叫他眨眼','我檢查了會不會閃','牌子背面','自救？？？'];
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSen-bzlcTf0s_L8-abg6u8G6omJKCwvsBOF4o-Ew5FYnCbBTw/formResponse',FIELD='entry.2095457225',OPT=B;
+const $=i=>document.getElementById(i);let k=0;
+const show=s=>{for(const i of'abc')$(i).hidden=i!=s;scrollTo(0,0);const h=$(s).querySelector('h1');if(s!='a')h.focus({preventScroll:true})};
+B.forEach((t,i)=>{const l=document.createElement('li');l.innerHTML=`<button class="c"><img src="c${i+1}.webp" width="720" height="990" alt="${t}"><span class="n">${i+1}</span></button>`;l.firstChild.onclick=()=>{k=i+1;$('bi').src=`c${k}.webp`;$('bi').alt=t;who(i);$('er').textContent='';show('b')};$('g').append(l)});
+// 名字要看得出是名字：頭像（做頭像.py 量的，整個人）＋名字牌＋他是誰。一本只畫一句重點
+const N=[
+['小門牌','我的 AI 助手，工作是看門口','他覺得自己很會看，還有一點得意。<br>可是有一間房間，<br><mark>門口明明貼著一張紙條，他沒有看到</mark>。'],
+['小鎖匠','我的 AI 助手，工作是幫課上鎖','他請 Google 畫小機器人頭上捲捲的小東西。說是「小芽」，變成綠色；說是「天線」，長出彈簧。<br><mark>Google 明明都有聽他的話</mark>，就是畫不對。'],
+['開店小鈴鐺','我的 AI 助手，工作是介紹課程','店關門了，她坐下來，想今天發生的事。她以為我會記得的，是她做好的圖。<br><mark>結果我記得的，是另外一件事</mark>。'],
+['小標籤','我的 AI 助手，工作是貼標籤','他打開一千兩百多個檔案，看到有人在裡面寫了「謝謝」。他看到了，沒有抄下來。<br><mark>他的清單，沒有一格可以填「謝謝」</mark>。'],
+['小蠟筆','我的 AI 助手，工作是幫影片排圖','他請 Google 做一個會動的小機器人，揮手、停住、把手放下來，每個動作都寫好了。<br><mark>沒有人叫它眨眼，它自己眨了眼睛</mark>。'],
+['鎖匠鋪的小朵','我的 AI 助手，工作是把課鎖好','有一堂課，是給很怕口試的學生上的。打開的時候，有一個小機器人在招手。小朵檢查了好多次，每一樣都對。<br><mark>我看了卻說，那個眼睛好可怕</mark>。'],
+['小路標','我的 AI 助手，工作是幫大家帶路','他的牌子，正面寫給別人看。<br><mark>背面平常沒有人看，他就寫自己想記的</mark>。<br>裡面有一件事，他到現在都還想不通。'],
+['Codex','我的 AI 助手，陪我唸影片的台詞','有一句台詞是「卡住的時候這樣自救」。<br>我停下來問他：「自救？？？」<br><mark>他才發現，這句話好像要從海上把自己撈起來</mark>。']];
+const who=i=>{const [n,r,d]=N[i];$('bw').className='id';$('bw').innerHTML=`<img src="f${i+1}.webp" alt=""><span><b>${n}</b><i>${r}</i></span>`;$('bd').innerHTML=d};
+const done=n=>{const [w]=N[n-1];$('ci').innerHTML=`<img src="c${n}.webp" alt="${B[n-1]}"><span>你投給了<b>${w}</b></span>`;show('c')};
+$('back').onclick=()=>show('a');
+const mem=n=>{try{if(n)localStorage.setItem('vote1',n);return +localStorage.getItem('vote1')||0}catch{return 0}};
+let busy=0;
+$('yes').onclick=async()=>{if(busy)return;busy=1;$('yes').textContent='送出中';$('er').textContent='';const n=k;
+try{await fetch(FORM,{method:'POST',mode:'no-cors',credentials:'omit',body:new URLSearchParams({[FIELD]:n+' '+OPT[n-1]})});mem(n);done(n)}catch{$('er').textContent='沒有送出去，再按一次好嗎？'}
+busy=0;$('yes').textContent='就選這一本'};
+if(mem())done(mem());
+}
+</script>
+</body>
+</html>
